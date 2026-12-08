@@ -1,9 +1,11 @@
 package net.veroxuniverse.samurai_dynasty.client.entities;
 
 import com.google.common.collect.Maps;
+import com.mojang.blaze3d.vertex.PoseStack;
 import mod.azure.azurelib.common.render.entity.AzEntityRenderer;
 import mod.azure.azurelib.common.render.entity.AzEntityRendererConfig;
 import net.minecraft.Util;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
@@ -13,6 +15,8 @@ import net.veroxuniverse.samurai_dynasty.entity.variant.KomainuVariant;
 import java.util.Map;
 
 public class KomainuRenderer extends AzEntityRenderer<KomainuEntity> {
+
+    private static final float BABY_SCALE = 0.5F;
 
     private static final ResourceLocation GEO = ResourceLocation.fromNamespaceAndPath(
             SamuraiDynastyMod.MOD_ID,
@@ -52,5 +56,16 @@ public class KomainuRenderer extends AzEntityRenderer<KomainuEntity> {
                         .build(),
                 context
         );
+    }
+
+    @Override
+    public void render(KomainuEntity entity, float entityYaw, float partialTick, PoseStack poseStack,
+                       MultiBufferSource bufferSource, int packedLight) {
+        poseStack.pushPose();
+        if (entity.isBaby()) {
+            poseStack.scale(BABY_SCALE, BABY_SCALE, BABY_SCALE);
+        }
+        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+        poseStack.popPose();
     }
 }

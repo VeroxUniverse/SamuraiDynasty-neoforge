@@ -34,6 +34,17 @@
     "samurai_dynasty:stone_lamp",
     "samurai_dynasty:granite_lamp",
     "samurai_dynasty:andesite_lamp",
-    "samurai_dynasty:spirit_lamp"
+    "samurai_dynasty:spirit_lamp",
+    "samurai_dynasty:spirit_stone_roof_tip",
+    "samurai_dynasty:blackstone_roof",
+    "samurai_dynasty:blackstone_roof_top",
+    "samurai_dynasty:blackstone_roof_tip",
+    "samurai_dynasty:deepslate_roof",
+    "samurai_dynasty:deepslate_roof_top",
+    "samurai_dynasty:deepslate_roof_tip",
+    "samurai_dynasty:mud_bricks_roof",
+    "samurai_dynasty:mud_bricks_roof_top",
+    "samurai_dynasty:mud_bricks_roof_tip",
+    "samurai_dynasty:storm_totem"
   ]
 }

@@ -1,17 +1,8 @@
 {
-  "type": "minecraft:jigsaw",
-  "start_pool": "samurai_dynasty:torii/start_pool",
-  "size": 7,
-  "max_distance_from_center": 114,
+  "type": "samurai_dynasty:dry_land",
   "biomes": "#samurai_dynasty:has_structure/structures",
-  "adapt_noise": true,
   "step": "surface_structures",
-  "start_height": {
-    "absolute": 0
-  },
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
   "terrain_adaptation": "beard_thin",
-  "use_expansion_hack": false,
   "spawn_overrides": {
     "creature": {
       "bounding_box": "full",
@@ -29,6 +20,42 @@
           "maxCount": 4
         }
       ]
+    }
+  },
+  "check_radius": 6,
+  "max_height_difference": 3,
+  "structure": {
+    "type": "minecraft:jigsaw",
+    "start_pool": "samurai_dynasty:torii/start_pool",
+    "size": 7,
+    "max_distance_from_center": 114,
+    "biomes": "#samurai_dynasty:has_structure/structures",
+    "adapt_noise": true,
+    "step": "surface_structures",
+    "start_height": {
+      "absolute": 0
+    },
+    "project_start_to_heightmap": "WORLD_SURFACE_WG",
+    "terrain_adaptation": "beard_thin",
+    "use_expansion_hack": false,
+    "spawn_overrides": {
+      "creature": {
+        "bounding_box": "full",
+        "spawns": [
+          {
+            "type": "samurai_dynasty:tanuki",
+            "weight": 1,
+            "minCount": 1,
+            "maxCount": 4
+          },
+          {
+            "type": "samurai_dynasty:kawauso",
+            "weight": 1,
+            "minCount": 1,
+            "maxCount": 4
+          }
+        ]
+      }
     }
   }
 }

@@ -5,7 +5,6 @@ import mod.azure.azurelib.common.render.entity.AzEntityRendererConfig;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
-import net.veroxuniverse.samurai_dynasty.entity.custom.FujinEntity;
 import net.veroxuniverse.samurai_dynasty.entity.custom.RaijinEntity;
 
 public class RaijinRenderer extends AzEntityRenderer<RaijinEntity> {

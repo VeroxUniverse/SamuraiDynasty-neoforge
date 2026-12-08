@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "S": {
-      "item": "samurai_dynasty:spirit_stone_slab"
+      "item": "samurai_dynasty:polished_spirit_stone_slab"
     },
     "B": {
       "item": "samurai_dynasty:spirit_stone"

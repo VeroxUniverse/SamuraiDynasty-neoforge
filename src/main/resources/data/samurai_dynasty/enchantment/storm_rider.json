@@ -1,0 +1,20 @@
+{
+  "description": {
+    "translate": "enchantment.samurai_dynasty.storm_rider"
+  },
+  "supported_items": "#samurai_dynasty:enchantable/raijin_boots",
+  "weight": 2,
+  "max_level": 3,
+  "min_cost": {
+    "base": 25,
+    "per_level_above_first": 25
+  },
+  "max_cost": {
+    "base": 75,
+    "per_level_above_first": 25
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "feet"
+  ]
+}

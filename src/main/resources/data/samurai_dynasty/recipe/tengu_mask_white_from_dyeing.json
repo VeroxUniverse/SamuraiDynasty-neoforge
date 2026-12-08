@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "samurai_dynasty:tengu_masks_dyeing",
+  "ingredients": [
+    {
+      "tag": "samurai_dynasty:tengu_masks"
+    },
+    {
+      "tag": "c:dyes/white"
+    }
+  ],
+  "result": {
+    "id": "samurai_dynasty:tengu_mask_white"
+  }
+}

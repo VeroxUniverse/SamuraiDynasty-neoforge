@@ -102,14 +102,12 @@
   "item.samurai_dynasty.neptunium_samurai_chestplate": "镎武士胸甲",
   "item.samurai_dynasty.neptunium_samurai_leggings": "镎武士护腿",
   "item.samurai_dynasty.neptunium_samurai_boots": "镎武士靴子",
-
   "entity.samurai_dynasty.oni": "鬼",
   "entity.samurai_dynasty.akaname": "垢尝",
   "entity.samurai_dynasty.enenra": "烟烟罗",
   "entity.samurai_dynasty.kitsune": "妖狐",
   "entity.samurai_dynasty.onibi": "鬼火",
   "entity.samurai_dynasty.jorogumo": "络新妇",
-
   "block.samurai_dynasty.ruby_ore": "红宝石矿石",
   "block.samurai_dynasty.deepslate_ruby_ore": "深层红宝石矿石",
   "block.samurai_dynasty.aquamarine_ore": "蓝宝石矿石",
@@ -126,20 +124,15 @@
   "block.samurai_dynasty.onyx_block": "玛瑙块",
   "block.samurai_dynasty.silver_block": "银块",
   "block.samurai_dynasty.steel_block": "钢块",
-
   "itemGroup.samurai_dynasty": "Samurai Dynasty",
-
   "enchantment.samurai_dynasty.demon_slayer": "捉鬼",
-
   "item.samurai_dynasty.brass_samurai_helmet.tooltip": "GOGGLES",
   "item.samurai_dynasty.brass_samurai_helmet.tooltip.summary": "Augments your HUD with _miscellaneous information_ about placed components.",
   "item.samurai_dynasty.brass_samurai_helmet.condition1": "When looking at blocks",
   "item.samurai_dynasty.brass_samurai_helmet.behaviour1": "_Kinetic components_ show added _Stress Impact_ or _Capacity_. _Stressometers_ show statistics of their _attached kinetic network_. Some other blocks reveal information such as item and fluid content.",
-
   "info.samurai_dynasty.summary.text": "§8Hold [§7Shift§8] for Summary",
   "info.samurai_dynasty.mask_name.text": "§7Enhanced with §bOni Mask§7.",
   "info.samurai_dynasty.mask.ability_1": "§7Applies §bFire Resistance§7.",
   "info.samurai_dynasty.mask.ability_2": "§7Immune to §bBlindness§7.",
   "info.samurai_dynasty.mask.ability_3": "§7Immune to §bSlowness§7."
-
 }

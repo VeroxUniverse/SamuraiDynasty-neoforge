@@ -15,15 +15,25 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.veroxuniverse.samurai_dynasty.curios.MaskCurioItem;
+import net.veroxuniverse.samurai_dynasty.curios.MaskKind;
 import net.veroxuniverse.samurai_dynasty.client.entities.KitsuneDispatcher;
+import net.neoforged.neoforge.event.EventHooks;
+import net.veroxuniverse.samurai_dynasty.entity.ModEntityTypes;
 import net.veroxuniverse.samurai_dynasty.entity.goals.AnimatedMeleeAttackGoal;
 import net.veroxuniverse.samurai_dynasty.entity.goals.SpawnMobNearPlayerGoal;
 import net.veroxuniverse.samurai_dynasty.entity.variant.KitsuneVariant;
@@ -32,6 +42,8 @@ import org.jetbrains.annotations.Nullable;
 
 import static net.minecraft.world.entity.monster.hoglin.HoglinBase.throwTarget;
 public class KitsuneEntity extends Monster {
+
+    public static final int TAME_CHANCE = 10;
 
     public final KitsuneDispatcher dispatcher;
 
@@ -67,9 +79,10 @@ public class KitsuneEntity extends Monster {
         this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
-        //this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, true)); // Villager Attack
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+                target -> !wearsKitsuneMask(target)));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
     }
 
     @Override
@@ -87,6 +100,52 @@ public class KitsuneEntity extends Monster {
             }
             animationRunner.run();
         }
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        LivingEntity target = this.getTarget();
+        if (target instanceof Player player && wearsKitsuneMask(player) && this.getLastHurtByMob() != player) {
+            this.setTarget(null);
+        }
+    }
+
+    public static boolean wearsKitsuneMask(LivingEntity entity) {
+        return MaskCurioItem.isWearing(entity, MaskKind.KITSUNE);
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!stack.is(Items.COOKED_CHICKEN) || !wearsKitsuneMask(player) || this.getTarget() == player) {
+            return super.mobInteract(player, hand);
+        }
+
+        if (this.level() instanceof ServerLevel serverLevel) {
+            if (!player.getAbilities().instabuild) {
+                stack.shrink(1);
+            }
+            this.playSound(SoundEvents.FOX_EAT, 1.0F, 0.6F);
+
+            if (this.random.nextInt(TAME_CHANCE) == 0) {
+                KitsuneVariant variant = this.getVariant();
+                TamedKitsuneEntity tamed = this.convertTo(ModEntityTypes.TAMED_KITSUNE.get(), false);
+                if (tamed != null && !EventHooks.onAnimalTame(tamed, player)) {
+                    tamed.setVariant(variant);
+                    tamed.tame(player);
+                    tamed.setPersistenceRequired();
+                    serverLevel.sendParticles(ParticleTypes.HEART, tamed.getX(), tamed.getY() + 1.2D, tamed.getZ(),
+                            7, 0.5D, 0.4D, 0.5D, 0.02D);
+                    serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, tamed.getX(), tamed.getY() + 0.6D, tamed.getZ(),
+                            24, 0.6D, 0.5D, 0.6D, 0.03D);
+                }
+            } else {
+                serverLevel.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 1.2D, this.getZ(),
+                        7, 0.4D, 0.3D, 0.4D, 0.02D);
+            }
+        }
+        return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
 
     @Override

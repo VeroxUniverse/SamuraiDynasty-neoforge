@@ -9,9 +9,9 @@
   "creature_spawn_probability": 0.5,
   "downfall": 0.9,
   "effects": {
-    "fog_color": 2631720,
-    "foliage_color": 4825860,
-    "grass_color": 4347136,
+    "fog_color": 3814216,
+    "foliage_color": 6187834,
+    "grass_color": 5922362,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -22,20 +22,32 @@
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
-      "sound": "minecraft:music.overworld.forest"
+      "sound": "minecraft:music.overworld.old_growth_taiga"
     },
-    "sky_color": 1793136,
-    "water_color": 2105376,
-    "water_fog_color": 1973790
+    "sky_color": 4865899,
+    "water_color": 3891034,
+    "water_fog_color": 2045234,
+    "particle": {
+      "options": {
+        "type": "samurai_dynasty:twistthorn_leaves"
+      },
+      "probability": 0.003
+    },
+    "additions_sound": {
+      "sound": "minecraft:block.bell.resonate",
+      "tick_chance": 0.00025
+    }
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "samurai_dynasty:twistthorn_pond_placed"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "samurai_dynasty:mossy_rock_placed",
+      "samurai_dynasty:andesite_rock_placed"
     ],
     [
       "minecraft:monster_room",
@@ -88,7 +100,9 @@
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "samurai_dynasty:spirit_taiga_grass_placed",
+      "samurai_dynasty:spirit_fern_placed"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -106,7 +120,32 @@
       }
     ],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "minecraft:fox",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "samurai_dynasty:kodama",
+        "weight": 12,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "samurai_dynasty:komainu",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "samurai_dynasty:tanuki",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
     "misc": [],
     "monster": [
       {
@@ -180,6 +219,12 @@
         "maxCount": 2,
         "minCount": 1,
         "weight": 20
+      },
+      {
+        "type": "samurai_dynasty:onibi",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "underground_water_creature": [

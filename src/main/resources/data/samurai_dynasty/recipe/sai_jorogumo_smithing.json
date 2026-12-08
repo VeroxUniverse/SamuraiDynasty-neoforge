@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "samurai_dynasty:spirit_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "samurai_dynasty:sai_netherite"
+  },
+  "addition": {
+    "item": "samurai_dynasty:jorogumo_eye"
+  },
+  "result": {
+    "id": "samurai_dynasty:sai_jorogumo"
+  }
+}

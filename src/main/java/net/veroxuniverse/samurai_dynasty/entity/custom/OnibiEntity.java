@@ -2,50 +2,57 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import mod.azure.azurelib.common.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 import net.veroxuniverse.samurai_dynasty.client.entities.OnibiDispatcher;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.EnumSet;
+
 public class OnibiEntity extends Monster {
+
+    private static final double MIN_HOVER_HEIGHT = 1.2D;
+    private static final double MAX_HOVER_HEIGHT = 3.5D;
 
     public final OnibiDispatcher dispatcher;
     public final MoveAnalysis moveAnalysis;
 
-    public float flap;
-    public float flapSpeed;
-    public float oFlapSpeed;
-    public float oFlap;
-    private float flapping = 1.0F;
-    private float nextFlap = 1.0F;
+    private boolean summoned;
 
-    public OnibiEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
-        super(pEntityType, pLevel);
-        this.moveControl = new FlyingMoveControl(this, 10, false);
+    public OnibiEntity(EntityType<? extends Monster> type, Level level) {
+        super(type, level);
+        this.moveControl = new FlyingMoveControl(this, 20, true);
+        this.setNoGravity(true);
         this.setPathfindingMalus(PathType.WATER, -1.0F);
         this.setPathfindingMalus(PathType.LAVA, 8.0F);
         this.setPathfindingMalus(PathType.DANGER_FIRE, 0.0F);
@@ -58,51 +65,56 @@ public class OnibiEntity extends Monster {
     public static AttributeSupplier setAttributes() {
         return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 8.0D)
-                .add(Attributes.FLYING_SPEED, 0.4F)
+                .add(Attributes.FLYING_SPEED, 0.35F)
                 .add(Attributes.MOVEMENT_SPEED, 0.2F)
                 .add(Attributes.ATTACK_DAMAGE, 4.0D)
                 .add(Attributes.FOLLOW_RANGE, 48.0D).build();
     }
 
-    protected @NotNull PathNavigation createNavigation(@NotNull Level pLevel) {
-        FlyingPathNavigation flyingpathnavigation = new FlyingPathNavigation(this, pLevel);
-        flyingpathnavigation.setCanOpenDoors(false);
-        flyingpathnavigation.setCanFloat(true);
-        flyingpathnavigation.setCanPassDoors(true);
-        return flyingpathnavigation;
+    @Override
+    protected @NotNull PathNavigation createNavigation(@NotNull Level level) {
+        FlyingPathNavigation navigation = new FlyingPathNavigation(this, level);
+        navigation.setCanOpenDoors(false);
+        navigation.setCanFloat(true);
+        navigation.setCanPassDoors(true);
+        return navigation;
     }
 
-    private void calculateFlapping() {
-        this.oFlap = this.flap;
-        this.oFlapSpeed = this.flapSpeed;
-        this.flapSpeed += (float)(!this.onGround() && !this.isPassenger() ? 4 : -1) * 0.3F;
-        this.flapSpeed = Mth.clamp(this.flapSpeed, 0.0F, 1.0F);
-        if (!this.onGround() && this.flapping < 1.0F) {
-            this.flapping = 1.0F;
-        }
+    public boolean isSummoned() {
+        return this.summoned;
+    }
 
-        this.flapping *= 0.9F;
-        Vec3 vec3 = this.getDeltaMovement();
-        if (!this.onGround() && vec3.y < 0.0D) {
-            this.setDeltaMovement(vec3.multiply(1.0D, 0.6D, 1.0D));
-        }
-
-        this.flap += this.flapping * 2.0F;
+    public void setSummoned(boolean summoned) {
+        this.summoned = summoned;
     }
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(0, new PanicGoal(this, 1.25D));
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(2, new SpiritFloatGoal(this, 1.0D));
-        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.3D, true));
-        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.3D, true));
+        this.goalSelector.addGoal(5, new HoverWanderGoal(this));
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, false));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, false));
-        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Zombie.class, false));
-        this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Skeleton.class, false));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this) {
+            @Override
+            public boolean canUse() {
+                return OnibiEntity.this.isSummoned() && super.canUse();
+            }
+        });
+        this.targetSelector.addGoal(2, summonedTarget(Player.class));
+        this.targetSelector.addGoal(3, summonedTarget(IronGolem.class));
+        this.targetSelector.addGoal(4, summonedTarget(Zombie.class));
+        this.targetSelector.addGoal(5, summonedTarget(Skeleton.class));
+    }
+
+    private <T extends LivingEntity> NearestAttackableTargetGoal<T> summonedTarget(Class<T> targetClass) {
+        return new NearestAttackableTargetGoal<>(this, targetClass, false) {
+            @Override
+            public boolean canUse() {
+                return OnibiEntity.this.isSummoned() && super.canUse();
+            }
+        };
     }
 
     @Override
@@ -111,134 +123,152 @@ public class OnibiEntity extends Monster {
         moveAnalysis.update();
 
         if (this.level().isClientSide) {
-            var isMoving = moveAnalysis.isMoving();
-            Runnable animationRunner;
-            if (isMoving) {
-                animationRunner = dispatcher::walk;
+            if (moveAnalysis.isMoving()) {
+                dispatcher.walk();
             } else {
-                animationRunner = dispatcher::idle;
+                dispatcher.idle();
             }
-            animationRunner.run();
+        } else if (this.getNavigation().isDone() && this.getTarget() == null) {
+            Vec3 motion = this.getDeltaMovement();
+            double bob = Mth.sin(this.tickCount * 0.08F) * 0.006D;
+            double groundY = this.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, this.getBlockX(), this.getBlockZ());
+            double height = this.getY() - groundY;
+            double correction = height < MIN_HOVER_HEIGHT ? 0.02D : (height > MAX_HOVER_HEIGHT ? -0.02D : 0.0D);
+            this.setDeltaMovement(motion.x * 0.9D, motion.y * 0.8D + bob + correction, motion.z * 0.9D);
         }
     }
 
-    public boolean causeFallDamage(float pFallDistance, float pMultiplier, @NotNull DamageSource pSource) {
+    @Override
+    public void aiStep() {
+        if (this.level().isClientSide) {
+            if (this.random.nextInt(3) == 0) {
+                this.level().addParticle(ParticleTypes.END_ROD, this.getRandomX(0.25D), this.getRandomY(), this.getRandomZ(0.25D), 0.0D, 0.0D, 0.0D);
+            }
+        }
+        super.aiStep();
+    }
+
+    @Override
+    public boolean causeFallDamage(float fallDistance, float multiplier, @NotNull DamageSource source) {
         return false;
     }
 
-    protected void checkFallDamage(double pY, boolean pOnGround, @NotNull BlockState pState, @NotNull BlockPos pPos) {
+    @Override
+    protected void checkFallDamage(double y, boolean onGround, @NotNull BlockState state, @NotNull BlockPos pos) {
     }
 
+    @Override
     public boolean isSensitiveToWater() {
         return true;
     }
 
-
-
-    public boolean doHurtTarget(@NotNull Entity pEntity) {
-        if (!super.doHurtTarget(pEntity)) {
+    @Override
+    public boolean doHurtTarget(@NotNull Entity entity) {
+        if (!super.doHurtTarget(entity)) {
             return false;
-        } else {
-            if (pEntity instanceof LivingEntity) {
-                pEntity.igniteForSeconds(20);
-            }
-            return true;
         }
+        if (entity instanceof LivingEntity) {
+            entity.igniteForSeconds(5);
+        }
+        return true;
     }
 
+    @Override
+    public boolean removeWhenFarAway(double distance) {
+        return !this.summoned && super.removeWhenFarAway(distance);
+    }
+
+    @Override
+    public void addAdditionalSaveData(@NotNull CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putBoolean("Summoned", this.summoned);
+    }
+
+    @Override
+    public void readAdditionalSaveData(@NotNull CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.summoned = tag.getBoolean("Summoned");
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
         return SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM;
     }
 
-    protected SoundEvent getHurtSound(@NotNull DamageSource damageSourceIn) {
+    @Override
+    protected SoundEvent getHurtSound(@NotNull DamageSource source) {
         return SoundEvents.ALLAY_HURT;
     }
 
+    @Override
     protected SoundEvent getDeathSound() {
         return SoundEvents.ALLAY_DEATH;
     }
 
+    @Override
     protected float getSoundVolume() {
         return 0.2F;
     }
 
-    protected boolean isFlapping() {
-        return this.flyDist > this.nextFlap;
-    }
-
+    @Override
     public boolean isPushable() {
         return true;
     }
 
-    protected void doPush(@NotNull Entity pEntity) {
-        if (!(pEntity instanceof Player)) {
-            super.doPush(pEntity);
+    @Override
+    protected void doPush(@NotNull Entity entity) {
+        if (!(entity instanceof Player)) {
+            super.doPush(entity);
         }
-    }
-
-    public void aiStep() {
-        if (this.level().isClientSide) {
-            for(int i = 0; i < 2; ++i) {
-                this.level().addParticle(ParticleTypes.END_ROD, this.getRandomX(0.25D), this.getRandomY(), this.getRandomZ(0.25D), 0.0D, 0.0D, 0.0D);
-            }
-        }
-
-        super.aiStep();
     }
 
     public boolean isFlying() {
-        return !this.onGround();
+        return true;
     }
 
+    @Override
     public @NotNull Vec3 getLeashOffset() {
         return new Vec3(0.0D, 0.5F * this.getEyeHeight(), this.getBbWidth() * 0.4F);
     }
 
-    protected void onFlap() {
-        this.nextFlap = this.flyDist + this.flapSpeed / 2.0F;
-    }
+    static class HoverWanderGoal extends Goal {
+        private final OnibiEntity onibi;
 
-    static class SpiritFloatGoal extends WaterAvoidingRandomFlyingGoal {
-        public SpiritFloatGoal(PathfinderMob pMob, double pSpeed) {
-            super(pMob, pSpeed);
+        HoverWanderGoal(OnibiEntity onibi) {
+            this.onibi = onibi;
+            this.setFlags(EnumSet.of(Flag.MOVE));
         }
 
-        @javax.annotation.Nullable
-        protected Vec3 getPosition() {
-            Vec3 vec3 = null;
-            if (this.mob.isInWater()) {
-                vec3 = LandRandomPos.getPos(this.mob, 15, 15);
-            }
-
-            if (this.mob.getRandom().nextFloat() >= this.probability) {
-                vec3 = this.getTreePos();
-            }
-
-            if (this.mob.getTarget() != null) {
-                vec3 = this.mob.getTarget().getPosition(20);
-            }
-
-            return vec3 == null ? super.getPosition() : vec3;
+        @Override
+        public boolean canUse() {
+            return this.onibi.getTarget() == null && this.onibi.getNavigation().isDone() && this.onibi.getRandom().nextInt(60) == 0;
         }
 
-        @javax.annotation.Nullable
-        private Vec3 getTreePos() {
-            BlockPos blockpos = this.mob.blockPosition();
-            BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
-            BlockPos.MutableBlockPos blockpos$mutableblockpos1 = new BlockPos.MutableBlockPos();
+        @Override
+        public boolean canContinueToUse() {
+            return this.onibi.getTarget() == null && this.onibi.getNavigation().isInProgress();
+        }
 
-            for(BlockPos blockpos1 : BlockPos.betweenClosed(Mth.floor(this.mob.getX() - 3.0D), Mth.floor(this.mob.getY() - 6.0D), Mth.floor(this.mob.getZ() - 3.0D), Mth.floor(this.mob.getX() + 3.0D), Mth.floor(this.mob.getY() + 6.0D), Mth.floor(this.mob.getZ() + 3.0D))) {
-                if (!blockpos.equals(blockpos1)) {
-                    BlockState blockstate = this.mob.level().getBlockState(blockpos$mutableblockpos1.setWithOffset(blockpos1, Direction.DOWN));
-                    boolean flag = blockstate.getBlock() instanceof LeavesBlock || blockstate.is(BlockTags.LOGS);
-                    if (flag && this.mob.level().isEmptyBlock(blockpos1) && this.mob.level().isEmptyBlock(blockpos$mutableblockpos.setWithOffset(blockpos1, Direction.UP))) {
-                        return Vec3.atBottomCenterOf(blockpos1);
-                    }
+        @Override
+        public void start() {
+            Vec3 target = this.findTarget();
+            if (target != null) {
+                this.onibi.getNavigation().moveTo(target.x, target.y, target.z, 0.7D);
+            }
+        }
+
+        private Vec3 findTarget() {
+            for (int attempt = 0; attempt < 10; attempt++) {
+                double x = this.onibi.getX() + (this.onibi.getRandom().nextDouble() * 2.0D - 1.0D) * 10.0D;
+                double z = this.onibi.getZ() + (this.onibi.getRandom().nextDouble() * 2.0D - 1.0D) * 10.0D;
+                int groundY = this.onibi.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+                double y = groundY + MIN_HOVER_HEIGHT + this.onibi.getRandom().nextDouble() * (MAX_HOVER_HEIGHT - MIN_HOVER_HEIGHT);
+                BlockPos pos = BlockPos.containing(x, y, z);
+                if (this.onibi.level().isEmptyBlock(pos) && this.onibi.level().getFluidState(pos.below()).isEmpty()) {
+                    return new Vec3(x, y, z);
                 }
             }
-
             return null;
         }
     }
-
 }

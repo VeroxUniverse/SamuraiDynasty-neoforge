@@ -31,7 +31,7 @@ public class ShurikenItem extends Item implements ProjectileItem {
     public static final float BASE_DAMAGE = 8.0F;
     public static final float SHOOT_POWER = 2.5F;
 
-    public ShurikenItem(Item.Properties pProperties) {
+    public ShurikenItem(Properties pProperties) {
         super(pProperties);
     }
 
@@ -67,7 +67,7 @@ public class ShurikenItem extends Item implements ProjectileItem {
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
 
         components.add(Component.literal("Throwable Item:").withStyle(ChatFormatting.GRAY));
         components.add(Component.literal(" 6 Ranged Damage").withStyle(ChatFormatting.DARK_GREEN));

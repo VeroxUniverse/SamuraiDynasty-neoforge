@@ -7,11 +7,8 @@
   ],
   "placement": {
     "salt": 98237465,
-
-    "spacing": 3,
-
-    "separation": 1,
-
+    "spacing": 5,
+    "separation": 2,
     "type": "minecraft:random_spread"
   }
 }

@@ -152,13 +152,13 @@
 	],
 	"display": {
 		"thirdperson_righthand": {
-			"rotation": [45, 0, 0],
-			"translation": [0, 1.5, 7.25],
+			"rotation": [15, 0, 0],
+			"translation": [0, 3.9, 7.4],
 			"scale": [0.75, 0.75, 0.75]
 		},
 		"thirdperson_lefthand": {
-			"rotation": [45, 0, 0],
-			"translation": [0, 1.5, 7.25],
+			"rotation": [15, 0, 0],
+			"translation": [0, 3.9, 7.4],
 			"scale": [0.75, 0.75, 0.75]
 		},
 		"firstperson_righthand": {

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "samurai_dynasty:block/taiko_drum"
+    },
+    "facing=east": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 270
+    }
+  }
+}

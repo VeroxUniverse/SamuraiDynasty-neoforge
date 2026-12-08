@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_mask_white",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_mask_blue",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:kitsune_mask",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:kitsune_mask_blue",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:tengu_mask_white",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:tengu_mask_blue",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_face_mask_white",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_face_mask_blue",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

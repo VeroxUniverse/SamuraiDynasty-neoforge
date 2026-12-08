@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "BRB",
+    "SSS"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:wind_charge"
+    },
+    "B": {
+      "item": "minecraft:breeze_rod"
+    },
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "S": {
+      "item": "samurai_dynasty:spirit_stone_bricks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "samurai_dynasty:storm_totem"
+  }
+}

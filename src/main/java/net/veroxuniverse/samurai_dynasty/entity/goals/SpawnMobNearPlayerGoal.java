@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.monster.Silverfish;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.veroxuniverse.samurai_dynasty.entity.ModEntityTypes;
@@ -71,6 +70,7 @@ public class SpawnMobNearPlayerGoal<T extends Mob> extends Goal {
         if (level.isEmptyBlock(spawnPos) && spawnPos.getY() < level.getMaxBuildHeight()) {
             OnibiEntity onibiEntity = new OnibiEntity(ModEntityTypes.ONIBI.get(), level);
             onibiEntity.moveTo(spawnPos.getX(), spawnPos.getY(), spawnPos.getZ(), mob.getYRot(), 0.0F);
+            onibiEntity.setSummoned(true);
             onibiEntity.setTarget(mob.getTarget());
 
             level.addFreshEntity(onibiEntity);

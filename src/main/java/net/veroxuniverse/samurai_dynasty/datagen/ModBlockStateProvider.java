@@ -10,7 +10,6 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.registry.BlocksRegistry;
 
-import java.util.Map;
 
 public class ModBlockStateProvider extends BlockStateProvider {
     public ModBlockStateProvider(PackOutput output, net.neoforged.neoforge.common.data.ExistingFileHelper exFileHelper) {
@@ -118,53 +117,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         blockItem(BlocksRegistry.TWISTTHORN_TRAPDOOR, "_bottom");
 
         //blockWithItem(BlocksRegistry.CLOUD);
-
-        registerFenceFamily("grated_fence",
-                modLoc("block/template_grated_fence_post"),
-                modLoc("block/template_grated_fence_side"),
-                modLoc("item/template_grated_fence_inventory"),
-                BlocksRegistry.GRATED_FENCES);
-
-        registerFenceFamily("gilded_fence",
-                modLoc("block/template_gilded_fence_post"),
-                modLoc("block/template_gilded_fence_side"),
-                modLoc("item/template_gilded_fence_inventory"),
-                BlocksRegistry.GILDED_FENCES);
-
     }
-
-    private ResourceLocation planksTexture(Block planks) {
-        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(planks);
-        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "block/" + id.getPath());
-    }
-
-    private void registerFenceFamily(String suffix,
-                                     ResourceLocation postTemplate,
-                                     ResourceLocation sideTemplate,
-                                     ResourceLocation inventoryTemplate,
-                                     Map<String, DeferredBlock<Block>> fences) {
-        for (BlocksRegistry.FenceMaterial material : BlocksRegistry.FENCE_MATERIALS) {
-            Block fence = fences.get(material.name()).get();
-            ResourceLocation planks = planksTexture(material.planks().get());
-            String baseName = material.name() + "_" + suffix;
-
-            ModelFile post = models().withExistingParent(baseName + "_post", postTemplate)
-                    .texture("planks", planks);
-            ModelFile side = models().withExistingParent(baseName + "_side", sideTemplate)
-                    .texture("planks", planks);
-
-            getMultipartBuilder(fence)
-                    .part().modelFile(post).addModel().end()
-                    .part().modelFile(side).rotationY(0).uvLock(true).addModel().condition(FenceBlock.NORTH, true).end()
-                    .part().modelFile(side).rotationY(90).uvLock(true).addModel().condition(FenceBlock.EAST, true).end()
-                    .part().modelFile(side).rotationY(180).uvLock(true).addModel().condition(FenceBlock.SOUTH, true).end()
-                    .part().modelFile(side).rotationY(270).uvLock(true).addModel().condition(FenceBlock.WEST, true).end();
-
-            itemModels().withExistingParent(baseName, inventoryTemplate)
-                    .texture("planks", planks);
-        }
-    }
-
 
     private void blockWithItem(DeferredBlock<Block> deferredBlock) {
         simpleBlockWithItem(deferredBlock.get(), cubeAll(deferredBlock.get()));

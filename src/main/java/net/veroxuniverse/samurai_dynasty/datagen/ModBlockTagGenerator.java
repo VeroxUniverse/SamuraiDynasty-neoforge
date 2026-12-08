@@ -7,7 +7,6 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.registry.BlocksRegistry;
-import net.veroxuniverse.samurai_dynasty.utils.ModTags;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.CompletableFuture;
@@ -29,6 +28,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                 .add(BlocksRegistry.TWISTTHORN_LOG.get())
                 .add(BlocksRegistry.STRIPPED_TWISTTHORN_WOOD.get())
                 .add(BlocksRegistry.TWISTTHORN_WOOD.get())
+                .add(BlocksRegistry.DECORATIVE_TAIKO_DRUM.get())
                 .add(BlocksRegistry.TWISTTHORN_BRANCH.get())
                 .add(BlocksRegistry.TWISTTHORN_ROOTS.get())
                 .add(BlocksRegistry.SPIRIT_BLOSSOM_BRANCH.get())
@@ -37,9 +37,6 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                 .add(BlocksRegistry.TWISTTHORN_PLANKS.get())
                 .add(BlocksRegistry.TWISTTHORN_FENCE.get())
                 .add(BlocksRegistry.SPIRIT_BLOSSOM_FENCE.get());
-
-        BlocksRegistry.GRATED_FENCES.values().forEach(fence -> mineableWithAxe.add(fence.get()));
-        BlocksRegistry.GILDED_FENCES.values().forEach(fence -> mineableWithAxe.add(fence.get()));
 
         mineableWithAxe
                 .add(BlocksRegistry.TWISTTHORN_FENCE_GATE.get())
@@ -95,7 +92,22 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                         BlocksRegistry.STONE_LAMP.get(),
                         BlocksRegistry.GRANITE_LAMP.get(),
                         BlocksRegistry.ANDESITE_LAMP.get(),
-                        BlocksRegistry.SPIRIT_LAMP.get());
+                        BlocksRegistry.SPIRIT_LAMP.get(),
+                        BlocksRegistry.SPIRIT_STONE_ROOF_TIP.get(),
+                        BlocksRegistry.BLACKSTONE_ROOF.get(),
+                        BlocksRegistry.BLACKSTONE_ROOF_TOP.get(),
+                        BlocksRegistry.BLACKSTONE_ROOF_TIP.get(),
+                        BlocksRegistry.DEEPSLATE_ROOF.get(),
+                        BlocksRegistry.DEEPSLATE_ROOF_TOP.get(),
+                        BlocksRegistry.DEEPSLATE_ROOF_TIP.get(),
+                        BlocksRegistry.MUD_BRICKS_ROOF.get(),
+                        BlocksRegistry.MUD_BRICKS_ROOF_TOP.get(),
+                        BlocksRegistry.MUD_BRICKS_ROOF_TIP.get(),
+                        BlocksRegistry.STORM_TOTEM.get());
+
+        this.tag(BlockTags.MINEABLE_WITH_HOE)
+                .add(BlocksRegistry.TWISTTHORN_LEAVES.get())
+                .add(BlocksRegistry.SPIRIT_BLOSSOM_LEAVES.get());
 
         this.tag(BlockTags.NEEDS_IRON_TOOL)
                 .add(BlocksRegistry.SPIRIT_STONE_BRICKS.get(),
@@ -126,6 +138,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
                         BlocksRegistry.KAWAUSO_STATUE.get(),
                         BlocksRegistry.SPIRIT_STONE_ROOF.get(),
                         BlocksRegistry.SPIRIT_STONE_ROOF_TOP.get(),
+                        BlocksRegistry.SPIRIT_STONE_ROOF_TIP.get(),
                         BlocksRegistry.SPIRIT_STONE.get());
 
 
@@ -162,13 +175,6 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
        this.tag(BlockTags.FENCE_GATES)
                 .add(BlocksRegistry.TWISTTHORN_FENCE_GATE.get())
                 .add(BlocksRegistry.SPIRIT_BLOSSOM_FENCE_GATE.get());
-
-       var gratedFamily = this.tag(ModTags.GRATED_FENCES);
-        BlocksRegistry.GRATED_FENCES.values().forEach(fence -> gratedFamily.add(fence.get()));
-
-        var gildedFamily = this.tag(ModTags.GILDED_FENCES);
-        BlocksRegistry.GILDED_FENCES.values().forEach(fence -> gildedFamily.add(fence.get()));
-
     }
 
     @Override

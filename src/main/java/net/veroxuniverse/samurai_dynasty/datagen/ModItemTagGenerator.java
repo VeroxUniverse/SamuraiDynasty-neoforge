@@ -28,6 +28,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.get())
                 .add(ItemsRegistry.LIGHT_SAMURAI_HELMET.get())
                 .add(ItemsRegistry.MASTER_SAMURAI_HELMET.get())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_HELMET.get())
                 .add(ItemsRegistry.STEEL_NINJA_HELMET.get())
                 .add(ItemsRegistry.NETHERITE_NINJA_HELMET.get())
                 .add(ItemsRegistry.STRAW_HAT.get());
@@ -37,6 +38,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.NETHERITE_SAMURAI_CHESTPLATE.get())
                 .add(ItemsRegistry.LIGHT_SAMURAI_CHESTPLATE.get())
                 .add(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.get())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_CHESTPLATE.get())
                 .add(ItemsRegistry.STEEL_NINJA_CHESTPLATE.get())
                 .add(ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.get())
                 .add(ItemsRegistry.KIMONO.get());
@@ -46,6 +48,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS.get())
                 .add(ItemsRegistry.LIGHT_SAMURAI_LEGGINGS.get())
                 .add(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.get())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_LEGGINGS.get())
                 .add(ItemsRegistry.NINJA_LEGGINGS.get());
         tag(ItemTags.FOOT_ARMOR_ENCHANTABLE)
                 .add(ItemsRegistry.STEEL_BOOTS.get())
@@ -53,6 +56,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.NETHERITE_SAMURAI_BOOTS.get())
                 .add(ItemsRegistry.LIGHT_SAMURAI_BOOTS.get())
                 .add(ItemsRegistry.MASTER_SAMURAI_BOOTS.get())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_BOOTS.get())
                 .add(ItemsRegistry.STEEL_NINJA_BOOTS.get())
                 .add(ItemsRegistry.NETHERITE_NINJA_BOOTS.get());
 
@@ -62,6 +66,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.get())
                 .add(ItemsRegistry.LIGHT_SAMURAI_HELMET.get())
                 .add(ItemsRegistry.MASTER_SAMURAI_HELMET.get())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_HELMET.get())
                 .add(ItemsRegistry.STEEL_NINJA_HELMET.get())
                 .add(ItemsRegistry.NETHERITE_NINJA_HELMET.get())
                 .add(ItemsRegistry.STRAW_HAT.get())
@@ -70,6 +75,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.NETHERITE_SAMURAI_CHESTPLATE.get())
                 .add(ItemsRegistry.LIGHT_SAMURAI_CHESTPLATE.get())
                 .add(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.get())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_CHESTPLATE.get())
                 .add(ItemsRegistry.STEEL_NINJA_CHESTPLATE.get())
                 .add(ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.get())
                 .add(ItemsRegistry.KIMONO.get())
@@ -78,17 +84,20 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS.get())
                 .add(ItemsRegistry.LIGHT_SAMURAI_LEGGINGS.get())
                 .add(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.get())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_LEGGINGS.get())
                 .add(ItemsRegistry.NINJA_LEGGINGS.get())
                 .add(ItemsRegistry.STEEL_BOOTS.get())
                 .add(ItemsRegistry.STEEL_SAMURAI_BOOTS.get())
                 .add(ItemsRegistry.NETHERITE_SAMURAI_BOOTS.get())
                 .add(ItemsRegistry.LIGHT_SAMURAI_BOOTS.get())
                 .add(ItemsRegistry.MASTER_SAMURAI_BOOTS.get())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_BOOTS.get())
                 .add(ItemsRegistry.STEEL_NINJA_BOOTS.get())
                 .add(ItemsRegistry.NETHERITE_NINJA_BOOTS.get());
 
         tag(ItemTags.BOW_ENCHANTABLE)
-                .add(ItemsRegistry.YUMI.get());
+                .add(ItemsRegistry.YUMI.get())
+                .add(ItemsRegistry.YUMI_TENGU.get());
 
         tag(ItemTags.SWORDS)
                 .add(ItemsRegistry.KATANA.get())
@@ -118,7 +127,13 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.KAMAYARI_NETHERITE.get())
                 .add(ItemsRegistry.KUNAI_NETHERITE.get())
                 .add(ItemsRegistry.SAI_NETHERITE.get())
-                .add(ItemsRegistry.KABUTOWARI_NETHERITE.get());
+                .add(ItemsRegistry.KABUTOWARI_NETHERITE.get())
+                .add(ItemsRegistry.ODACHI_ONI.get())
+                .add(ItemsRegistry.KATANA_KITSUNE.get())
+                .add(ItemsRegistry.KATANA_KITSUNE_BLUE.get())
+                .add(ItemsRegistry.NAGAMAKI_ONIBI.get())
+                .add(ItemsRegistry.KAMA_AKANAME.get())
+                .add(ItemsRegistry.SAI_JOROGUMO.get());
 
         tag(ItemTags.LOGS_THAT_BURN)
                 .add(BlocksRegistry.SPIRIT_BLOSSOM_LOG.get().asItem())
@@ -139,6 +154,7 @@ public class ModItemTagGenerator extends ItemTagsProvider {
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
                 .add(ItemsRegistry.YUMI.get())
+                .add(ItemsRegistry.YUMI_TENGU.get())
                 .add(ItemsRegistry.STEEL_HELMET.get())
                 .add(ItemsRegistry.STEEL_SAMURAI_HELMET.get())
                 .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.get())

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "samurai_dynasty:oni_face_masks_dyeing",
+  "ingredients": [
+    {
+      "tag": "samurai_dynasty:oni_face_masks"
+    },
+    {
+      "tag": "c:dyes/blue"
+    }
+  ],
+  "result": {
+    "id": "samurai_dynasty:oni_face_mask_blue"
+  }
+}

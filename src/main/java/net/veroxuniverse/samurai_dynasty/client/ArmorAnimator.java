@@ -12,7 +12,7 @@ public class ArmorAnimator extends AzItemAnimator {
 
     private static final ResourceLocation ANIMATIONS = ResourceLocation.fromNamespaceAndPath(
             SamuraiDynastyMod.MOD_ID,
-            "animations/armor/empty.animation.json");
+            "animations/empty.animation.json");
 
     @Override
     public void registerControllers(AzAnimationControllerContainer<ItemStack> animationControllerContainer) {

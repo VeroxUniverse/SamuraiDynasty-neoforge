@@ -3,7 +3,6 @@ package net.veroxuniverse.samurai_dynasty.client.entities;
 import mod.azure.azurelib.common.animation.dispatch.command.AzCommand;
 import mod.azure.azurelib.common.animation.play_behavior.AzPlayBehaviors;
 import net.veroxuniverse.samurai_dynasty.entity.custom.OniEntity;
-import net.veroxuniverse.samurai_dynasty.entity.custom.OnibiEntity;
 
 public class OniDispatcher {
     private static final AzCommand IDLE_COMMAND = AzCommand.create(

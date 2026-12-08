@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "samurai_dynasty:forest_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 518277403,
+    "spacing": 14,
+    "separation": 6
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "samurai_dynasty:item/kitsune_mask_red3d"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "samurai_dynasty:item/kitsune_mask_red2d"
+    },
+    "ground": {
+      "parent": "samurai_dynasty:item/kitsune_mask_red2d"
+    },
+    "fixed": {
+      "parent": "samurai_dynasty:item/kitsune_mask_red3d"
+    }
+  }
+}

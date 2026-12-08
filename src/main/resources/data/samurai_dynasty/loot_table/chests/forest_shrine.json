@@ -1,0 +1,282 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 5
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_nugget",
+          "weight": 14,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:steel_nugget",
+          "weight": 12,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 6
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:jade",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:spirit_flame",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:candle",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:cloth",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sweet_berries",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:steel_ingot",
+          "weight": 5,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:lotus_banner_pattern",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 30
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_mask",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_mask_red",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_mask_white",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_mask_blue",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:kitsune_mask",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:kitsune_mask_red",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:kitsune_mask_black",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:kitsune_mask_blue",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:tengu_mask",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:tengu_mask_black",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:tengu_mask_white",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:tengu_mask_blue",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_face_mask",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_face_mask_black",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_face_mask_white",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "samurai_dynasty:oni_face_mask_blue",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

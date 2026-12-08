@@ -19,7 +19,7 @@ public class ThwistthornLeavesBlock extends LeavesBlock {
         return CODEC;
     }
 
-    public ThwistthornLeavesBlock(BlockBehaviour.Properties p_273704_) {
+    public ThwistthornLeavesBlock(Properties p_273704_) {
         super(p_273704_);
     }
 

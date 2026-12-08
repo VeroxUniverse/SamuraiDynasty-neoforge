@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "item": "samurai_dynasty:oni_horn"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "R": {
+      "tag": "c:dyes/red"
+    }
+  },
+  "pattern": [
+    "X X",
+    "SRS",
+    "SSS"
+  ],
+  "result": {
+    "id": "samurai_dynasty:oni_face_mask"
+  }
+}

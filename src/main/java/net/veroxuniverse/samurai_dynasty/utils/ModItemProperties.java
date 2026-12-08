@@ -9,6 +9,7 @@ public class ModItemProperties {
     public static void addCustomItemProperties() {
 
         makeCustomBow(ItemsRegistry.YUMI.get());
+        makeCustomBow(ItemsRegistry.YUMI_TENGU.get());
     }
 
     private static void makeCustomBow(Item item) {

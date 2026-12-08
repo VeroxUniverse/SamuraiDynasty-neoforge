@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "samurai_dynasty:item/ninja_leggings"
+    "layer0": "samurai_dynasty:item/ninja_leggings",
+    "layer1": "samurai_dynasty:item/ninja_leggings_overlay"
   }
 }

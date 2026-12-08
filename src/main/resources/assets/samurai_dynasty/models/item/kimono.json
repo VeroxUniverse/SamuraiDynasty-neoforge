@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "samurai_dynasty:item/kimono"
+    "layer0": "samurai_dynasty:item/kimono",
+    "layer1": "samurai_dynasty:item/kimono_overlay"
   }
 }

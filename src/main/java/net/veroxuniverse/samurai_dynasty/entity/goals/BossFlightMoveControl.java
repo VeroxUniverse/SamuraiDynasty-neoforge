@@ -7,6 +7,8 @@ import net.minecraft.world.phys.Vec3;
 public class BossFlightMoveControl extends MoveControl {
 
     private static final double BASE_SPEED_PER_TICK = 0.5D;
+    private static final double ARRIVE_RADIUS = 3.0D;
+    private static final double STEERING = 0.2D;
 
     public BossFlightMoveControl(Mob mob) {
         super(mob);
@@ -31,9 +33,10 @@ public class BossFlightMoveControl extends MoveControl {
             return;
         }
 
-        double speedPerTick = this.speedModifier * BASE_SPEED_PER_TICK;
+        double arrive = Math.min(1.0D, dist / ARRIVE_RADIUS);
+        double speedPerTick = this.speedModifier * BASE_SPEED_PER_TICK * arrive;
         Vec3 desired = new Vec3(dx / dist, dy / dist, dz / dist).scale(speedPerTick);
         Vec3 current = mob.getDeltaMovement();
-        mob.setDeltaMovement(current.add(desired.subtract(current).scale(0.2D)));
+        mob.setDeltaMovement(current.add(desired.subtract(current).scale(STEERING)));
     }
 }

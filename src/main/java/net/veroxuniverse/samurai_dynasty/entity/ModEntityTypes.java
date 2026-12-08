@@ -43,6 +43,12 @@ public class ModEntityTypes {
                             .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<TamedKitsuneEntity>> TAMED_KITSUNE = registerEntity(
+            "tamed_kitsune",
+            EntityType.Builder.of(TamedKitsuneEntity::new, MobCategory.CREATURE)
+                    .sized(1.3964844F, 1.6f)
+                    .fireImmune()
+                    .setShouldReceiveVelocityUpdates(true));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EnenraEntity>> ENENRA = registerEntity(
             "enenra",
@@ -56,6 +62,27 @@ public class ModEntityTypes {
                             .sized(1.8f, 2.6f)
                             .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<TenguEntity>> TENGU = registerEntity(
+            "tengu",
+                    EntityType.Builder.of(TenguEntity::new, MobCategory.MONSTER)
+                            .sized(0.7f, 2.2f)
+                            .clientTrackingRange(10)
+                            .setShouldReceiveVelocityUpdates(true));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<StormCrystalEntity>> STORM_CRYSTAL = registerEntity(
+            "storm_crystal",
+                    EntityType.Builder.<StormCrystalEntity>of(StormCrystalEntity::new, MobCategory.MISC)
+                            .sized(2.0f, 2.0f)
+                            .fireImmune()
+                            .clientTrackingRange(16)
+                            .updateInterval(Integer.MAX_VALUE));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<KodamaEntity>> KODAMA = registerEntity(
+            "kodama",
+                    EntityType.Builder.of(KodamaEntity::new, MobCategory.CREATURE)
+                            .sized(0.4f, 0.8f)
+                            .clientTrackingRange(8));
 
     public static final DeferredHolder<EntityType<?>, EntityType<OnibiEntity>> ONIBI = registerEntity(
             "onibi",
@@ -96,13 +123,12 @@ public class ModEntityTypes {
             "tanuki",
                     EntityType.Builder.of(TanukiEntity::new, MobCategory.CREATURE)
                             .sized(1.0f, 0.8f)
-                            .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
 
     public static final DeferredHolder<EntityType<?>, EntityType<TwoTailedFox>> TWOTAILED = registerEntity(
             "twotailed",
                     EntityType.Builder.of(TwoTailedFox::new, MobCategory.CREATURE)
-                            .sized(1.0f, 0.8f)
+                            .sized(0.6f, 0.7f)
                             .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
 
@@ -110,7 +136,6 @@ public class ModEntityTypes {
             "kawauso",
                     EntityType.Builder.of(KawausoEntity::new, MobCategory.CREATURE)
                             .sized(1.0f, 0.8f)
-                            .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
 
     /*

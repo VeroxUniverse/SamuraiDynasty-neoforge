@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "facing=north,ritual_stage=0": {
+      "model": "samurai_dynasty:block/taiko_drum"
+    },
+    "facing=north,ritual_stage=1": {
+      "model": "samurai_dynasty:block/taiko_drum"
+    },
+    "facing=north,ritual_stage=2": {
+      "model": "samurai_dynasty:block/taiko_drum"
+    },
+    "facing=north,ritual_stage=3": {
+      "model": "samurai_dynasty:block/taiko_drum"
+    },
+    "facing=north,ritual_stage=4": {
+      "model": "samurai_dynasty:block/taiko_drum"
+    },
+    "facing=north,ritual_stage=5": {
+      "model": "samurai_dynasty:block/taiko_drum"
+    },
+    "facing=north,ritual_stage=6": {
+      "model": "samurai_dynasty:block/taiko_drum"
+    },
+    "facing=east,ritual_stage=0": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 90
+    },
+    "facing=east,ritual_stage=1": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 90
+    },
+    "facing=east,ritual_stage=2": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 90
+    },
+    "facing=east,ritual_stage=3": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 90
+    },
+    "facing=east,ritual_stage=4": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 90
+    },
+    "facing=east,ritual_stage=5": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 90
+    },
+    "facing=east,ritual_stage=6": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 90
+    },
+    "facing=south,ritual_stage=0": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 180
+    },
+    "facing=south,ritual_stage=1": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 180
+    },
+    "facing=south,ritual_stage=2": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 180
+    },
+    "facing=south,ritual_stage=3": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 180
+    },
+    "facing=south,ritual_stage=4": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 180
+    },
+    "facing=south,ritual_stage=5": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 180
+    },
+    "facing=south,ritual_stage=6": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 180
+    },
+    "facing=west,ritual_stage=0": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 270
+    },
+    "facing=west,ritual_stage=1": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 270
+    },
+    "facing=west,ritual_stage=2": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 270
+    },
+    "facing=west,ritual_stage=3": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 270
+    },
+    "facing=west,ritual_stage=4": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 270
+    },
+    "facing=west,ritual_stage=5": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 270
+    },
+    "facing=west,ritual_stage=6": {
+      "model": "samurai_dynasty:block/taiko_drum",
+      "y": 270
+    }
+  }
+}

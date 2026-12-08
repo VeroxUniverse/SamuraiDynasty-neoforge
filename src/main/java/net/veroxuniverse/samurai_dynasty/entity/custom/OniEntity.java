@@ -2,10 +2,12 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import mod.azure.azurelib.common.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -19,10 +21,12 @@ import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.veroxuniverse.samurai_dynasty.client.entities.OniDispatcher;
 import net.veroxuniverse.samurai_dynasty.entity.goals.AnimatedMeleeAttackGoal;
+import net.veroxuniverse.samurai_dynasty.registry.ItemsRegistry;
 
 public class OniEntity extends Monster {
 
@@ -30,16 +34,19 @@ public class OniEntity extends Monster {
 
     public final MoveAnalysis moveAnalysis;
 
+    private boolean weaponGiven;
+
     public OniEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
         this.dispatcher = new OniDispatcher(this);
         this.moveAnalysis = new MoveAnalysis(this);
+        this.setDropChance(EquipmentSlot.MAINHAND, 0.05F);
     }
 
     public static AttributeSupplier setAttributes() {
         return Monster.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 80.0D)
-                .add(Attributes.ATTACK_DAMAGE, 7.0f)
+                .add(Attributes.ATTACK_DAMAGE, 2.0f)
                 .add(Attributes.ATTACK_SPEED, 1.6f)
                 .add(Attributes.FOLLOW_RANGE, 16.0D)
                 .add(Attributes.ATTACK_KNOCKBACK, 1D)
@@ -76,6 +83,29 @@ public class OniEntity extends Monster {
             }
             animationRunner.run();
         }
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!this.level().isClientSide && !this.weaponGiven) {
+            this.weaponGiven = true;
+            if (this.getMainHandItem().isEmpty()) {
+                this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemsRegistry.TETSUBO.get()));
+            }
+        }
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putBoolean("WeaponGiven", this.weaponGiven);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        this.weaponGiven = tag.getBoolean("WeaponGiven");
     }
 
     @Override

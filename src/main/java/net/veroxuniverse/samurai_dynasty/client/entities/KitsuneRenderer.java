@@ -7,11 +7,8 @@ import net.minecraft.Util;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
-import net.veroxuniverse.samurai_dynasty.entity.custom.EnenraEntity;
 import net.veroxuniverse.samurai_dynasty.entity.custom.KitsuneEntity;
-import net.veroxuniverse.samurai_dynasty.entity.custom.TwoTailedFox;
 import net.veroxuniverse.samurai_dynasty.entity.variant.KitsuneVariant;
-import net.veroxuniverse.samurai_dynasty.entity.variant.TwoTailedVariant;
 
 import java.util.Map;
 

@@ -31,8 +31,8 @@ public class DuoBossSpawnerItem extends Item {
 
                 DuoBossPair pair = new DuoBossPair();
                 pair.link(raijin, fujin);
-                raijin.duoBossPair = pair;
-                fujin.duoBossPair = pair;
+                raijin.setDuoPair(pair);
+                fujin.setDuoPair(pair);
 
                 serverLevel.addFreshEntity(raijin);
                 serverLevel.addFreshEntity(fujin);

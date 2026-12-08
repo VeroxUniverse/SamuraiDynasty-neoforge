@@ -20,6 +20,10 @@ public class EnenraAnimator extends AzEntityAnimator<EnenraEntity> {
                 AzAnimationController.builder(this, "base_controller")
                         .build()
         );
+        animationControllerContainer.add(
+                AzAnimationController.builder(this, "attack_controller")
+                        .build()
+        );
     }
 
     @Override

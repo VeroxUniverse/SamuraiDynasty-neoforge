@@ -22,7 +22,7 @@ public class ModHorizontalBlock extends HorizontalDirectionalBlock {
         return CODEC;
     }
 
-    public ModHorizontalBlock(BlockBehaviour.Properties pProperties) {
+    public ModHorizontalBlock(Properties pProperties) {
         super(pProperties);
     }
 

@@ -1,10 +1,9 @@
 package net.veroxuniverse.samurai_dynasty.event;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.Animal;
@@ -12,8 +11,6 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -22,7 +19,6 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.entity.ModEntityTypes;
 import net.veroxuniverse.samurai_dynasty.entity.custom.*;
-import net.veroxuniverse.samurai_dynasty.registry.BlocksRegistry;
 
 public class ModEvents {
 
@@ -34,8 +30,11 @@ public class ModEvents {
             event.put(ModEntityTypes.AKANAME.get(), AkanameEntity.setAttributes());
             event.put(ModEntityTypes.ENENRA.get(), EnenraEntity.setAttributes());
             event.put(ModEntityTypes.ONI.get(), OniEntity.setAttributes());
+            event.put(ModEntityTypes.TENGU.get(), TenguEntity.setAttributes());
             event.put(ModEntityTypes.KITSUNE.get(), KitsuneEntity.setAttributes());
             event.put(ModEntityTypes.ONIBI.get(), OnibiEntity.setAttributes());
+            event.put(ModEntityTypes.KODAMA.get(), KodamaEntity.setAttributes());
+            event.put(ModEntityTypes.TAMED_KITSUNE.get(), TamedKitsuneEntity.setAttributes());
             event.put(ModEntityTypes.JOROGUMO.get(), JorogumoEntity.setAttributes());
             event.put(ModEntityTypes.FUJIN.get(), FujinEntity.setAttributes());
             event.put(ModEntityTypes.RAIJIN.get(), RaijinEntity.setAttributes());
@@ -51,6 +50,10 @@ public class ModEvents {
                     SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     ModEvents::checkCustomNightSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
 
+            event.register(ModEntityTypes.TENGU.get(),
+                    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+
             event.register(ModEntityTypes.ENENRA.get(),
                     SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     ModEvents::checkCustomNightSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
@@ -64,6 +67,14 @@ public class ModEvents {
                     ModEvents::checkCustomNightSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
 
             event.register(ModEntityTypes.JOROGUMO.get(),
+                    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    ModEvents::checkCustomNightSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+
+            event.register(ModEntityTypes.KODAMA.get(),
+                    SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Mob::checkMobSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
+
+            event.register(ModEntityTypes.ONIBI.get(),
                     SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     ModEvents::checkCustomNightSpawnRules, RegisterSpawnPlacementsEvent.Operation.AND);
 

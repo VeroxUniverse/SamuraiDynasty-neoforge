@@ -8,7 +8,12 @@
     "samurai_dynasty:spirit_template_from_nether_bastion2",
     "samurai_dynasty:spirit_template_from_nether_bastion3",
     "samurai_dynasty:spirit_template_from_nether_bastion4",
-    "samurai_dynasty:spirit_template_from_ruined_portal"
+    "samurai_dynasty:spirit_template_from_ruined_portal",
+    "samurai_dynasty:masks_from_simple_dungeon",
+    "samurai_dynasty:masks_from_nether_fortress",
+    "samurai_dynasty:masks_from_bastion_treasure",
+    "samurai_dynasty:masks_from_bastion_other",
+    "samurai_dynasty:masks_from_end_city"
   ],
   "replace": false
 }

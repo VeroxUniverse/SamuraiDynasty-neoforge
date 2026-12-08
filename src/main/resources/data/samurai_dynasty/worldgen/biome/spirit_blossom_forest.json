@@ -10,8 +10,8 @@
   "downfall": 0.9,
   "effects": {
     "fog_color": 15138558,
-    "foliage_color": 8171553,
-    "grass_color": 8171553,
+    "foliage_color": 9228195,
+    "grass_color": 7981210,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -22,20 +22,32 @@
       "max_delay": 24000,
       "min_delay": 12000,
       "replace_current_music": false,
-      "sound": "minecraft:music.overworld.forest"
+      "sound": "minecraft:music.overworld.cherry_grove"
     },
     "sky_color": 10353914,
     "water_color": 2873023,
-    "water_fog_color": 2864031
+    "water_fog_color": 2864031,
+    "particle": {
+      "options": {
+        "type": "samurai_dynasty:spirit_blossom_leaves"
+      },
+      "probability": 0.0025
+    },
+    "additions_sound": {
+      "sound": "minecraft:block.amethyst_block.chime",
+      "tick_chance": 0.0004
+    }
   },
   "features": [
     [],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
+      "samurai_dynasty:spirit_blossom_pond_placed"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "samurai_dynasty:andesite_rock_placed",
+      "samurai_dynasty:spirit_stone_rock_placed"
     ],
     [
       "minecraft:monster_room",
@@ -83,11 +95,14 @@
       "minecraft:glow_lichen",
       "minecraft:patch_grass_plain",
       "samurai_dynasty:moss_placed",
+      "samurai_dynasty:spirit_blossom_petals_placed",
       "samurai_dynasty:spirit_blossom_trees",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin"
+      "minecraft:patch_pumpkin",
+      "samurai_dynasty:spirit_fern_placed",
+      "samurai_dynasty:spirit_bamboo_placed"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -108,9 +123,45 @@
     "creature": [
       {
         "type": "minecraft:frog",
-        "maxCount": 3,
+        "weight": 5,
         "minCount": 1,
-        "weight": 5
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:fox",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:rabbit",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "samurai_dynasty:twotailed",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "samurai_dynasty:tanuki",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "samurai_dynasty:komainu",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "samurai_dynasty:kawauso",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],
@@ -174,6 +225,12 @@
         "maxCount": 2,
         "minCount": 1,
         "weight": 20
+      },
+      {
+        "type": "samurai_dynasty:onibi",
+        "weight": 15,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "underground_water_creature": [

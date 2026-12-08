@@ -28,6 +28,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.get());
         basicItem(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.get());
         basicItem(ItemsRegistry.MASTER_SAMURAI_HELMET.get());
+        basicItem(ItemsRegistry.RAIJIN_SAMURAI_BOOTS.get());
+        basicItem(ItemsRegistry.RAIJIN_SAMURAI_CHESTPLATE.get());
+        basicItem(ItemsRegistry.RAIJIN_SAMURAI_LEGGINGS.get());
+        basicItem(ItemsRegistry.RAIJIN_SAMURAI_HELMET.get());
         basicItem(ItemsRegistry.CLOUD_BUCKET.get());
 
         buttonItem(BlocksRegistry.SPIRIT_BLOSSOM_BUTTON, BlocksRegistry.SPIRIT_BLOSSOM_PLANKS);

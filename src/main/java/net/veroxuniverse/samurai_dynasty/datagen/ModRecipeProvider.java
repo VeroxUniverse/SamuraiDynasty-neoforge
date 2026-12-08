@@ -3,7 +3,6 @@ package net.veroxuniverse.samurai_dynasty.datagen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -55,15 +54,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         fenceGateBuilder(BlocksRegistry.TWISTTHORN_FENCE_GATE.get(), Ingredient.of(BlocksRegistry.TWISTTHORN_PLANKS.get())).group("twistthorn_fence_gate")
                 .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(pRecipeOutput);
 
-        for (BlocksRegistry.FenceMaterial material : BlocksRegistry.FENCE_MATERIALS) {
-            ItemLike planks = material.planks().get();
-
-            fenceWithMetalRecipe(pRecipeOutput, BlocksRegistry.GRATED_FENCES.get(material.name()).get(),
-                    planks, Items.IRON_NUGGET, material.name() + "_grated_fence");
-            fenceWithMetalRecipe(pRecipeOutput, BlocksRegistry.GILDED_FENCES.get(material.name()).get(),
-                    planks, Items.GOLD_NUGGET, material.name() + "_gilded_fence");
-        }
-
         for (RoofMaterial roofMaterial : ROOF_MATERIALS) {
             Block base = roofMaterial.base().get();
             roofStonecuttingRecipe(pRecipeOutput, base, roofMaterial.roof().get(), roofMaterial.name() + "_roof");
@@ -104,17 +94,6 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, result)
                 .unlockedBy(getHasName(base), has(base))
                 .save(pRecipeOutput, SamuraiDynastyMod.MOD_ID + ":stones/" + resultName + "_from_" + getItemName(base) + "_stonecutting");
-    }
-
-    private void fenceWithMetalRecipe(RecipeOutput pRecipeOutput, ItemLike fence, ItemLike planks, ItemLike nugget, String group) {
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, fence, 3)
-                .pattern("W#W")
-                .pattern("W#W")
-                .define('W', planks)
-                .define('#', nugget)
-                .group(group)
-                .unlockedBy("has_planks", has(planks))
-                .save(pRecipeOutput);
     }
 
     protected static void oreSmelting(RecipeOutput pRecipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult,

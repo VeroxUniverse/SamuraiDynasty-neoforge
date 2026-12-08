@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "samurai_dynasty:spirit_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "samurai_dynasty:katana_netherite"
+  },
+  "addition": {
+    "item": "samurai_dynasty:kitsune_hide"
+  },
+  "result": {
+    "id": "samurai_dynasty:katana_kitsune_blue"
+  }
+}

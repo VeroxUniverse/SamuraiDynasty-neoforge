@@ -18,7 +18,7 @@ import java.util.List;
 
 public class ArmorMaterialsRegistry{
     public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
-            net.neoforged.neoforge.registries.DeferredRegister.create(Registries.ARMOR_MATERIAL, SamuraiDynastyMod.MOD_ID);
+            DeferredRegister.create(Registries.ARMOR_MATERIAL, SamuraiDynastyMod.MOD_ID);
 
     public static final Holder<ArmorMaterial> NINJA_STEEL =
             ARMOR_MATERIALS.register("ninja_steel", () -> new ArmorMaterial(
@@ -89,6 +89,17 @@ public class ArmorMaterialsRegistry{
                     }), 35, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(Items.NETHERITE_INGOT),
                     List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "samurai_netherite"))),
                     4.0F, 0.2F));
+
+    public static final Holder<ArmorMaterial> SAMURAI_RAIJIN =
+            ARMOR_MATERIALS.register("samurai_raijin", () -> new ArmorMaterial(
+                    Util.make(new EnumMap<>(ArmorItem.Type.class), armor -> {
+                        armor.put(ArmorItem.Type.BOOTS, 5);
+                        armor.put(ArmorItem.Type.LEGGINGS, 8);
+                        armor.put(ArmorItem.Type.CHESTPLATE, 10);
+                        armor.put(ArmorItem.Type.HELMET, 5);
+                    }), 30, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.EMPTY,
+                    List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "samurai_netherite"))),
+                    4.5F, 0.25F));
 
     public static final Holder<ArmorMaterial> STRAW =
             ARMOR_MATERIALS.register("straw", () -> new ArmorMaterial(

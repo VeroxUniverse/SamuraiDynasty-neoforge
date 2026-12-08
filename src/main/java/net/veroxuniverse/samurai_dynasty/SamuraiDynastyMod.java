@@ -17,12 +17,11 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.veroxuniverse.samurai_dynasty.client.armors.kimono.KimonoArmorRenderer;
 import net.veroxuniverse.samurai_dynasty.client.armors.ninja_armor.netherite.NetheriteNinjaArmorRenderer;
 import net.veroxuniverse.samurai_dynasty.client.armors.ninja_armor.steel.SteelNinjaArmorRenderer;
 import net.veroxuniverse.samurai_dynasty.client.armors.samurai_armor.master.MasterSamuraiArmorRenderer;
+import net.veroxuniverse.samurai_dynasty.client.armors.samurai_armor.raijin.RaijinSamuraiArmorRenderer;
 import net.veroxuniverse.samurai_dynasty.client.armors.samurai_armor.netherite.NetheriteSamuraiArmorRenderer;
 import net.veroxuniverse.samurai_dynasty.client.armors.samurai_armor.ronin.RoninSamuraiArmorRenderer;
 import net.veroxuniverse.samurai_dynasty.client.armors.samurai_armor.steel.SteelSamuraiArmorRenderer;
@@ -36,6 +35,7 @@ import net.veroxuniverse.samurai_dynasty.client.weapons.kamayari.KamayariItemNet
 import net.veroxuniverse.samurai_dynasty.client.weapons.kamayari.KamayariItemRenderer;
 import net.veroxuniverse.samurai_dynasty.client.weapons.katana.KatanaItemNetheriteRenderer;
 import net.veroxuniverse.samurai_dynasty.client.weapons.katana.KatanaItemRenderer;
+import net.veroxuniverse.samurai_dynasty.client.weapons.special.SpecialWeaponItemRenderer;
 import net.veroxuniverse.samurai_dynasty.client.weapons.kunai.KunaiItemNetheriteRenderer;
 import net.veroxuniverse.samurai_dynasty.client.weapons.kunai.KunaiItemRenderer;
 import net.veroxuniverse.samurai_dynasty.client.weapons.masakari.MasakariItemNetheriteRenderer;
@@ -54,11 +54,12 @@ import net.veroxuniverse.samurai_dynasty.client.weapons.tonbukiri.TonbukiriItemN
 import net.veroxuniverse.samurai_dynasty.client.weapons.tonbukiri.TonbukiriItemRenderer;
 import net.veroxuniverse.samurai_dynasty.client.weapons.wakizashi.WakizashiItemNetheriteRenderer;
 import net.veroxuniverse.samurai_dynasty.client.weapons.wakizashi.WakizashiItemRenderer;
-import net.veroxuniverse.samurai_dynasty.curios.layers.KitsuneMaskRenderer;
-import net.veroxuniverse.samurai_dynasty.curios.layers.OniMaskRenderer;
+import net.veroxuniverse.samurai_dynasty.curios.layers.MaskRenderers;
 import net.veroxuniverse.samurai_dynasty.datagen.loot.ModLootCodec;
 import net.veroxuniverse.samurai_dynasty.entity.ModEntityTypes;
 import net.veroxuniverse.samurai_dynasty.particle.ModParticles;
+import net.veroxuniverse.samurai_dynasty.recipe.ModRecipes;
+import net.veroxuniverse.samurai_dynasty.worldgen.features.ModFeatures;
 import net.veroxuniverse.samurai_dynasty.registry.*;
 import net.veroxuniverse.samurai_dynasty.utils.ModItemProperties;
 import net.veroxuniverse.samurai_dynasty.worldgen.biomes.ModSurfaceRuleData;
@@ -67,10 +68,10 @@ import net.veroxuniverse.samurai_dynasty.worldgen.biomes.ThwistthornForestRegion
 import net.veroxuniverse.samurai_dynasty.worldgen.features.ModTreeConfiguredFeatures;
 import net.veroxuniverse.samurai_dynasty.worldgen.features.ModTreePlacedFeatures;
 import net.veroxuniverse.samurai_dynasty.worldgen.features.decorators.ModDecoratorTypes;
+import net.veroxuniverse.samurai_dynasty.worldgen.structures.ModStructureTypes;
 import org.slf4j.Logger;
 import terrablender.api.Regions;
 import terrablender.api.SurfaceRuleManager;
-import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
 
 @Mod(SamuraiDynastyMod.MOD_ID)
 public class SamuraiDynastyMod
@@ -96,34 +97,26 @@ public class SamuraiDynastyMod
         ModTreeConfiguredFeatures.register();
         ModTreePlacedFeatures.register();
         ModDecoratorTypes.register(modEventBus);
+        ModFeatures.register(modEventBus);
+        ModStructureTypes.register(modEventBus);
+        ModRecipes.register(modEventBus);
 
         CreativeTabRegistry.register(modEventBus);
-
-        NeoForge.EVENT_BUS.register(this);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-
-        LOGGER.info("HELLO FROM COMMON SETUP");
 
         event.enqueueWork(() -> {
 
             ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(BlocksRegistry.SPIDER_LILLY.getId(), BlocksRegistry.POTTED_SPIDER_LILLY);
 
-            Regions.register(new ThwistthornForestRegion(ResourceLocation.fromNamespaceAndPath(MOD_ID,"maple_forest"),1));
-            Regions.register(new SpiritBlossomForestRegion(ResourceLocation.fromNamespaceAndPath(MOD_ID,"sakura_forest"),1));
+            Regions.register(new ThwistthornForestRegion(ResourceLocation.fromNamespaceAndPath(MOD_ID,"maple_forest"),2));
+            Regions.register(new SpiritBlossomForestRegion(ResourceLocation.fromNamespaceAndPath(MOD_ID,"sakura_forest"),2));
 
             SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, MOD_ID, ModSurfaceRuleData.makeRules());
 
         });
 
-    }
-
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-        // Do something when the server starts
-        LOGGER.info("HELLO from server starting");
     }
 
     // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
@@ -143,6 +136,10 @@ public class SamuraiDynastyMod
 
             AzItemRendererRegistry.register(KatanaItemRenderer::new, ItemsRegistry.KATANA.get());
             AzItemRendererRegistry.register(KatanaItemNetheriteRenderer::new, ItemsRegistry.KATANA_NETHERITE.get());
+            AzItemRendererRegistry.register(() -> new SpecialWeaponItemRenderer("odachi", "odachi_oni"), ItemsRegistry.ODACHI_ONI.get());
+            AzItemRendererRegistry.register(() -> new SpecialWeaponItemRenderer("katana", "katana_kitsune"), ItemsRegistry.KATANA_KITSUNE.get());
+            AzItemRendererRegistry.register(() -> new SpecialWeaponItemRenderer("katana", "katana_kitsune_blue"), ItemsRegistry.KATANA_KITSUNE_BLUE.get());
+            AzItemRendererRegistry.register(() -> new SpecialWeaponItemRenderer("nagamaki", "nagamaki_onibi"), ItemsRegistry.NAGAMAKI_ONIBI.get());
 
             AzItemRendererRegistry.register(KunaiItemRenderer::new, ItemsRegistry.KUNAI.get());
             AzItemRendererRegistry.register(KunaiItemNetheriteRenderer::new, ItemsRegistry.KUNAI_NETHERITE.get());
@@ -186,6 +183,12 @@ public class SamuraiDynastyMod
                     ItemsRegistry.MASTER_SAMURAI_LEGGINGS.get(),
                     ItemsRegistry.MASTER_SAMURAI_BOOTS.get());
 
+            AzArmorRendererRegistry.register(RaijinSamuraiArmorRenderer::new,
+                    ItemsRegistry.RAIJIN_SAMURAI_HELMET.get(),
+                    ItemsRegistry.RAIJIN_SAMURAI_CHESTPLATE.get(),
+                    ItemsRegistry.RAIJIN_SAMURAI_LEGGINGS.get(),
+                    ItemsRegistry.RAIJIN_SAMURAI_BOOTS.get());
+
             AzArmorRendererRegistry.register(NetheriteNinjaArmorRenderer::new,
                     ItemsRegistry.NETHERITE_NINJA_HELMET.get(),
                     ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.get(),
@@ -221,8 +224,12 @@ public class SamuraiDynastyMod
             EntityRenderers.register(ModEntityTypes.AKANAME.get(), AkanameRenderer::new);
             EntityRenderers.register(ModEntityTypes.ENENRA.get(), EnenraRenderer::new);
             EntityRenderers.register(ModEntityTypes.ONI.get(), OniRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TENGU.get(), TenguRenderer::new);
             EntityRenderers.register(ModEntityTypes.ONIBI.get(), OnibiRenderer::new);
+            EntityRenderers.register(ModEntityTypes.KODAMA.get(), KodamaRenderer::new);
+            EntityRenderers.register(ModEntityTypes.STORM_CRYSTAL.get(), StormCrystalRenderer::new);
             EntityRenderers.register(ModEntityTypes.KITSUNE.get(), KitsuneRenderer::new);
+            EntityRenderers.register(ModEntityTypes.TAMED_KITSUNE.get(), TamedKitsuneRenderer::new);
             EntityRenderers.register(ModEntityTypes.JOROGUMO.get(), JorogumoRenderer::new);
             EntityRenderers.register(ModEntityTypes.FUJIN.get(), FujinRenderer::new);
             EntityRenderers.register(ModEntityTypes.RAIJIN.get(), RaijinRenderer::new);
@@ -236,10 +243,7 @@ public class SamuraiDynastyMod
 
             EntityRenderers.register(ModEntityTypes.LIGHTNING_BEAM.get(), LightningBeamRenderer::new);
 
-            CuriosRendererRegistry.register(ItemsRegistry.ONI_MASK.get(), OniMaskRenderer::new);
-            //CuriosRendererRegistry.register(ItemsRegistry.ONI_MASK_RED.get(), OniMaskRedRenderer::new);
-            //CuriosRendererRegistry.register(ItemsRegistry.ONI_MASK_WHITE.get(), OniMaskWhiteRenderer::new);
-            CuriosRendererRegistry.register(ItemsRegistry.KITSUNE_MASK.get(), KitsuneMaskRenderer::new);
+            MaskRenderers.register();
 
             ModItemProperties.addCustomItemProperties();
 

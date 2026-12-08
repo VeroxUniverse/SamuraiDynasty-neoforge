@@ -53,7 +53,7 @@ public class NetheriteKunaiItem extends ESWeaponItem implements ProjectileItem{
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, Item.TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
 
         components.add(Component.literal("Throwable Item:").withStyle(ChatFormatting.GRAY));
         components.add(Component.literal(" " + 8 + " Ranged Damage").withStyle(ChatFormatting.DARK_GREEN));

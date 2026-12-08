@@ -8,11 +8,15 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
-import net.veroxuniverse.samurai_dynasty.curios.KitsuneMaskCurios;
-import net.veroxuniverse.samurai_dynasty.curios.OniMaskCurios;
+import net.veroxuniverse.samurai_dynasty.curios.MaskCurioItem;
+import net.veroxuniverse.samurai_dynasty.curios.MaskKind;
 import net.veroxuniverse.samurai_dynasty.entity.ModEntityTypes;
 import net.veroxuniverse.samurai_dynasty.item.*;
 import net.veroxuniverse.samurai_dynasty.item.armor.*;
+import net.veroxuniverse.samurai_dynasty.item.special.SpecialWeaponItem;
+import net.veroxuniverse.samurai_dynasty.item.special.SpecialWeaponKind;
+import net.veroxuniverse.samurai_dynasty.item.special.TenguYumiItem;
+import net.veroxuniverse.samurai_dynasty.utils.ModTags;
 
 public class ItemsRegistry {
 
@@ -58,6 +62,15 @@ public class ItemsRegistry {
     public static final DeferredHolder<Item, MasterSamuraiArmorItem> MASTER_SAMURAI_BOOTS = ITEMS.register("master_samurai_boots",
             () -> new MasterSamuraiArmorItem(ArmorMaterialsRegistry.SAMURAI_GHOST, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(43)).fireResistant()));
 
+    public static final DeferredHolder<Item, RaijinSamuraiArmorItem> RAIJIN_SAMURAI_HELMET = ITEMS.register("raijin_samurai_helmet",
+            () -> new RaijinSamuraiArmorItem(ArmorMaterialsRegistry.SAMURAI_RAIJIN, ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final DeferredHolder<Item, RaijinSamuraiArmorItem> RAIJIN_SAMURAI_CHESTPLATE = ITEMS.register("raijin_samurai_chestplate",
+            () -> new RaijinSamuraiArmorItem(ArmorMaterialsRegistry.SAMURAI_RAIJIN, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final DeferredHolder<Item, RaijinSamuraiArmorItem> RAIJIN_SAMURAI_LEGGINGS = ITEMS.register("raijin_samurai_leggings",
+            () -> new RaijinSamuraiArmorItem(ArmorMaterialsRegistry.SAMURAI_RAIJIN, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final DeferredHolder<Item, RaijinSamuraiArmorItem> RAIJIN_SAMURAI_BOOTS = ITEMS.register("raijin_samurai_boots",
+            () -> new RaijinSamuraiArmorItem(ArmorMaterialsRegistry.SAMURAI_RAIJIN, ArmorItem.Type.BOOTS, new Item.Properties()));
+
     public static final DeferredHolder<Item, SteelArmorItem> STEEL_HELMET = ITEMS.register("steel_helmet",
             () -> new SteelArmorItem(ArmorMaterialsRegistry.SAMURAI_STEEL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(33))));
     public static final DeferredHolder<Item, SteelArmorItem> STEEL_CHESTPLATE = ITEMS.register("steel_chestplate",
@@ -92,17 +105,37 @@ public class ItemsRegistry {
             () -> new StrawHatArmorItem(ArmorMaterialsRegistry.STRAW, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(15))));
 
     public static final DeferredItem<Item> ONI_MASK = ITEMS.register("oni_mask",
-            () -> new OniMaskCurios(new Item.Properties().fireResistant().stacksTo(1)));
-
-      /*
-    public static final DeferredItem<Item> ONI_MASK_WHITE = ITEMS.register("oni_mask_white",
-            () -> new OniMaskWhiteCurios(new Item.Properties().fireResistant().stacksTo(1)));
+            () -> new MaskCurioItem(MaskKind.ONI_MENPO, new Item.Properties().fireResistant().stacksTo(1)));
     public static final DeferredItem<Item> ONI_MASK_RED = ITEMS.register("oni_mask_red",
-            () -> new OniMaskRedCurios(new Item.Properties().fireResistant().stacksTo(1)));
-    */
-
+            () -> new MaskCurioItem(MaskKind.ONI_MENPO, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> ONI_MASK_WHITE = ITEMS.register("oni_mask_white",
+            () -> new MaskCurioItem(MaskKind.ONI_MENPO, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> ONI_MASK_BLUE = ITEMS.register("oni_mask_blue",
+            () -> new MaskCurioItem(MaskKind.ONI_MENPO, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> ONI_FACE_MASK = ITEMS.register("oni_face_mask",
+            () -> new MaskCurioItem(MaskKind.ONI, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> ONI_FACE_MASK_BLACK = ITEMS.register("oni_face_mask_black",
+            () -> new MaskCurioItem(MaskKind.ONI, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> ONI_FACE_MASK_WHITE = ITEMS.register("oni_face_mask_white",
+            () -> new MaskCurioItem(MaskKind.ONI, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> ONI_FACE_MASK_BLUE = ITEMS.register("oni_face_mask_blue",
+            () -> new MaskCurioItem(MaskKind.ONI, new Item.Properties().fireResistant().stacksTo(1)));
     public static final DeferredItem<Item> KITSUNE_MASK = ITEMS.register("kitsune_mask",
-            () -> new KitsuneMaskCurios(new Item.Properties().fireResistant().stacksTo(1)));
+            () -> new MaskCurioItem(MaskKind.KITSUNE, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> KITSUNE_MASK_RED = ITEMS.register("kitsune_mask_red",
+            () -> new MaskCurioItem(MaskKind.KITSUNE, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> KITSUNE_MASK_BLACK = ITEMS.register("kitsune_mask_black",
+            () -> new MaskCurioItem(MaskKind.KITSUNE, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> KITSUNE_MASK_BLUE = ITEMS.register("kitsune_mask_blue",
+            () -> new MaskCurioItem(MaskKind.KITSUNE, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> TENGU_MASK = ITEMS.register("tengu_mask",
+            () -> new MaskCurioItem(MaskKind.TENGU, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> TENGU_MASK_BLACK = ITEMS.register("tengu_mask_black",
+            () -> new MaskCurioItem(MaskKind.TENGU, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> TENGU_MASK_WHITE = ITEMS.register("tengu_mask_white",
+            () -> new MaskCurioItem(MaskKind.TENGU, new Item.Properties().fireResistant().stacksTo(1)));
+    public static final DeferredItem<Item> TENGU_MASK_BLUE = ITEMS.register("tengu_mask_blue",
+            () -> new MaskCurioItem(MaskKind.TENGU, new Item.Properties().fireResistant().stacksTo(1)));
 
     public static final DeferredItem<Item> KNIVE_HANDLE = ITEMS.register("knive_handle",
             () -> new Item(new Item.Properties()));
@@ -164,25 +197,24 @@ public class ItemsRegistry {
             () -> new WakizashiNetheriteItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
                     .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE, 1, -1.7f)).fireResistant()));
 
-    /*
-
-    public static final DeferredItem<Item> KATANA_ONI = ITEMS.register("katana_oni",
-            () -> new OniKatanaItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
-                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE,2,-2.0f)).rarity(Rarity.RARE).fireResistant()));
+    public static final DeferredItem<Item> ODACHI_ONI = ITEMS.register("odachi_oni",
+            () -> new SpecialWeaponItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE, 3, -2.4f)).rarity(Rarity.RARE).fireResistant(), SpecialWeaponKind.ONI));
     public static final DeferredItem<Item> KATANA_KITSUNE = ITEMS.register("katana_kitsune",
-            () -> new KitsuneKatanaItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
-                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE,2,-2.0f)).rarity(Rarity.RARE).fireResistant()));
+            () -> new SpecialWeaponItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE, 2, -2.0f)).rarity(Rarity.RARE).fireResistant(), SpecialWeaponKind.KITSUNE));
     public static final DeferredItem<Item> KATANA_KITSUNE_BLUE = ITEMS.register("katana_kitsune_blue",
-            () -> new KitsuneKatanaBlueItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
-                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE,2,-2.0f)).rarity(Rarity.RARE).fireResistant()));
-    public static final DeferredItem<Item> KATANA_AKANAME = ITEMS.register("katana_akaname",
-            () -> new AkanameKatanaItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
-                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE,2,-2.0f)).rarity(Rarity.RARE).fireResistant()));
-    public static final DeferredItem<Item> KATANA_JOROGUMO = ITEMS.register("katana_jorogumo",
-            () -> new JorogumoKatanaItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
-                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE,2,-2.0f)).rarity(Rarity.RARE).fireResistant()));
-
-     */
+            () -> new SpecialWeaponItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE, 2, -2.0f)).rarity(Rarity.RARE).fireResistant(), SpecialWeaponKind.KITSUNE_BLUE));
+    public static final DeferredItem<Item> NAGAMAKI_ONIBI = ITEMS.register("nagamaki_onibi",
+            () -> new SpecialWeaponItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE, 2, -2.6f)).rarity(Rarity.RARE).fireResistant(), SpecialWeaponKind.ONIBI));
+    public static final DeferredItem<Item> KAMA_AKANAME = ITEMS.register("kama_akaname",
+            () -> new SpecialWeaponItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE, -1, -1.5f)).rarity(Rarity.RARE).fireResistant(), SpecialWeaponKind.AKANAME));
+    public static final DeferredItem<Item> SAI_JOROGUMO = ITEMS.register("sai_jorogumo",
+            () -> new SpecialWeaponItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(ItemMaterialsRegistry.NETHERITE, -1, -1.5f)).rarity(Rarity.RARE).fireResistant(), SpecialWeaponKind.JOROGUMO));
 
     public static final DeferredItem<Item> NAGINATA_NETHERITE = ITEMS.register("naginata_netherite",
             () -> new NaginataNetheriteItem(ItemMaterialsRegistry.NETHERITE, new Item.Properties()
@@ -223,40 +255,50 @@ public class ItemsRegistry {
 
     public static final DeferredItem<Item> YUMI = ITEMS.register("yumi",
             () -> new YumiBow(new Item.Properties().durability(930)));
+    public static final DeferredItem<Item> YUMI_TENGU = ITEMS.register("yumi_tengu",
+            () -> new TenguYumiItem(new Item.Properties().durability(1240).rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> AKANAME_SPAWN_EGG = ITEMS.register("akaname_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.AKANAME, 0x5e100a, 0xa88c8a,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.AKANAME, 0x212422, 0x3E5A4C,
                     new Item.Properties()));
     public static final DeferredItem<Item> ENENRA_SPAWN_EGG = ITEMS.register("enenra_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.ENENRA, 0x08090a, 0xa88c8a,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.ENENRA, 0x201F1E, 0x5E5A57,
                     new Item.Properties()));
     public static final DeferredItem<Item> ONI_SPAWN_EGG = ITEMS.register("oni_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.ONI, 0xce1841, 0xead9ce,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.ONI, 0x6E192F, 0x29262D,
+                    new Item.Properties()));
+    public static final DeferredItem<Item> TENGU_SPAWN_EGG = ITEMS.register("tengu_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntityTypes.TENGU, 0x7A1530, 0xC9BDB0,
                     new Item.Properties()));
     public static final DeferredItem<Item> KITSUNE_SPAWN_EGG = ITEMS.register("kitsune_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.KITSUNE, 0xff9356, 0xdd0885,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.KITSUNE, 0xD8C1B4, 0xC22E4F,
                     new Item.Properties()));
 
     public static final DeferredItem<Item> KITSUNE_SMALL_SPAWN_EGG = ITEMS.register("kitsune_small_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.TWOTAILED, 0xF1F0ED, 0x2596be,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.TWOTAILED, 0xDAC3B3, 0xA22440,
+                    new Item.Properties()));
+    public static final DeferredItem<Item> STORM_CRYSTAL = ITEMS.register("storm_crystal",
+            () -> new StormCrystalItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(16)));
+    public static final DeferredItem<Item> KODAMA_SPAWN_EGG = ITEMS.register("kodama_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntityTypes.KODAMA, 0x9FE8CF, 0x2FCF8A,
                     new Item.Properties()));
     public static final DeferredItem<Item> ONIBI_SPAWN_EGG = ITEMS.register("onibi_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.ONIBI, 0x85929E, 0x0097FF,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.ONIBI, 0xB5FEF7, 0x04C4F7,
                     new Item.Properties()));
     public static final DeferredItem<Item> JOROGUMO_SPAWN_EGG = ITEMS.register("jorogumo_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.JOROGUMO, 0x5f3799, 0xffcedd,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.JOROGUMO, 0x1D2221, 0x4E3A63,
                     new Item.Properties()));
 
     public static final DeferredItem<Item> KOMAINU_SPAWN_EGG = ITEMS.register("komainu_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.KOMAINU, 0x00ffc8, 0xff7200,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.KOMAINU, 0x8BB59A, 0xFF892F,
                     new Item.Properties()));
 
     public static final DeferredItem<Item> TANUKI_SPAWN_EGG = ITEMS.register("tanuki_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.TANUKI, 0x544719, 0x3186e0,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.TANUKI, 0x3C2F29, 0xC5A56D,
                     new Item.Properties()));
 
     public static final DeferredItem<Item> KAWAUSO_SPAWN_EGG = ITEMS.register("kawauso_spawn_egg",
-            () -> new DeferredSpawnEggItem(ModEntityTypes.KAWAUSO, 0x544719, 0x096e0f,
+            () -> new DeferredSpawnEggItem(ModEntityTypes.KAWAUSO, 0x533723, 0x00D5BA,
                     new Item.Properties()));
 
     public static final DeferredItem<Item> JADE = ITEMS.register("jade",
@@ -283,9 +325,17 @@ public class ItemsRegistry {
 
     public static final DeferredItem<Item> ONI_HORN = ITEMS.register("oni_horn",
             () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> TENGU_FEATHER = ITEMS.register("tengu_feather",
+            () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> STORM_KEY = ITEMS.register("storm_key",
+            () -> new StormKeyItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC)));
 
     public static final DeferredItem<Item> CLOTH = ITEMS.register("cloth",
             () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> LOTUS_BANNER_PATTERN = ITEMS.register("lotus_banner_pattern",
+            () -> new BannerPatternItem(ModTags.LOTUS_PATTERN_ITEM, new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<Item> SPIRIT_UPGRADE_SMITHING_TEMEPLATE = ITEMS.register("spirit_upgrade_smithing_template",
             () -> new Item(new Item.Properties()));

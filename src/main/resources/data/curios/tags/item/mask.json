@@ -2,6 +2,20 @@
   "replace": false,
   "values": [
     "samurai_dynasty:oni_mask",
-    "samurai_dynasty:kitsune_mask"
+    "samurai_dynasty:oni_mask_red",
+    "samurai_dynasty:oni_mask_white",
+    "samurai_dynasty:oni_mask_blue",
+    "samurai_dynasty:kitsune_mask",
+    "samurai_dynasty:kitsune_mask_red",
+    "samurai_dynasty:kitsune_mask_black",
+    "samurai_dynasty:kitsune_mask_blue",
+    "samurai_dynasty:tengu_mask",
+    "samurai_dynasty:tengu_mask_black",
+    "samurai_dynasty:tengu_mask_white",
+    "samurai_dynasty:tengu_mask_blue",
+    "samurai_dynasty:oni_face_mask",
+    "samurai_dynasty:oni_face_mask_black",
+    "samurai_dynasty:oni_face_mask_white",
+    "samurai_dynasty:oni_face_mask_blue"
   ]
 }

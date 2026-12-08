@@ -19,12 +19,8 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.block.*;
-import net.veroxuniverse.samurai_dynasty.utils.ModTags;
 import net.veroxuniverse.samurai_dynasty.worldgen.ModTreeGrowers;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 import java.util.function.Supplier;
 import java.util.function.ToIntFunction;
 
@@ -185,6 +181,12 @@ public class BlocksRegistry {
     public static final DeferredBlock<Block> DEEPSLATE_LAMP = registerBlock("deepslate_lamp",
             () -> new LampBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).lightLevel(p_152607_ -> 14)));
 
+    public static final DeferredBlock<Block> TAIKO_DRUM = registerBlock("taiko_drum",
+            () -> new TaikoDrumBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_PLANKS).strength(-1.0F, 3600000.0F).noOcclusion()));
+    public static final DeferredBlock<Block> DECORATIVE_TAIKO_DRUM = registerBlock("decorative_taiko_drum",
+            () -> new DecorativeTaikoDrumBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_PLANKS).noOcclusion()));
+    public static final DeferredBlock<Block> STORM_TOTEM = registerBlock("storm_totem",
+            () -> new StormTotemBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).noOcclusion().lightLevel(state -> 4)));
 
     public static final DeferredBlock<Block> SPIRIT_BLOSSOM_LOG = registerBlock("spirit_blossom_log",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)));
@@ -271,6 +273,10 @@ public class BlocksRegistry {
             () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET)
                     .strength(4f).noOcclusion().instabreak()));
 
+    public static final DeferredBlock<Block> SPIRIT_BLOSSOM_PETALS = registerBlock("spirit_blossom_petals",
+            () -> new CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET)
+                    .strength(4f).noOcclusion().instabreak()));
+
     public static final DeferredBlock<Block> TWISTTHORN_LOG = registerBlock("twistthorn_log",
             () -> new ModFlammableRotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG)));
     public static final DeferredBlock<Block> STRIPPED_TWISTTHORN_LOG = registerBlock("stripped_twistthorn_log",
@@ -344,41 +350,6 @@ public class BlocksRegistry {
 
     public static final DeferredBlock<Block> CLOUD = registerBlockWithoutItem("cloud",
             () -> new CloudBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL).dynamicShape().mapColor(MapColor.WOOL).noOcclusion()));
-
-    public record FenceMaterial(String name, Supplier<Block> planks) {
-    }
-
-    public static final List<FenceMaterial> FENCE_MATERIALS = List.of(
-            new FenceMaterial("oak", () -> Blocks.OAK_PLANKS),
-            new FenceMaterial("spruce", () -> Blocks.SPRUCE_PLANKS),
-            new FenceMaterial("birch", () -> Blocks.BIRCH_PLANKS),
-            new FenceMaterial("jungle", () -> Blocks.JUNGLE_PLANKS),
-            new FenceMaterial("acacia", () -> Blocks.ACACIA_PLANKS),
-            new FenceMaterial("dark_oak", () -> Blocks.DARK_OAK_PLANKS),
-            new FenceMaterial("mangrove", () -> Blocks.MANGROVE_PLANKS),
-            new FenceMaterial("cherry", () -> Blocks.CHERRY_PLANKS),
-            new FenceMaterial("bamboo", () -> Blocks.BAMBOO_PLANKS),
-            new FenceMaterial("crimson", () -> Blocks.CRIMSON_PLANKS),
-            new FenceMaterial("warped", () -> Blocks.WARPED_PLANKS),
-            new FenceMaterial("twistthorn", () -> TWISTTHORN_PLANKS.get()),
-            new FenceMaterial("spirit_blossom", () -> SPIRIT_BLOSSOM_PLANKS.get())
-    );
-
-    public static final Map<String, DeferredBlock<Block>> GRATED_FENCES = new LinkedHashMap<>();
-    public static final Map<String, DeferredBlock<Block>> GILDED_FENCES = new LinkedHashMap<>();
-
-    static {
-        for (FenceMaterial material : FENCE_MATERIALS) {
-            GRATED_FENCES.put(material.name(), registerBlock(material.name() + "_grated_fence",
-                    () -> new FamilyFenceBlock(ModTags.GRATED_FENCES, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).requiresCorrectToolForDrops())));
-            GILDED_FENCES.put(material.name(), registerBlock(material.name() + "_gilded_fence",
-                    () -> new FamilyFenceBlock(ModTags.GILDED_FENCES, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).requiresCorrectToolForDrops())));
-        }
-    }
-
-    ok warped und crimson braucht die sounds wie auch bamboo und bamboo scheint eine andere textur für die fences zu
-    nehmen heißt für bamboo muss ich das model manuell setzen. und fences verbinden sich ja für gewöhnlich mit
-    vollen blöcken und fence gates.
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);

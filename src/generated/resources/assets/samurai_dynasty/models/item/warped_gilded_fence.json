@@ -1,6 +1,0 @@
-{
-  "parent": "samurai_dynasty:item/template_gilded_fence_inventory",
-  "textures": {
-    "planks": "minecraft:block/warped_planks"
-  }
-}

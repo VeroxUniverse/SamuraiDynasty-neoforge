@@ -147,7 +147,7 @@ public class ThrownShurikenEntity extends AbstractArrow  {
     }
 
     public void tickDespawn() {
-        if (this.pickup != AbstractArrow.Pickup.ALLOWED) {
+        if (this.pickup != Pickup.ALLOWED) {
             super.tickDespawn();
         }
 

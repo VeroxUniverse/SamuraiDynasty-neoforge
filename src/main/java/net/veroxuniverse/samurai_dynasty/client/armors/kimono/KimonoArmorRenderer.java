@@ -5,6 +5,7 @@ import mod.azure.azurelib.common.render.armor.AzArmorRendererConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.client.ArmorAnimator;
+import net.veroxuniverse.samurai_dynasty.item.armor.lib.DyeableClothArmor;
 
 public class KimonoArmorRenderer extends AzArmorRenderer {
     private static final ResourceLocation MODEL = ResourceLocation.fromNamespaceAndPath(
@@ -19,7 +20,11 @@ public class KimonoArmorRenderer extends AzArmorRenderer {
 
     public KimonoArmorRenderer() {
         super(
-                AzArmorRendererConfig.builder(MODEL, TEXTURE)
+                AzArmorRendererConfig.builder(
+                                (entity, stack) -> MODEL,
+                                (entity, stack) -> DyeableClothArmor.texture(stack, "kimono", TEXTURE)
+                        )
+                        .addRenderLayer(new KimonoBannerLayer())
                         .setAnimatorProvider(ArmorAnimator::new)
                         .build()
         );

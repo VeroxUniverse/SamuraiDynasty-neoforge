@@ -149,14 +149,10 @@
   "item.samurai_dynasty.etyrite_samurai_leggings": "Etyrite サムライレギンス",
   "item.samurai_dynasty.etyrite_samurai_boots": "Etyrite サムライブーツ",
   "item.samurai_dynasty.jorogumo_eye": "女郎蜘蛛の目",
-  "item.samurai_dynasty.katana_oni": "鬼のカタナ",
   "item.samurai_dynasty.katana_kitsune": "狐のカタナ",
   "item.samurai_dynasty.katana_kitsune_blue": "鬼火のカタナ",
-  "item.samurai_dynasty.katana_akaname": "あかなめのカタナ",
-  "item.samurai_dynasty.katana_jorogumo": "女郎蜘蛛のカタナ",
   "item.samurai_dynasty.spirit_flame": "魂火",
   "item.samurai_dynasty.spirit_upgrade_smithing_template": "魂の鍛冶型",
-
   "entity.samurai_dynasty.oni": "鬼",
   "entity.samurai_dynasty.akaname": "あかなめ",
   "entity.samurai_dynasty.enenra": "煙々羅",
@@ -167,7 +163,6 @@
   "entity.samurai_dynasty.tanuki": "タヌキ",
   "entity.samurai_dynasty.komainu": "狛犬",
   "entity.samurai_dynasty.kawauso": "かわうそ",
-
   "block.samurai_dynasty.ruby_ore": "ルビー鉱石",
   "block.samurai_dynasty.deepslate_ruby_ore": "深層ルビー鉱石",
   "block.samurai_dynasty.aquamarine_ore": "アクアマリン鉱石",
@@ -203,23 +198,14 @@
   "block.samurai_dynasty.mossy_spirit_stone_brick_wall": "苔むした魂石レンガの塀",
   "block.samurai_dynasty.mossy_spirit_stone_brick_slab": "苔むした魂石レンガのハーフブロック",
   "block.samurai_dynasty.mossy_spirit_stone_brick_stairs": "苔むした魂石レンガの階段",
-
   "itemGroup.samurai_dynasty": "Samurai Dynasty",
-
-  "enchantment.samurai_dynasty.returning_blade": "リターンブレイド",
-
   "item.samurai_dynasty.brass_samurai_helmet.tooltip": "GOGGLES",
   "item.samurai_dynasty.brass_samurai_helmet.tooltip.summary": "Augments your HUD with _miscellaneous information_ about placed components.",
   "item.samurai_dynasty.brass_samurai_helmet.condition1": "When looking at blocks",
   "item.samurai_dynasty.brass_samurai_helmet.behaviour1": "_Kinetic components_ show added _Stress Impact_ or _Capacity_. _Stressometers_ show statistics of their _attached kinetic network_. Some other blocks reveal information such as item and fluid content.",
-
   "info.samurai_dynasty.summary.text": "§8[§7Shift§8]長押しで詳細を表示",
   "info.samurai_dynasty.mask_name.text": "§b鬼の仮面§7による強化",
   "info.samurai_dynasty.mask.ability_1": "§b火炎耐性§7を獲得",
   "info.samurai_dynasty.mask.ability_2": "§b盲目§7に対する耐性",
-  "info.samurai_dynasty.mask.ability_3": "§b鈍足§7に対する耐性",
-
-
-  "enchantment.samurai_dynasty.returning_blade.desc": "クナイを投げても耐久値が落ちない。"
-
+  "info.samurai_dynasty.mask.ability_3": "§b鈍足§7に対する耐性"
 }

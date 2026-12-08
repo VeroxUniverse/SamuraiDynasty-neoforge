@@ -6,7 +6,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.client.ArmorAnimator;
 import net.veroxuniverse.samurai_dynasty.item.armor.NetheriteSamuraiArmorItem;
-import net.veroxuniverse.samurai_dynasty.item.armor.SteelSamuraiArmorItem;
 
 public class NetheriteSamuraiArmorRenderer extends AzArmorRenderer {
 
@@ -17,7 +16,7 @@ public class NetheriteSamuraiArmorRenderer extends AzArmorRenderer {
 
     private static final ResourceLocation DEFAULT_TEXTURE = ResourceLocation.fromNamespaceAndPath(
             SamuraiDynastyMod.MOD_ID,
-            "textures/models/armor/netherite_samurai/gray_netherite_samurai.png"
+            "textures/models/armor/netherite_samurai/gray_netherite_samurai_armor.png"
     );
 
     public NetheriteSamuraiArmorRenderer() {

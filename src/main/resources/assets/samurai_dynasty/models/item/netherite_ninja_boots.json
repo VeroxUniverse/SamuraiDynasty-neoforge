@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "samurai_dynasty:item/netherite_ninja_boots"
+    "layer0": "samurai_dynasty:item/netherite_ninja_boots",
+    "layer1": "samurai_dynasty:item/netherite_ninja_boots_overlay"
   }
 }

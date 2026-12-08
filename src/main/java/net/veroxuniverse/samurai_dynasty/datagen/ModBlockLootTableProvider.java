@@ -101,13 +101,17 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get());
         this.dropSelf(BlocksRegistry.SPIRIT_BLOSSOM_LEAVES.get());
 
-        this.dropSelf(BlocksRegistry.TWISTTHORN_PETALS.get());
+        this.dropSelf(BlocksRegistry.SPIRIT_BLOSSOM_PETALS.get());
 
         this.dropSelf(BlocksRegistry.SPIRIT_BLOSSOM_SAPLING.get());
         this.add(BlocksRegistry.SPIRIT_BLOSSOM_LEAVES.get(), block ->
                 createLeavesDrops(block, BlocksRegistry.SPIRIT_BLOSSOM_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
         this.dropSelf(BlocksRegistry.SPIRIT_MOSS_BLOCK.get());
+
+        this.dropSelf(BlocksRegistry.STORM_TOTEM.get());
+        this.dropSelf(BlocksRegistry.TAIKO_DRUM.get());
+        this.dropSelf(BlocksRegistry.DECORATIVE_TAIKO_DRUM.get());
 
         this.dropSelf(BlocksRegistry.SPIRIT_LAMP.get());
         this.dropSelf(BlocksRegistry.ANDESITE_LAMP.get());
@@ -136,8 +140,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         this.add(BlocksRegistry.TWISTTHORN_SLAB.get(),
                 block -> createSlabItemTable(BlocksRegistry.TWISTTHORN_SLAB.get()));
         this.dropSelf(BlocksRegistry.TWISTTHORN_FENCE.get());
-        BlocksRegistry.GRATED_FENCES.values().forEach(fence -> this.dropSelf(fence.get()));
-        BlocksRegistry.GILDED_FENCES.values().forEach(fence -> this.dropSelf(fence.get()));
         this.dropSelf(BlocksRegistry.TWISTTHORN_FENCE_GATE.get());
         this.dropSelf(BlocksRegistry.TWISTTHORN_BUTTON.get());
         this.dropSelf(BlocksRegistry.TWISTTHORN_PRESSURE_PLATE.get());

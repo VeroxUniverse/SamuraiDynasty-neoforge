@@ -45,7 +45,7 @@ public class LampBlock extends Block {
     public static final EnumProperty<SupportType> SUPPORT_TYPE = EnumProperty.create("support_type", SupportType.class);
     public static final EnumProperty<FlameType> FLAME_TYPE = EnumProperty.create("flame_type", FlameType.class);;
 
-    public LampBlock(BlockBehaviour.Properties properties) {
+    public LampBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(SUPPORT_TYPE, SupportType.NORMAL)

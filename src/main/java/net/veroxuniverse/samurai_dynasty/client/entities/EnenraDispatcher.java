@@ -11,12 +11,17 @@ public class EnenraDispatcher {
             AzPlayBehaviors.LOOP
     );
 
-    private static final AzCommand WALK_COMMAND = AzCommand.create(
+    private static final AzCommand FLY_COMMAND = AzCommand.create(
             "base_controller",
-            "walk",
+            "fly",
             AzPlayBehaviors.LOOP
     );
 
+    private static final AzCommand ATTACK_COMMAND = AzCommand.create(
+            "attack_controller",
+            "attack",
+            AzPlayBehaviors.PLAY_ONCE
+    );
 
     private final EnenraEntity entity;
 
@@ -28,8 +33,11 @@ public class EnenraDispatcher {
         IDLE_COMMAND.sendForEntity(entity);
     }
 
-    public void walk() {
-        WALK_COMMAND.sendForEntity(entity);
+    public void fly() {
+        FLY_COMMAND.sendForEntity(entity);
     }
 
+    public void attack() {
+        ATTACK_COMMAND.sendForEntity(entity);
+    }
 }

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "samurai_dynasty:kitsune_den",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 731942088,
+    "spacing": 24,
+    "separation": 10
+  }
+}

@@ -128,14 +128,12 @@
   "item.samurai_dynasty.cloth": "Tecido",
   "item.samurai_dynasty.kimono": "Quimono",
   "item.samurai_dynasty.kitsune_mask": "Máscara de Kitsune",
-
   "entity.samurai_dynasty.oni": "Oni",
   "entity.samurai_dynasty.akaname": "Akaname",
   "entity.samurai_dynasty.enenra": "Enenra",
   "entity.samurai_dynasty.kitsune": "Kitsune",
   "entity.samurai_dynasty.onibi": "Onibi",
   "entity.samurai_dynasty.jorogumo": "Jorogumo",
-
   "block.samurai_dynasty.ruby_ore": "Minério de Rubi",
   "block.samurai_dynasty.deepslate_ruby_ore": "Minério de Rubi de Ardósia",
   "block.samurai_dynasty.aquamarine_ore": "Minério de Água-Marinha",
@@ -152,20 +150,15 @@
   "block.samurai_dynasty.onyx_block": "Bloco de Ônix",
   "block.samurai_dynasty.silver_block": "Bloco de Prata",
   "block.samurai_dynasty.steel_block": "Bloco de Aço",
-
   "itemGroup.samurai_dynasty": "Samurai Dynasty",
-
   "enchantment.samurai_dynasty.demon_slayer": "Matador de Demônios",
-
   "item.samurai_dynasty.brass_samurai_helmet.tooltip": "Óculos",
   "item.samurai_dynasty.brass_samurai_helmet.tooltip.summary": "Aumenta seu HUD com _informações diversas_ sobre componentes colocados.",
   "item.samurai_dynasty.brass_samurai_helmet.condition1": "Ao olhar para blocos",
   "item.samurai_dynasty.brass_samurai_helmet.behaviour1": "_Componentes cinéticos_ mostram _Impacto de estresse_ ou _Capacidade_ adicionados. _Stressômetros_ mostram estatísticas de sua _rede cinética anexada_. Alguns outros blocos revelam informações como conteúdo de itens e fluidos.",
-
   "info.samurai_dynasty.summary.text": "§8Segure [§7Shift§8] para  Resumo",
   "info.samurai_dynasty.mask_name.text": "§7Aprimorado com §bMáscara de Oni§7.",
   "info.samurai_dynasty.mask.ability_1": "§7Aplica §bResistência ao Fogo§7.",
   "info.samurai_dynasty.mask.ability_2": "§7Imunidade a §bCegueira§7.",
   "info.samurai_dynasty.mask.ability_3": "§7Imunidade a §bLentidão§7."
-
 }

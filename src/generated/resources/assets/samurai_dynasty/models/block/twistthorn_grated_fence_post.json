@@ -1,6 +1,0 @@
-{
-  "parent": "samurai_dynasty:block/template_grated_fence_post",
-  "textures": {
-    "planks": "samurai_dynasty:block/twistthorn_planks"
-  }
-}

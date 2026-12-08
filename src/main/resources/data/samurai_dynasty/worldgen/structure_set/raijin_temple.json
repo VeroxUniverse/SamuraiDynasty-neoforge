@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "samurai_dynasty:raijin_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 418273650,
+    "spacing": 80,
+    "separation": 40
+  }
+}

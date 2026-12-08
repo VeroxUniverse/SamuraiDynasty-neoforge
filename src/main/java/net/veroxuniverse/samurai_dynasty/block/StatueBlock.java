@@ -30,7 +30,7 @@ public class StatueBlock extends HorizontalDirectionalBlock {
 
     public static final MapCodec<StatueBlock> CODEC = simpleCodec(StatueBlock::new);
 
-    public StatueBlock(BlockBehaviour.Properties pProperties) {
+    public StatueBlock(Properties pProperties) {
         super(pProperties);
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)

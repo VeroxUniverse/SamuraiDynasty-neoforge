@@ -7,6 +7,8 @@ public interface DuoBossMob {
 
     DuoBossPair getDuoPair();
 
+    void setDuoPair(DuoBossPair pair);
+
     void performSignatureAttack(LivingEntity target);
 
     int getSignatureAnimationDuration();
@@ -19,5 +21,8 @@ public interface DuoBossMob {
 
     default boolean hasForcedSignatureChain() {
         return false;
+    }
+
+    default void setPreferredHoverOffset(double offset) {
     }
 }

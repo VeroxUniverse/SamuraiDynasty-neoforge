@@ -140,7 +140,7 @@
   "item.samurai_dynasty.cloth": "Ткань",
   "item.samurai_dynasty.kimono": "Кимоно",
   "item.samurai_dynasty.kitsune_mask": "Маска Кицунэ",
- "item.samurai_dynasty.living_samurai_helmet": "Живой самурайский шлем",
+  "item.samurai_dynasty.living_samurai_helmet": "Живой самурайский шлем",
   "item.samurai_dynasty.living_samurai_chestplate": "Живой самурайский нагрудник",
   "item.samurai_dynasty.living_samurai_leggings": "Живые самурайские поножи",
   "item.samurai_dynasty.living_samurai_boots": "Живые самурайские ботинки",
@@ -149,14 +149,10 @@
   "item.samurai_dynasty.etyrite_samurai_leggings": "Этиритовые самурайские поножи",
   "item.samurai_dynasty.etyrite_samurai_boots": "Этиритовые самурайские ботинки",
   "item.samurai_dynasty.jorogumo_eye": "Глаз Дзёрогумо",
-  "item.samurai_dynasty.katana_oni": "Катана Они",
   "item.samurai_dynasty.katana_kitsune": "Катана Кицунэ",
   "item.samurai_dynasty.katana_kitsune_blue": "Катана Ониби",
-  "item.samurai_dynasty.katana_akaname": "Катана Аканамэ",
-  "item.samurai_dynasty.katana_jorogumo": "Катана Дзёрогумо",
   "item.samurai_dynasty.spirit_flame": "Огонь Ониби",
   "item.samurai_dynasty.spirit_upgrade_smithing_template": "Кузнечный шаблон духа",
-
   "entity.samurai_dynasty.oni": "Они",
   "entity.samurai_dynasty.akaname": "Аканамэ",
   "entity.samurai_dynasty.enenra": "Энэнра",
@@ -167,7 +163,6 @@
   "entity.samurai_dynasty.tanuki": "Тануки",
   "entity.samurai_dynasty.komainu": "Комаину",
   "entity.samurai_dynasty.kawauso": "Каваусо",
-
   "block.samurai_dynasty.ruby_ore": "Рубиновая руда",
   "block.samurai_dynasty.deepslate_ruby_ore": "Рубиноносный глубинный сланец",
   "block.samurai_dynasty.aquamarine_ore": "Аквамариновая руда",
@@ -203,20 +198,15 @@
   "block.samurai_dynasty.mossy_spirit_stone_brick_wall": "Ограда из замшелого духокаменного кирпича",
   "block.samurai_dynasty.mossy_spirit_stone_brick_slab": "Плита из замшелого духокаменного кирпича",
   "block.samurai_dynasty.mossy_spirit_stone_brick_stairs": "Ступеньки из замшелого духокаменного кирпича",
-
   "itemGroup.samurai_dynasty": "Samurai Dynasty",
-
   "enchantment.samurai_dynasty.demon_slayer": "Убийца демонов",
-
   "item.samurai_dynasty.brass_samurai_helmet.tooltip": "GOGGLES",
   "item.samurai_dynasty.brass_samurai_helmet.tooltip.summary": "Добавляет к HUD _прочую информацию_ о поставленных компонентах.",
   "item.samurai_dynasty.brass_samurai_helmet.condition1": "Когда смотрите на блоки",
   "item.samurai_dynasty.brass_samurai_helmet.behaviour1": "_Кинетические приборы_ показывают применяемую _нагрузку_ или _мощность_. _Стрессометры_ показывают статистику присоединённой _кинетической сети_. Некоторые предметы также показывают находящиеся в них предметы или жидкость..",
-
   "info.samurai_dynasty.summary.text": "§8Нажмите [§7Shift§8] для информации",
   "info.samurai_dynasty.mask_name.text": "§7С §bМаской Они§7.",
   "info.samurai_dynasty.mask.ability_1": "§7Повышает §bСопротивление к огню§7.",
   "info.samurai_dynasty.mask.ability_2": "§7Иммунитет к §bСлепоте§7.",
   "info.samurai_dynasty.mask.ability_3": "§7Иммунитет к §bЗамедлению§7."
-
 }
