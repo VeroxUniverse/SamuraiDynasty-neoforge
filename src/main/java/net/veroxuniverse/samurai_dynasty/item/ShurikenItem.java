@@ -9,21 +9,25 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 import net.veroxuniverse.samurai_dynasty.entity.custom.ThrownShurikenEntity;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 public class ShurikenItem extends Item implements ProjectileItem {
 
@@ -35,15 +39,17 @@ public class ShurikenItem extends Item implements ProjectileItem {
         super(pProperties);
     }
 
-    public boolean canAttackBlock(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer) {
-        return !pPlayer.isCreative();
+    @Override
+    public boolean canDestroyBlock(ItemStack pStack, BlockState pState, Level pLevel, BlockPos pPos, LivingEntity pUser) {
+        return !(pUser instanceof Player pPlayer && pPlayer.isCreative());
     }
 
-    public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pHand) {
+    @Override
+    public InteractionResult use(Level pLevel, Player pPlayer, InteractionHand pHand) {
         ItemStack itemstack = pPlayer.getItemInHand(pHand);
-        pPlayer.getCooldowns().addCooldown(this, 10);
+        pPlayer.getCooldowns().addCooldown(itemstack, 10);
         pLevel.playSound(null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(), SoundEvents.TRIDENT_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (pLevel.getRandom().nextFloat() * 0.4F + 0.8F));
-        if (!pLevel.isClientSide) {
+        if (!pLevel.isClientSide()) {
 
             float playerYaw = pPlayer.getYHeadRot();
             float playerPitch = pPlayer.getXRot();
@@ -63,16 +69,16 @@ public class ShurikenItem extends Item implements ProjectileItem {
             itemstack.shrink(1);
         }
 
-        return InteractionResultHolder.sidedSuccess(itemstack, pLevel.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack stack, TooltipContext context, @NotNull List<Component> components, @NotNull TooltipFlag flag) {
+    public void appendHoverText(@NotNull ItemStack stack, @NotNull TooltipContext context, @NotNull TooltipDisplay display, @NotNull Consumer<Component> components, @NotNull TooltipFlag flag) {
 
-        components.add(Component.literal("Throwable Item:").withStyle(ChatFormatting.GRAY));
-        components.add(Component.literal(" 6 Ranged Damage").withStyle(ChatFormatting.DARK_GREEN));
+        components.accept(Component.literal("Throwable Item:").withStyle(ChatFormatting.GRAY));
+        components.accept(Component.literal(" 6 Ranged Damage").withStyle(ChatFormatting.DARK_GREEN));
 
-        super.appendHoverText(stack, context, components, flag);
+        super.appendHoverText(stack, context, display, components, flag);
     }
 
     @Override
@@ -83,7 +89,7 @@ public class ShurikenItem extends Item implements ProjectileItem {
     }
 
     @Override
-    public boolean canPerformAction(ItemStack stack, net.neoforged.neoforge.common.ItemAbility itemAbility) {
+    public boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
         return ItemAbilities.DEFAULT_TRIDENT_ACTIONS.contains(itemAbility);
     }
 }

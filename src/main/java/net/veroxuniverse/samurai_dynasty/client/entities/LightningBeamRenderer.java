@@ -3,11 +3,11 @@ package net.veroxuniverse.samurai_dynasty.client.entities;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -121,7 +121,7 @@ public class LightningBeamRenderer extends EntityRenderer<LightningBeamEntity> {
     }
 
     @Override
-    public @NotNull ResourceLocation getTextureLocation(@NotNull LightningBeamEntity entity) {
+    public @NotNull Identifier getTextureLocation(@NotNull LightningBeamEntity entity) {
         return TextureAtlas.LOCATION_BLOCKS;
     }
 }

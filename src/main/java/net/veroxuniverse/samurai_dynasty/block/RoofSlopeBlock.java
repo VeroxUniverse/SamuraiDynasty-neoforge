@@ -121,7 +121,7 @@ public class RoofSlopeBlock extends HorizontalDirectionalBlock {
     @Override
     protected void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, BlockPos pFromPos, boolean pIsMoving) {
         super.neighborChanged(pState, pLevel, pPos, pBlock, pFromPos, pIsMoving);
-        if (!pLevel.isClientSide) {
+        if (!pLevel.isClientSide()) {
             BlockState newState = pState.setValue(SHAPE, getRoofShape(pState, pLevel, pPos));
             if (newState != pState) {
                 pLevel.setBlock(pPos, newState, 3);

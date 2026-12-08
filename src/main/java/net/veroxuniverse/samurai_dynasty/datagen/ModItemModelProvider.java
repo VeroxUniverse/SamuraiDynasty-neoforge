@@ -1,7 +1,7 @@
 package net.veroxuniverse.samurai_dynasty.datagen;
 
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -49,31 +49,31 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     private ItemModelBuilder saplingItem(DeferredBlock<Block> item) {
         return withExistingParent(item.getId().getPath(),
-                ResourceLocation.parse("item/generated")).texture("layer0",
-                ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,"block/" + item.getId().getPath()));
+                Identifier.parse("item/generated")).texture("layer0",
+                Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,"block/" + item.getId().getPath()));
     }
 
     public void flowerItem(DeferredBlock<Block> block) {
         this.withExistingParent(block.getId().getPath(), mcLoc("item/generated"))
-                .texture("layer0",  ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
+                .texture("layer0",  Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
                         "block/" + block.getId().getPath()));
     }
 
     public void buttonItem(DeferredBlock<Block> block, DeferredBlock<Block> baseBlock) {
         this.withExistingParent(block.getId().getPath(), mcLoc("block/button_inventory"))
-                .texture("texture",  ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
+                .texture("texture",  Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
                         "block/" + baseBlock.getId().getPath()));
     }
 
     public void fenceItem(DeferredBlock<Block> block, DeferredBlock<Block> baseBlock) {
         this.withExistingParent(block.getId().getPath(), mcLoc("block/fence_inventory"))
-                .texture("texture",  ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
+                .texture("texture",  Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
                         "block/" + baseBlock.getId().getPath()));
     }
 
     public void wallItem(DeferredBlock<Block> block, DeferredBlock<Block> baseBlock) {
         this.withExistingParent(block.getId().getPath(), mcLoc("block/wall_inventory"))
-                .texture("wall",  ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
+                .texture("wall",  Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
                         "block/" + baseBlock.getId().getPath()));
     }
 }

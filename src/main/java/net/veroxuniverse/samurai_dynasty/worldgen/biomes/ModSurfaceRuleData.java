@@ -1,65 +1,75 @@
 package net.veroxuniverse.samurai_dynasty.worldgen.biomes;
 
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Noises;
-import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.world.level.levelgen.material.MaterialRules;
+import net.minecraft.world.level.levelgen.material.condition.MaterialCondition;
+import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
+import net.minecraft.world.level.levelgen.placement.CaveSurface;
 
 public class ModSurfaceRuleData {
 
-    private static final SurfaceRules.RuleSource DIRT = makeStateRule(Blocks.DIRT);
-    private static final SurfaceRules.RuleSource GRASS_BLOCK = makeStateRule(Blocks.GRASS_BLOCK);
-    private static final SurfaceRules.RuleSource PODZOL = makeStateRule(Blocks.PODZOL);
-    private static final SurfaceRules.RuleSource COARSE_DIRT = makeStateRule(Blocks.COARSE_DIRT);
-    private static final SurfaceRules.RuleSource MOSS_BLOCK = makeStateRule(Blocks.MOSS_BLOCK);
+    private static final MaterialRule DIRT = makeStateRule(Blocks.DIRT);
+    private static final MaterialRule GRASS_BLOCK = makeStateRule(Blocks.GRASS_BLOCK);
+    private static final MaterialRule PODZOL = makeStateRule(Blocks.PODZOL);
+    private static final MaterialRule COARSE_DIRT = makeStateRule(Blocks.COARSE_DIRT);
+    private static final MaterialRule MOSS_BLOCK = makeStateRule(Blocks.MOSS_BLOCK);
 
     private static final double TWISTTHORN_COARSE_NOISE = 0.22D;
     private static final double TWISTTHORN_PODZOL_NOISE = 0.08D;
     private static final double SPIRIT_BLOSSOM_MOSS_NOISE = -0.22D;
 
-    public static SurfaceRules.RuleSource makeRules() {
-        SurfaceRules.ConditionSource isAtOrAboveWaterLevel = SurfaceRules.waterBlockCheck(-1, 0);
-        SurfaceRules.ConditionSource abovePreSurface = SurfaceRules.abovePreliminarySurface();
+    public static MaterialRule makeRules(RegistryAccess registryAccess) {
+        HolderGetter<Biome> biomes = registryAccess.lookupOrThrow(Registries.BIOME);
+        MaterialCondition isAtOrAboveWaterLevel = MaterialRules.waterBlockCheck(-1, 0);
+        MaterialCondition abovePreSurface = MaterialRules.abovePreliminarySurface();
+        MaterialCondition onFloor = MaterialRules.stoneDepthCheck(0, false, CaveSurface.FLOOR);
 
-        SurfaceRules.RuleSource twistthornTop = SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, TWISTTHORN_COARSE_NOISE, Double.MAX_VALUE), COARSE_DIRT),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, TWISTTHORN_PODZOL_NOISE, Double.MAX_VALUE), PODZOL),
+        MaterialRule twistthornTop = MaterialRules.sequence(
+                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(Noises.SURFACE, TWISTTHORN_COARSE_NOISE, Double.MAX_VALUE), COARSE_DIRT),
+                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(Noises.SURFACE, TWISTTHORN_PODZOL_NOISE, Double.MAX_VALUE), PODZOL),
                 GRASS_BLOCK
         );
 
-        SurfaceRules.RuleSource spiritBlossomTop = SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.SURFACE, -Double.MAX_VALUE, SPIRIT_BLOSSOM_MOSS_NOISE), MOSS_BLOCK),
+        MaterialRule spiritBlossomTop = MaterialRules.sequence(
+                MaterialRules.ifTrue(MaterialRules.noiseCondition2d(Noises.SURFACE, -Double.MAX_VALUE, SPIRIT_BLOSSOM_MOSS_NOISE), MOSS_BLOCK),
                 GRASS_BLOCK
         );
 
-        return SurfaceRules.sequence(
-                SurfaceRules.ifTrue(
-                        SurfaceRules.isBiome(ModBiomes.TWISTTHORN_FOREST),
-                        surface(abovePreSurface, isAtOrAboveWaterLevel, twistthornTop)
+        return MaterialRules.sequence(
+                MaterialRules.ifTrue(
+                        MaterialRules.isBiome(biomes, ModBiomes.TWISTTHORN_FOREST),
+                        surface(abovePreSurface, onFloor, isAtOrAboveWaterLevel, twistthornTop)
                 ),
-                SurfaceRules.ifTrue(
-                        SurfaceRules.isBiome(ModBiomes.SPIRIT_BLOSSOM_FOREST),
-                        surface(abovePreSurface, isAtOrAboveWaterLevel, spiritBlossomTop)
+                MaterialRules.ifTrue(
+                        MaterialRules.isBiome(biomes, ModBiomes.SPIRIT_BLOSSOM_FOREST),
+                        surface(abovePreSurface, onFloor, isAtOrAboveWaterLevel, spiritBlossomTop)
                 )
         );
     }
 
-    private static SurfaceRules.RuleSource surface(SurfaceRules.ConditionSource abovePreSurface,
-                                                   SurfaceRules.ConditionSource isAtOrAboveWaterLevel,
-                                                   SurfaceRules.RuleSource top) {
-        return SurfaceRules.ifTrue(
+    private static MaterialRule surface(MaterialCondition abovePreSurface,
+                                        MaterialCondition onFloor,
+                                        MaterialCondition isAtOrAboveWaterLevel,
+                                        MaterialRule top) {
+        return MaterialRules.ifTrue(
                 abovePreSurface,
-                SurfaceRules.ifTrue(
-                        SurfaceRules.ON_FLOOR,
-                        SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(isAtOrAboveWaterLevel, top),
+                MaterialRules.ifTrue(
+                        onFloor,
+                        MaterialRules.sequence(
+                                MaterialRules.ifTrue(isAtOrAboveWaterLevel, top),
                                 DIRT
                         )
                 )
         );
     }
 
-    private static SurfaceRules.RuleSource makeStateRule(Block block) {
-        return SurfaceRules.state(block.defaultBlockState());
+    private static MaterialRule makeStateRule(Block block) {
+        return MaterialRules.state(block.defaultBlockState());
     }
 }

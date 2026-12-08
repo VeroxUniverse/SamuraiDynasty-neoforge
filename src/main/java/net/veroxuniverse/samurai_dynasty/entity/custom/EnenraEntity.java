@@ -21,10 +21,10 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -115,7 +115,7 @@ public class EnenraEntity extends Monster {
         this.noPhysics = false;
         this.setNoGravity(true);
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             updateAnimation();
         }
     }
@@ -149,7 +149,7 @@ public class EnenraEntity extends Monster {
             this.igniteForSeconds(8);
         }
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             for (int i = 0; i < 2; ++i) {
                 this.level().addParticle(ParticleTypes.SMOKE,
                         this.getRandomX(0.3D), this.getRandomY(), this.getRandomZ(0.3D), 0.0D, 0.0D, 0.0D);

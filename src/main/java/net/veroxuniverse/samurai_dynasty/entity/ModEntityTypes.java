@@ -1,6 +1,8 @@
 package net.veroxuniverse.samurai_dynasty.entity;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -18,13 +20,13 @@ public class ModEntityTypes {
             DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, SamuraiDynastyMod.MOD_ID);
 
     static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> registerEntity(String name, EntityType.Builder<T> builder) {
-        return ENTITY_TYPES.register(name, () -> builder.build(SamuraiDynastyMod.MOD_ID + ":" + name));
+        return ENTITY_TYPES.register(name, id -> builder.build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     }
 
     public static final Supplier<EntityType<AkanameEntity>> AKANAME = ENTITY_TYPES
-            .register("akaname", () -> EntityType.Builder.of(AkanameEntity::new, MobCategory.MONSTER)
+            .register("akaname", id -> EntityType.Builder.of(AkanameEntity::new, MobCategory.MONSTER)
                     .sized(0.8f, 1.8f)
-                    .build("akaname"));
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
 
     /*
     public static final DeferredHolder<EntityType<?>, EntityType<AkanameEntity>> AKANAME = registerEntity(

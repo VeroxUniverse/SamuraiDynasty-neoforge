@@ -2,13 +2,11 @@ package net.veroxuniverse.samurai_dynasty;
 
 import com.mojang.logging.LogUtils;
 import mod.azure.azurelib.AzureLib;
-import mod.azure.azurelib.common.render.armor.AzArmorRendererRegistry;
-import mod.azure.azurelib.common.render.item.AzItemRendererRegistry;
+import mod.azure.azurelib.render.armor.AzArmorRendererRegistry;
+import mod.azure.azurelib.render.item.AzItemRendererRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -71,7 +69,7 @@ import net.veroxuniverse.samurai_dynasty.worldgen.features.decorators.ModDecorat
 import net.veroxuniverse.samurai_dynasty.worldgen.structures.ModStructureTypes;
 import org.slf4j.Logger;
 import terrablender.api.Regions;
-import terrablender.api.SurfaceRuleManager;
+import terrablender.api.MaterialRuleManager;
 
 @Mod(SamuraiDynastyMod.MOD_ID)
 public class SamuraiDynastyMod
@@ -90,7 +88,6 @@ public class SamuraiDynastyMod
         ItemsRegistry.registerBuilding(modEventBus);
         BlocksRegistry.register(modEventBus);
         ModEntityTypes.register(modEventBus);
-        ArmorMaterialsRegistry.register(modEventBus);
         ModParticles.register(modEventBus);
         ModMobEffects.register(modEventBus);
         ModLootCodec.register(modEventBus);
@@ -108,12 +105,10 @@ public class SamuraiDynastyMod
 
         event.enqueueWork(() -> {
 
-            ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(BlocksRegistry.SPIDER_LILLY.getId(), BlocksRegistry.POTTED_SPIDER_LILLY);
+            Regions.register(new ThwistthornForestRegion(Identifier.fromNamespaceAndPath(MOD_ID,"maple_forest"),2));
+            Regions.register(new SpiritBlossomForestRegion(Identifier.fromNamespaceAndPath(MOD_ID,"sakura_forest"),2));
 
-            Regions.register(new ThwistthornForestRegion(ResourceLocation.fromNamespaceAndPath(MOD_ID,"maple_forest"),2));
-            Regions.register(new SpiritBlossomForestRegion(ResourceLocation.fromNamespaceAndPath(MOD_ID,"sakura_forest"),2));
-
-            SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, MOD_ID, ModSurfaceRuleData.makeRules());
+            MaterialRuleManager.addRules(MaterialRuleManager.RuleCategory.OVERWORLD, MOD_ID, ModSurfaceRuleData::makeRules);
 
         });
 

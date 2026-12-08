@@ -3,6 +3,7 @@ package net.veroxuniverse.samurai_dynasty.item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.veroxuniverse.samurai_dynasty.entity.ModEntityTypes;
@@ -22,12 +23,12 @@ public class DuoBossSpawnerItem extends Item {
         if (context.getLevel() instanceof ServerLevel serverLevel) {
             BlockPos pos = context.getClickedPos().above();
 
-            RaijinEntity raijin = ModEntityTypes.RAIJIN.get().create(serverLevel);
-            FujinEntity fujin = ModEntityTypes.FUJIN.get().create(serverLevel);
+            RaijinEntity raijin = ModEntityTypes.RAIJIN.get().create(serverLevel, EntitySpawnReason.SPAWN_ITEM_USE);
+            FujinEntity fujin = ModEntityTypes.FUJIN.get().create(serverLevel, EntitySpawnReason.SPAWN_ITEM_USE);
 
             if (raijin != null && fujin != null) {
-                raijin.moveTo(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() - 2.5D, 0.0F, 0.0F);
-                fujin.moveTo(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 2.5D, 0.0F, 0.0F);
+                raijin.snapTo(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() - 2.5D, 0.0F, 0.0F);
+                fujin.snapTo(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 2.5D, 0.0F, 0.0F);
 
                 DuoBossPair pair = new DuoBossPair();
                 pair.link(raijin, fujin);

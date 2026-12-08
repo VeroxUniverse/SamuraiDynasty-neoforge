@@ -9,7 +9,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
@@ -37,8 +37,8 @@ import java.util.function.Supplier;
 
 public class ModTreeConfiguredFeatures {
 
-    public static ResourceLocation createLocation(String path) {
-        return ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, path);
+    public static Identifier createLocation(String path) {
+        return Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, path);
     }
 
     public static AlterGroundDecorator spiritMossBlockDecorator() {
@@ -188,7 +188,7 @@ public class ModTreeConfiguredFeatures {
     );
 
     private static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeature(String id, Supplier<? extends F> feature, Function<BootstrapContext<ConfiguredFeature<?, ?>>, ? extends FC> config) {
-        ResourceLocation location = createLocation(id);
+        Identifier location = createLocation(id);
 
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureResourceKey = ResourceKey.create(Registries.CONFIGURED_FEATURE, location);
 
@@ -198,7 +198,7 @@ public class ModTreeConfiguredFeatures {
     }
 
     public static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeature(String id, F feature, Function<BootstrapContext<ConfiguredFeature<?, ?>>, ? extends FC> config) {
-        ResourceLocation location = createLocation(id);
+        Identifier location = createLocation(id);
 
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureResourceKey = ResourceKey.create(Registries.CONFIGURED_FEATURE, location);
 
@@ -208,7 +208,7 @@ public class ModTreeConfiguredFeatures {
     }
 
     public static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeature(String id, Supplier<? extends F> feature, Supplier<? extends FC> config) {
-        ResourceLocation location = createLocation(id);
+        Identifier location = createLocation(id);
 
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureResourceKey = ResourceKey.create(Registries.CONFIGURED_FEATURE, location);
 
@@ -218,7 +218,7 @@ public class ModTreeConfiguredFeatures {
     }
 
     public static <FC extends FeatureConfiguration, F extends Feature<FC>> ResourceKey<ConfiguredFeature<?, ?>> createConfiguredFeature(String id, F feature, Supplier<? extends FC> config) {
-        ResourceLocation location = createLocation(id);
+        Identifier location = createLocation(id);
 
         ResourceKey<ConfiguredFeature<?, ?>> configuredFeatureResourceKey = ResourceKey.create(Registries.CONFIGURED_FEATURE, location);
 

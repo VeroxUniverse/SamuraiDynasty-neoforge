@@ -2,12 +2,12 @@ package net.veroxuniverse.samurai_dynasty.client.entities;
 
 import com.google.common.collect.Maps;
 import com.mojang.blaze3d.vertex.PoseStack;
-import mod.azure.azurelib.common.render.entity.AzEntityRenderer;
-import mod.azure.azurelib.common.render.entity.AzEntityRendererConfig;
-import net.minecraft.Util;
+import mod.azure.azurelib.render.entity.AzEntityRenderer;
+import mod.azure.azurelib.render.entity.AzEntityRendererConfig;
+import net.minecraft.util.Util;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.entity.custom.KomainuEntity;
 import net.veroxuniverse.samurai_dynasty.entity.variant.KomainuVariant;
@@ -18,25 +18,25 @@ public class KomainuRenderer extends AzEntityRenderer<KomainuEntity> {
 
     private static final float BABY_SCALE = 0.5F;
 
-    private static final ResourceLocation GEO = ResourceLocation.fromNamespaceAndPath(
+    private static final Identifier GEO = Identifier.fromNamespaceAndPath(
             SamuraiDynastyMod.MOD_ID,
             "geo/komainu.geo.json"
     );
 
-    private static final Map<KomainuVariant, ResourceLocation> LOCATION_BY_VARIANT =
+    private static final Map<KomainuVariant, Identifier> LOCATION_BY_VARIANT =
             Util.make(Maps.newEnumMap(KomainuVariant.class), map -> {
                 map.put(KomainuVariant.DEFAULT,
-                        ResourceLocation.fromNamespaceAndPath(
+                        Identifier.fromNamespaceAndPath(
                                 SamuraiDynastyMod.MOD_ID,
                                 "textures/entity/komainu.png"
                         ));
                 map.put(KomainuVariant.BLUE,
-                        ResourceLocation.fromNamespaceAndPath(
+                        Identifier.fromNamespaceAndPath(
                                 SamuraiDynastyMod.MOD_ID,
                                 "textures/entity/komainu_blue.png"
                         ));
                 map.put(KomainuVariant.RED,
-                        ResourceLocation.fromNamespaceAndPath(
+                        Identifier.fromNamespaceAndPath(
                                 SamuraiDynastyMod.MOD_ID,
                                 "textures/entity/komainu_red.png"
                         ));

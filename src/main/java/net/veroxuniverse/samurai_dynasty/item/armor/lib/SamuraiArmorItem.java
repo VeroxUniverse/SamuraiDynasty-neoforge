@@ -1,15 +1,20 @@
 package net.veroxuniverse.samurai_dynasty.item.armor.lib;
 
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
 
-public class SamuraiArmorItem extends ArmorItem{
+public class SamuraiArmorItem extends Item {
 
-    public SamuraiArmorItem(Holder<ArmorMaterial> pMaterial, Type pType, Properties pProperties) {
-        super(pMaterial, pType, pProperties);
+    protected final ArmorMaterial material;
+    protected final ArmorType type;
+
+    public SamuraiArmorItem(ArmorMaterial pMaterial, ArmorType pType, Properties pProperties) {
+        super(pProperties);
+        this.material = pMaterial;
+        this.type = pType;
     }
 
     @Override
@@ -17,10 +22,12 @@ public class SamuraiArmorItem extends ArmorItem{
         return true;
     }
 
-
-    @Override
-    public int getEnchantmentValue() {
-        return this.material.value().enchantmentValue();
+    public ArmorMaterial getMaterial() {
+        return this.material;
     }
-    
+
+    public ArmorType getType() {
+        return this.type;
+    }
+
 }

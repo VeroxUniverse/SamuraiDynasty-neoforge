@@ -12,11 +12,11 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.entity.custom.StormCrystalEntity;
@@ -26,8 +26,8 @@ import org.joml.Quaternionf;
 public class StormCrystalRenderer extends EntityRenderer<StormCrystalEntity> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "storm_crystal"), "main");
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+            Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "storm_crystal"), "main");
+    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(
             SamuraiDynastyMod.MOD_ID, "textures/entity/storm_crystal.png");
     private static final RenderType RENDER_TYPE = RenderType.entityCutoutNoCull(TEXTURE);
     private static final float SIN_45 = (float) Math.sin(Math.PI / 4.0D);
@@ -91,7 +91,7 @@ public class StormCrystalRenderer extends EntityRenderer<StormCrystalEntity> {
     }
 
     @Override
-    public @NotNull ResourceLocation getTextureLocation(@NotNull StormCrystalEntity entity) {
+    public @NotNull Identifier getTextureLocation(@NotNull StormCrystalEntity entity) {
         return TEXTURE;
     }
 }

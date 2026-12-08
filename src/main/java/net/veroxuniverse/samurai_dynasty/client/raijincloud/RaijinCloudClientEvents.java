@@ -7,10 +7,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -31,10 +31,10 @@ import net.veroxuniverse.samurai_dynasty.raijincloud.RaijinCloudManager;
 @EventBusSubscriber(modid = SamuraiDynastyMod.MOD_ID, value = Dist.CLIENT)
 public class RaijinCloudClientEvents {
 
-    private static final ResourceLocation CLOUD_TEXTURE = ResourceLocation.fromNamespaceAndPath(
+    private static final Identifier CLOUD_TEXTURE = Identifier.fromNamespaceAndPath(
             SamuraiDynastyMod.MOD_ID, "textures/entity/raijin.png");
-    private static final ResourceLocation BAR_BACKGROUND = ResourceLocation.withDefaultNamespace("hud/jump_bar_background");
-    private static final ResourceLocation BAR_PROGRESS = ResourceLocation.withDefaultNamespace("hud/jump_bar_progress");
+    private static final Identifier BAR_BACKGROUND = Identifier.withDefaultNamespace("hud/jump_bar_background");
+    private static final Identifier BAR_PROGRESS = Identifier.withDefaultNamespace("hud/jump_bar_progress");
 
     private static final float CLOUD_SCALE = 0.55F;
     private static final float CLOUD_TOP = 10.0F;

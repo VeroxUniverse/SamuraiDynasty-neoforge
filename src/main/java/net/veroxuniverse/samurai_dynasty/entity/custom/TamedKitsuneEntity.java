@@ -1,6 +1,6 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
-import mod.azure.azurelib.common.util.MoveAnalysis;
+import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -130,7 +130,7 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
         super.tick();
         this.moveAnalysis.update();
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             boolean moving = this.moveAnalysis.isMovingHorizontally() && this.onGround();
             if (moving != this.wasMoving) {
                 this.movingStateTicks++;
@@ -171,14 +171,14 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
         ItemStack stack = player.getItemInHand(hand);
 
         if (stack.is(Items.COOKED_CHICKEN) && this.getHealth() < this.getMaxHealth()) {
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 this.heal(HEAL_AMOUNT);
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
                 }
                 this.playSound(SoundEvents.FOX_EAT, 1.0F, 0.6F);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
 
         if (!this.isOwnedBy(player) || hand != InteractionHand.MAIN_HAND) {
@@ -186,18 +186,18 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
         }
 
         if (player.isSecondaryUseActive()) {
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 boolean sit = !this.isOrderedToSit();
                 this.setOrderedToSit(sit);
                 this.setInSittingPose(sit);
                 this.getNavigation().stop();
                 this.setTarget(null);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
 
         if (!this.isVehicle() && !this.isBaby()) {
-            if (!this.level().isClientSide) {
+            if (!this.level().isClientSide()) {
                 this.setOrderedToSit(false);
                 this.setInSittingPose(false);
                 this.getNavigation().stop();
@@ -206,7 +206,7 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
                 player.setXRot(this.getXRot());
                 player.startRiding(this);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+            return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
 
         return super.mobInteract(player, hand);

@@ -1,6 +1,6 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
-import mod.azure.azurelib.common.util.MoveAnalysis;
+import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
@@ -15,11 +15,11 @@ import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.piglin.Piglin;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
-import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -73,7 +73,7 @@ public class OniEntity extends Monster {
         super.tick();
         moveAnalysis.update();
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             var isMovingOnGround = moveAnalysis.isMovingHorizontally() && onGround();
             Runnable animationRunner;
             if (isMovingOnGround) {
@@ -88,7 +88,7 @@ public class OniEntity extends Monster {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!this.level().isClientSide && !this.weaponGiven) {
+        if (!this.level().isClientSide() && !this.weaponGiven) {
             this.weaponGiven = true;
             if (this.getMainHandItem().isEmpty()) {
                 this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ItemsRegistry.TETSUBO.get()));

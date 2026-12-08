@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -34,16 +35,16 @@ public class StormCrystalItem extends Item {
             return InteractionResult.FAIL;
         }
         if (level instanceof ServerLevel serverLevel) {
-            StormCrystalEntity crystal = ModEntityTypes.STORM_CRYSTAL.get().create(serverLevel);
+            StormCrystalEntity crystal = ModEntityTypes.STORM_CRYSTAL.get().create(serverLevel, EntitySpawnReason.SPAWN_ITEM_USE);
             if (crystal == null) {
                 return InteractionResult.FAIL;
             }
-            crystal.moveTo(x + 0.5D, y, z + 0.5D, 0.0F, 0.0F);
+            crystal.snapTo(x + 0.5D, y, z + 0.5D, 0.0F, 0.0F);
             serverLevel.addFreshEntity(crystal);
             serverLevel.gameEvent(context.getPlayer(), GameEvent.ENTITY_PLACE, above);
         }
         context.getItemInHand().shrink(1);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.SUCCESS;
     }
 
     @Override

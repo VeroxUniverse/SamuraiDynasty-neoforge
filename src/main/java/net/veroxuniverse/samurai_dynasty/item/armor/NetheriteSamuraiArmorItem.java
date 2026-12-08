@@ -1,9 +1,9 @@
 package net.veroxuniverse.samurai_dynasty.item.armor;
 
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.veroxuniverse.samurai_dynasty.item.armor.lib.SamuraiArmorItem;
@@ -14,8 +14,8 @@ public class NetheriteSamuraiArmorItem extends SamuraiArmorItem {
 
     private  ItemStack itemStack;
 
-    public NetheriteSamuraiArmorItem(Holder<ArmorMaterial> holder, Type type, Properties properties) {
-        super(holder, type, properties);
+    public NetheriteSamuraiArmorItem(ArmorMaterial material, ArmorType type, Properties properties) {
+        super(material, type, properties);
         this.itemStack = new ItemStack(this);
     }
 

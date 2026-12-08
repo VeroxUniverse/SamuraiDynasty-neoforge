@@ -2,7 +2,7 @@ package net.veroxuniverse.samurai_dynasty.datagen;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.*;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -83,7 +83,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         simpleBlock(BlocksRegistry.SPIDER_LILLY.get(),
                 models().cross(blockTexture(BlocksRegistry.SPIDER_LILLY.get()).getPath(), blockTexture(BlocksRegistry.SPIDER_LILLY.get())).renderType("cutout"));
-        simpleBlock(BlocksRegistry.POTTED_SPIDER_LILLY.get(), models().singleTexture("potted_spider_lilly", ResourceLocation.parse("flower_pot_cross"), "plant",
+        simpleBlock(BlocksRegistry.POTTED_SPIDER_LILLY.get(), models().singleTexture("potted_spider_lilly", Identifier.parse("flower_pot_cross"), "plant",
                 blockTexture(BlocksRegistry.SPIDER_LILLY.get())).renderType("cutout"));
 
         stairsBlock(((StairBlock) BlocksRegistry.SPIRIT_BLOSSOM_STAIRS.get()), blockTexture(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get()));
@@ -133,7 +133,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void leavesBlock(DeferredBlock<Block> deferredBlock) {
         simpleBlockWithItem(deferredBlock.get(),
-                models().singleTexture(BuiltInRegistries.BLOCK.getKey(deferredBlock.get()).getPath(), ResourceLocation.parse("minecraft:block/leaves"),
+                models().singleTexture(BuiltInRegistries.BLOCK.getKey(deferredBlock.get()).getPath(), Identifier.parse("minecraft:block/leaves"),
                         "all", blockTexture(deferredBlock.get())).renderType("cutout"));
     }
 

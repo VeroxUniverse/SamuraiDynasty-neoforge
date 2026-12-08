@@ -1,7 +1,7 @@
 package net.veroxuniverse.samurai_dynasty.effect;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -12,8 +12,8 @@ import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 
 public class StruckMobEffect extends MobEffect {
 
-    private static final ResourceLocation SLOW_MODIFIER_ID =
-            ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "struck_slow");
+    private static final Identifier SLOW_MODIFIER_ID =
+            Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "struck_slow");
     private static final double SLOW_AMOUNT = -0.35D;
     private static final float TICK_DAMAGE = 2.0F;
 

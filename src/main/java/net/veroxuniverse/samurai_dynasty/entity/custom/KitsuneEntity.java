@@ -1,7 +1,7 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
-import mod.azure.azurelib.common.util.MoveAnalysis;
-import net.minecraft.Util;
+import mod.azure.azurelib.util.MoveAnalysis;
+import net.minecraft.util.Util;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -17,7 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -90,7 +90,7 @@ public class KitsuneEntity extends Monster {
         super.tick();
         moveAnalysis.update();
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             var isMovingOnGround = moveAnalysis.isMovingHorizontally() && onGround();
             Runnable animationRunner;
             if (isMovingOnGround) {
@@ -145,7 +145,7 @@ public class KitsuneEntity extends Monster {
                         7, 0.4D, 0.3D, 0.4D, 0.02D);
             }
         }
-        return InteractionResult.sidedSuccess(this.level().isClientSide);
+        return InteractionResult.sidedSuccess(this.level().isClientSide());
     }
 
     @Override
@@ -167,7 +167,7 @@ public class KitsuneEntity extends Monster {
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, MobSpawnType pReason, @Nullable SpawnGroupData pSpawnData) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor pLevel, DifficultyInstance pDifficulty, EntitySpawnReason pReason, @Nullable SpawnGroupData pSpawnData) {
         KitsuneVariant variant = Util.getRandom(KitsuneVariant.values(), this.random);
         this.setVariant(variant);
         return super.finalizeSpawn(pLevel, pDifficulty, pReason, pSpawnData);

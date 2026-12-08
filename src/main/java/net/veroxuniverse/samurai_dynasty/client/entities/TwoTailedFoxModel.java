@@ -10,7 +10,7 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.entity.custom.TwoTailedFox;
@@ -18,7 +18,7 @@ import net.veroxuniverse.samurai_dynasty.entity.custom.TwoTailedFox;
 public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<T> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "two_tailed_fox"), "main");
+            Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "two_tailed_fox"), "main");
 
     private static final float TAIL_REST_X_ROT = -0.05235988F;
     private static final float LEFT_TAIL_SPREAD = 0.39269908F;

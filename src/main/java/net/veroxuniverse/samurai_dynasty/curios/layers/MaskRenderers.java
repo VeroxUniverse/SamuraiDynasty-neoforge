@@ -2,7 +2,7 @@ package net.veroxuniverse.samurai_dynasty.curios.layers;
 
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -40,7 +40,7 @@ public final class MaskRenderers {
 
     private static void register(DeferredItem<Item> item, Function<ModelPart, MaskModel<LivingEntity>> factory,
                                  ModelLayerLocation layer, float yOffset) {
-        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
+        Identifier texture = Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
                 "textures/models/armor/" + item.getId().getPath() + ".png");
         CuriosRendererRegistry.register(item.get(), () -> new MaskCurioRenderer(factory, layer, texture, yOffset));
     }

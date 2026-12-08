@@ -7,11 +7,11 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.veroxuniverse.samurai_dynasty.curios.model.MaskModel;
@@ -23,11 +23,11 @@ import java.util.function.Function;
 public class MaskCurioRenderer implements ICurioRenderer {
 
     private final MaskModel<LivingEntity> model;
-    private final ResourceLocation texture;
+    private final Identifier texture;
     private final float yOffset;
 
     public MaskCurioRenderer(Function<ModelPart, MaskModel<LivingEntity>> modelFactory, ModelLayerLocation layer,
-                             ResourceLocation texture, float yOffset) {
+                             Identifier texture, float yOffset) {
         this.model = modelFactory.apply(Minecraft.getInstance().getEntityModels().bakeLayer(layer));
         this.texture = texture;
         this.yOffset = yOffset;

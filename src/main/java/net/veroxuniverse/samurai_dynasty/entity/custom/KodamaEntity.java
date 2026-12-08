@@ -1,6 +1,6 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
-import mod.azure.azurelib.common.util.MoveAnalysis;
+import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
@@ -58,7 +58,7 @@ public class KodamaEntity extends PathfinderMob {
         super.tick();
         moveAnalysis.update();
 
-        if (this.level().isClientSide) {
+        if (this.level().isClientSide()) {
             if (moveAnalysis.isMovingHorizontally() && this.onGround()) {
                 dispatcher.walk();
             } else {

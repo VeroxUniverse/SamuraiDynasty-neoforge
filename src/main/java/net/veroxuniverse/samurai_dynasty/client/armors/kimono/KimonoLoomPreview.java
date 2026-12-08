@@ -4,7 +4,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.veroxuniverse.samurai_dynasty.item.armor.lib.DyeableClothArmor;
@@ -37,7 +37,7 @@ public final class KimonoLoomPreview {
     public static void render(GuiGraphics guiGraphics, int leftPos, int topPos, ItemStack kimono) {
         int x = leftPos + CENTER_X - WIDTH / 2;
         int y = topPos + TOP_Y;
-        ResourceLocation texture = DyeableClothArmor.texture(kimono, "kimono", KimonoArmorRenderer.TEXTURE);
+        Identifier texture = DyeableClothArmor.texture(kimono, "kimono", KimonoArmorRenderer.TEXTURE);
 
         guiGraphics.pose().pushPose();
         guiGraphics.pose().translate(0.0F, 0.0F, 100.0F);

@@ -105,7 +105,7 @@ public class LampBlock extends Block {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!level.isClientSide) {
+        if (!level.isClientSide()) {
             FlameType currentFlame = state.getValue(FLAME_TYPE);
 
             if (stack.is(ItemsRegistry.SPIRIT_FLAME.get()) && currentFlame != FlameType.SOUL) {
@@ -129,7 +129,7 @@ public class LampBlock extends Block {
     public @NotNull InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         BlockState blockBelow = level.getBlockState(pos.below());
 
-        if (!level.isClientSide && player.isCrouching() && blockBelow.isAir()) {
+        if (!level.isClientSide() && player.isCrouching() && blockBelow.isAir()) {
             SupportType currentSupportType = state.getValue(SUPPORT_TYPE);
             SupportType newSupportType = (currentSupportType == SupportType.NORMAL) ? SupportType.HANGING : SupportType.NORMAL;
             level.setBlock(pos, state.setValue(SUPPORT_TYPE, newSupportType), 3);

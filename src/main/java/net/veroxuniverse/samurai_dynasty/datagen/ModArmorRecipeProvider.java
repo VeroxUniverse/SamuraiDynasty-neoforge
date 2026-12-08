@@ -6,7 +6,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -82,7 +82,7 @@ public class ModArmorRecipeProvider extends RecipeProvider implements ICondition
                 NonNullList.of(Ingredient.EMPTY, Ingredient.of(armorPiece), Ingredient.of(dye))
         );
 
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
+        Identifier id = Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
                 "netherite_samurai_" + piece + "_from_dye_" + color);
 
         pRecipeOutput.accept(id, recipe, null);

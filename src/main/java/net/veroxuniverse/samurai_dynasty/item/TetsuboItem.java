@@ -1,10 +1,10 @@
 package net.veroxuniverse.samurai_dynasty.item;
 
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 
 public class TetsuboItem extends ESWeaponItem{
 
-    public TetsuboItem(Tier tier, Properties properties) {
+    public TetsuboItem(ToolMaterial tier, Properties properties) {
         super(tier, properties);
     }
 

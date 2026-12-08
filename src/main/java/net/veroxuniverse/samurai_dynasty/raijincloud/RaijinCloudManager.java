@@ -5,7 +5,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -41,7 +41,7 @@ public class RaijinCloudManager {
     private static final float SPRINT_DRAIN_MULTIPLIER = 2.5F;
     private static final float STORM_RIDER_BONUS_PER_LEVEL = 0.3F;
     public static final ResourceKey<Enchantment> STORM_RIDER = ResourceKey.create(Registries.ENCHANTMENT,
-            ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "storm_rider"));
+            Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "storm_rider"));
     private static final float RECHARGE_PER_TICK = 1.0F / 300.0F;
     private static final float MIN_ENERGY_TO_START = 0.2F;
     private static final int LIFT_GRACE_TICKS = 10;

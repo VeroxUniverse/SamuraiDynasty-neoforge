@@ -72,7 +72,7 @@ public class LightningBeamEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (!this.level().isClientSide && this.tickCount >= getLifetime()) {
+        if (!this.level().isClientSide() && this.tickCount >= getLifetime()) {
             this.discard();
         }
     }

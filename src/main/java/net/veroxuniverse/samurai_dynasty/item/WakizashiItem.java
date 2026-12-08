@@ -1,10 +1,10 @@
 package net.veroxuniverse.samurai_dynasty.item;
 
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 
 public class WakizashiItem extends ESWeaponItem{
 
-    public WakizashiItem(Tier tier, Properties properties) {
+    public WakizashiItem(ToolMaterial tier, Properties properties) {
         super(tier, properties);
     }
 }

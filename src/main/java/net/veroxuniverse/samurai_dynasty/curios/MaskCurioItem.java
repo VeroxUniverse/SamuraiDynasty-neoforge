@@ -4,7 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,9 +24,9 @@ import java.util.List;
 
 public class MaskCurioItem extends Item implements ICurioItem {
 
-    private static final ResourceLocation SPEED_ID = ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "mask_speed");
+    private static final Identifier SPEED_ID = Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "mask_speed");
 
-    private static final ResourceLocation KNOCKBACK_ID = ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "mask_knockback_resistance");
+    private static final Identifier KNOCKBACK_ID = Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "mask_knockback_resistance");
 
     private final MaskKind kind;
 
@@ -48,7 +48,7 @@ public class MaskCurioItem extends Item implements ICurioItem {
     @Override
     public void curioTick(SlotContext slotContext, ItemStack stack) {
         LivingEntity entity = slotContext.entity();
-        if (entity.level().isClientSide) {
+        if (entity.level().isClientSide()) {
             return;
         }
         switch (this.kind) {
@@ -77,14 +77,14 @@ public class MaskCurioItem extends Item implements ICurioItem {
         removeModifier(entity, Attributes.KNOCKBACK_RESISTANCE, KNOCKBACK_ID);
     }
 
-    private static void addModifier(LivingEntity entity, Holder<Attribute> attribute, ResourceLocation id, double amount, AttributeModifier.Operation operation) {
+    private static void addModifier(LivingEntity entity, Holder<Attribute> attribute, Identifier id, double amount, AttributeModifier.Operation operation) {
         AttributeInstance instance = entity.getAttribute(attribute);
         if (instance != null && !instance.hasModifier(id)) {
             instance.addTransientModifier(new AttributeModifier(id, amount, operation));
         }
     }
 
-    private static void removeModifier(LivingEntity entity, Holder<Attribute> attribute, ResourceLocation id) {
+    private static void removeModifier(LivingEntity entity, Holder<Attribute> attribute, Identifier id) {
         AttributeInstance instance = entity.getAttribute(attribute);
         if (instance != null) {
             instance.removeModifier(id);

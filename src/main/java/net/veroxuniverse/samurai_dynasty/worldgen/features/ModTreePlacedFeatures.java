@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
@@ -37,8 +37,8 @@ public class ModTreePlacedFeatures {
     );
 
 
-    public static ResourceLocation createLocation(String path) {
-        return ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, path);
+    public static Identifier createLocation(String path) {
+        return Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, path);
     }
 
     @SafeVarargs
@@ -47,7 +47,7 @@ public class ModTreePlacedFeatures {
     }
 
     private static ResourceKey<PlacedFeature> createPlacedFeature(String id, ResourceKey<ConfiguredFeature<?, ?>> feature, Supplier<List<PlacementModifier>> placementModifiers) {
-        ResourceLocation location = createLocation(id);
+        Identifier location = createLocation(id);
         ResourceKey<PlacedFeature> placedFeatureKey = ResourceKey.create(Registries.PLACED_FEATURE, location);
         PLACED_FEATURES_MOD.put(placedFeatureKey, configuredFeatureHolderGetter -> new PlacedFeature(configuredFeatureHolderGetter.getOrThrow(feature), placementModifiers.get()));
         return placedFeatureKey;

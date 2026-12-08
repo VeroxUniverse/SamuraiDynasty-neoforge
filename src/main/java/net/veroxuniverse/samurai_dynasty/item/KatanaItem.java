@@ -1,10 +1,10 @@
 package net.veroxuniverse.samurai_dynasty.item;
 
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 
 public class KatanaItem extends ESWeaponItem{
 
-    public KatanaItem(Tier tier, Properties properties) {
+    public KatanaItem(ToolMaterial tier, Properties properties) {
         super(tier, properties);
     }
 

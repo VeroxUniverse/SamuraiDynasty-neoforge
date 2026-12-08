@@ -1,7 +1,7 @@
 package net.veroxuniverse.samurai_dynasty.client.projectiles;
 
-import mod.azure.azurelib.common.animation.dispatch.command.AzCommand;
-import mod.azure.azurelib.common.animation.play_behavior.AzPlayBehaviors;
+import mod.azure.azurelib.animation.dispatch.command.AzCommand;
+import mod.azure.azurelib.animation.play_behavior.AzPlayBehaviors;
 import net.veroxuniverse.samurai_dynasty.entity.custom.ThrownShurikenEntity;
 
 public class ThrownShurikenDispatcher {

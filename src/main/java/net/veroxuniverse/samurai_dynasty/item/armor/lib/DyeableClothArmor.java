@@ -1,7 +1,7 @@
 package net.veroxuniverse.samurai_dynasty.item.armor.lib;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
@@ -33,12 +33,12 @@ public interface DyeableClothArmor {
         return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
-    static ResourceLocation texture(ItemStack stack, String folder, ResourceLocation defaultTexture) {
+    static Identifier texture(ItemStack stack, String folder, Identifier defaultTexture) {
         DyeColor dye = getDye(stack);
         if (dye == null) {
             return defaultTexture;
         }
-        return ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
+        return Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
                 "textures/models/armor/" + folder + "/" + dye.getName() + "_" + folder + ".png");
     }
 

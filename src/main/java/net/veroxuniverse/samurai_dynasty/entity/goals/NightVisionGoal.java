@@ -31,7 +31,7 @@ public class NightVisionGoal extends Goal {
     @Override
     public void tick() {
         Level level = mob.level();
-        if (level.isClientSide) return;
+        if (level.isClientSide()) return;
 
         for (Player player : level.players()) {
             if (player.distanceTo(mob) <= effectRadius && player.isAlive()) {

@@ -1,9 +1,9 @@
 package net.veroxuniverse.samurai_dynasty.item;
 
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 
 public class KamayariNetheriteItem extends ESWeaponItem{
-    public KamayariNetheriteItem(Tier tier, Properties properties) {
+    public KamayariNetheriteItem(ToolMaterial tier, Properties properties) {
         super(tier, properties);
     }
 

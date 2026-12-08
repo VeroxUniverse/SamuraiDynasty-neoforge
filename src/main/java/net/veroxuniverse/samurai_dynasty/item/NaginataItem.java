@@ -1,10 +1,10 @@
 package net.veroxuniverse.samurai_dynasty.item;
 
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 
 public class NaginataItem extends ESWeaponItem{
 
-    public NaginataItem(Tier tier, Properties properties) {
+    public NaginataItem(ToolMaterial tier, Properties properties) {
         super(tier, properties);
     }
 

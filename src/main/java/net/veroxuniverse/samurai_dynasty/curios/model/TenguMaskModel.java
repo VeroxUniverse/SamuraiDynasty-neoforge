@@ -8,13 +8,13 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 
 public class TenguMaskModel<T extends LivingEntity> extends MaskModel<T> {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
-            ResourceLocation.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "tengu_mask"), "main");
+            Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "tengu_mask"), "main");
 
     public final ModelPart bipedHead;
 

@@ -1,15 +1,15 @@
 package net.veroxuniverse.samurai_dynasty.client.entities;
 
-import mod.azure.azurelib.common.animation.controller.AzAnimationController;
-import mod.azure.azurelib.common.animation.controller.AzAnimationControllerContainer;
-import mod.azure.azurelib.common.animation.impl.AzEntityAnimator;
-import net.minecraft.resources.ResourceLocation;
+import mod.azure.azurelib.animation.controller.AzAnimationController;
+import mod.azure.azurelib.animation.controller.AzAnimationControllerContainer;
+import mod.azure.azurelib.animation.impl.AzEntityAnimator;
+import net.minecraft.resources.Identifier;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.entity.custom.KomainuEntity;
 import org.jetbrains.annotations.NotNull;
 
 public class KomainuAnimator extends AzEntityAnimator<KomainuEntity> {
-    private static final ResourceLocation ANIMATIONS = ResourceLocation.fromNamespaceAndPath(
+    private static final Identifier ANIMATIONS = Identifier.fromNamespaceAndPath(
             SamuraiDynastyMod.MOD_ID,
             "animations/komainu.animation.json"
     );
@@ -27,7 +27,7 @@ public class KomainuAnimator extends AzEntityAnimator<KomainuEntity> {
     }
 
     @Override
-    public @NotNull ResourceLocation getAnimationLocation(KomainuEntity animatable) {
+    public @NotNull Identifier getAnimationLocation(KomainuEntity animatable) {
         return ANIMATIONS;
     }
 }

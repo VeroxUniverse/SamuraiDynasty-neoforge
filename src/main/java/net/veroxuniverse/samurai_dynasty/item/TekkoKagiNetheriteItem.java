@@ -1,10 +1,10 @@
 package net.veroxuniverse.samurai_dynasty.item;
 
-import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.ToolMaterial;
 
 public class TekkoKagiNetheriteItem extends ESWeaponItem{
 
-    public TekkoKagiNetheriteItem(Tier tier, Properties properties) {
+    public TekkoKagiNetheriteItem(ToolMaterial tier, Properties properties) {
         super(tier, properties);
     }
 

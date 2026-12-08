@@ -3,7 +3,7 @@ package net.veroxuniverse.samurai_dynasty.worldgen.biomes;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Climate;
 import terrablender.api.ParameterUtils;
@@ -43,7 +43,7 @@ public class SpiritBlossomForestRegion extends Region {
             ParameterUtils.Weirdness.HIGH_SLICE_VARIANT_DESCENDING
     };
 
-    public SpiritBlossomForestRegion(ResourceLocation name, int weight) {
+    public SpiritBlossomForestRegion(Identifier name, int weight) {
         super(name, RegionType.OVERWORLD, weight);
     }
 
