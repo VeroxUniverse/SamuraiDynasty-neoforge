@@ -3,7 +3,11 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.61-beta'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
 }
 
 version = mod_version
@@ -13,7 +17,10 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain {
+    languageVersion = JavaLanguageVersion.of(25)
+    vendor = JvmVendorSpec.ADOPTIUM
+}
 
 neoForge {
     // Specify the version of NeoForge to use.
@@ -21,11 +28,6 @@ neoForge {
 
     accessTransformers {
         file('src/main/resources/META-INF/accesstransformer.cfg')
-    }
-
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
     }
 
     // Default run configurations.
@@ -53,7 +55,7 @@ neoForge {
         }
 
         data {
-            data()
+            clientData()
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
@@ -86,7 +88,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
     mavenLocal()
-    maven { url 'https://maven.azuredoom.com/mods' }
+    maven { url = 'https://maven.azuredoom.com/mods' }
     maven {
         name = "Jared's maven"
         url = "https://maven.blamejared.com/"
@@ -96,7 +98,7 @@ repositories {
         url = "https://modmaven.dev"
     }
     maven {
-        url 'https://www.cursemaven.com'
+        url = 'https://www.cursemaven.com'
         content {
             includeGroup "curse.maven"
         }
@@ -115,6 +117,7 @@ repositories {
     maven { url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/" }
     maven { url = "https://maven.theillusivec4.top" }
     maven { url = "https://maven.kosmx.dev/" }
+    maven { url = "https://maven.shedaniel.me/" }
     maven { url = "https://maven.jt-dev.tech/releases" }
     maven { url = "https://maven.jt-dev.tech/snapshots" }
 }
@@ -123,29 +126,28 @@ dependencies {
     implementation "mod.azure.azurelib:azurelib-neo-${minecraft_version}:${azurelib_version}"
 
     // JEI
-    compileOnly "mezz.jei:jei-1.21-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-1.21-neoforge-api:${jei_version}"
-    runtimeOnly "mezz.jei:jei-1.21-neoforge:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    runtimeOnly "curse.maven:jade-324717:5884231"
+    runtimeOnly "curse.maven:jade-324717:${jade_file_id}"
 
     // Curios
     implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
     // Better Combat
-    runtimeOnly "maven.modrinth:better-combat:2.0.2+1.21.1-neoforge"
-    runtimeOnly "curse.maven:cloth-config-348521:5623420"
-    runtimeOnly "curse.maven:playeranimator-658587:5698755"
+    runtimeOnly "curse.maven:better-combat-639842:${better_combat_file_id}"
+    runtimeOnly "me.shedaniel.cloth:cloth-config-neoforge:${cloth_config_version}"
+    runtimeOnly "curse.maven:player-animation-library-1283899:${player_animation_library_file_id}"
 
     // Terrablender
-    implementation "curse.maven:terrablender-neoforge-940057:5864140"
+    implementation "curse.maven:terrablender-neoforge-940057:${terrablender_file_id}"
 
     // OhTheTreesYoullGrow
-    implementation "dev.corgitaco:Oh-The-Trees-Youll-Grow-neoforge:${minecraft_version}-${ohthetreesyoullgrow_version}"
+    implementation "curse.maven:oh-the-trees-youll-grow-962544:${ohthetreesyoullgrow_file_id}"
 
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    runtimeOnly "curse.maven:worldedit-225608:5830452"
+    runtimeOnly "curse.maven:worldedit-225608:${worldedit_file_id}"
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -154,7 +156,6 @@ tasks.withType(ProcessResources).configureEach {
             minecraft_version_range          : minecraft_version_range,
             neo_version                      : neo_version,
             neo_version_range                : neo_version_range,
-            loader_version_range             : loader_version_range,
             mod_id                           : mod_id,
             mod_name                         : mod_name,
             mod_license                      : mod_license,
@@ -173,6 +174,10 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
@@ -181,7 +186,7 @@ publishing {
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            url = "file://${project.projectDir}/repo"
         }
     }
 }
