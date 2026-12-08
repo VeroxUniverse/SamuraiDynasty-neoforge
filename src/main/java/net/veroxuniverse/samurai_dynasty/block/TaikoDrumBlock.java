@@ -198,7 +198,7 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
     private static void strikeTotem(ServerLevel level, BlockPos drum, BlockPos totem) {
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
         if (bolt != null) {
-            bolt.moveTo(Vec3.atBottomCenterOf(totem.above()));
+            bolt.snapTo(Vec3.atBottomCenterOf(totem.above()));
             bolt.setVisualOnly(true);
             level.addFreshEntity(bolt);
         }
@@ -235,7 +235,7 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
                 continue;
             }
             player.push(push.normalize().x * WIND_PUSH, 0.35D, push.normalize().z * WIND_PUSH);
-            player.hurtMarked = true;
+            player.syncVelocity = true;
         }
 
         level.playSound(null, pos, SoundEvents.BREEZE_SHOOT, SoundSource.HOSTILE, 2.5F, 0.6F);
@@ -251,8 +251,8 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
         double x = pos.getX() + 0.5D;
         double y = pos.getY() + BOSS_SPAWN_HEIGHT;
         double z = pos.getZ() + 0.5D;
-        raijin.moveTo(x - BOSS_SPAWN_OFFSET, y, z, 0.0F, 0.0F);
-        fujin.moveTo(x + BOSS_SPAWN_OFFSET, y, z, 0.0F, 0.0F);
+        raijin.snapTo(x - BOSS_SPAWN_OFFSET, y, z, 0.0F, 0.0F);
+        fujin.snapTo(x + BOSS_SPAWN_OFFSET, y, z, 0.0F, 0.0F);
 
         DuoBossPair pair = new DuoBossPair();
         pair.link(raijin, fujin);
@@ -264,7 +264,7 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
 
         LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
         if (bolt != null) {
-            bolt.moveTo(x - BOSS_SPAWN_OFFSET, y, z);
+            bolt.snapTo(x - BOSS_SPAWN_OFFSET, y, z);
             bolt.setVisualOnly(true);
             level.addFreshEntity(bolt);
         }
@@ -291,11 +291,11 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
             if (crystal == null) {
                 continue;
             }
-            crystal.moveTo(px + 0.5D, cursor.getY(), pz + 0.5D, 0.0F, 0.0F);
+            crystal.snapTo(px + 0.5D, cursor.getY(), pz + 0.5D, 0.0F, 0.0F);
             level.addFreshEntity(crystal);
             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
             if (bolt != null) {
-                bolt.moveTo(px + 0.5D, cursor.getY(), pz + 0.5D);
+                bolt.snapTo(px + 0.5D, cursor.getY(), pz + 0.5D);
                 bolt.setVisualOnly(true);
                 level.addFreshEntity(bolt);
             }

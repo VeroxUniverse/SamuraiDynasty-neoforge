@@ -4,9 +4,11 @@ import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -23,6 +25,7 @@ import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -68,12 +71,12 @@ public class JorogumoEntity extends Monster {
     }
 
     @Override
-    public int getCurrentSwingDuration() {
-        return 16;
+    public boolean swing(InteractionHand hand, SwingAnimation animation, boolean sendToSwingingEntity) {
+        return super.swing(hand, new SwingAnimation(animation.type(), 16), sendToSwingingEntity);
     }
 
-    public boolean doHurtTarget(Entity entity) {
-        if (super.doHurtTarget(entity)) {
+    public boolean doHurtTarget(ServerLevel level, Entity entity) {
+        if (super.doHurtTarget(level, entity)) {
             if (entity instanceof LivingEntity) {
                 int i = 0;
                 if (this.level().getDifficulty() == Difficulty.NORMAL) {
@@ -84,7 +87,7 @@ public class JorogumoEntity extends Monster {
 
                 if (i > 0) {
                     ((LivingEntity)entity).addEffect(new MobEffectInstance(MobEffects.POISON, i * 20, 0), this);
-                    ((LivingEntity)entity).addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, i * 20, 2), this);
+                    ((LivingEntity)entity).addEffect(new MobEffectInstance(MobEffects.SLOWNESS, i * 20, 2), this);
                 }
             }
 

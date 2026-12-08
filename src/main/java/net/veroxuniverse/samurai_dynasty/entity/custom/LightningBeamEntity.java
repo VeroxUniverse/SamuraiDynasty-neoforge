@@ -1,12 +1,15 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -30,7 +33,7 @@ public class LightningBeamEntity extends Entity {
     public LightningBeamEntity(EntityType<? extends LightningBeamEntity> type, Level level) {
         super(type, level);
         this.noPhysics = true;
-        this.setInvulnerable(true);
+        this.setPermanentlyInvulnerable(true);
     }
 
     @Override
@@ -78,11 +81,16 @@ public class LightningBeamEntity extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void readAdditionalSaveData(@NotNull ValueInput tag) {
     }
 
     @Override
-    protected void addAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void addAdditionalSaveData(@NotNull ValueOutput tag) {
+    }
+
+    @Override
+    public boolean hurtServer(@NotNull ServerLevel level, @NotNull DamageSource source, float amount) {
+        return false;
     }
 
     @Override
@@ -95,8 +103,7 @@ public class LightningBeamEntity extends Entity {
         return true;
     }
 
-    @Override
-    public @NotNull AABB getBoundingBoxForCulling() {
+    public @NotNull AABB getBeamCullingBox() {
         double len = this.getBeamHeight() + 3.0D;
         return new AABB(this.getX() - len, this.getY() - len, this.getZ() - len,
                 this.getX() + len, this.getY() + len, this.getZ() + len);

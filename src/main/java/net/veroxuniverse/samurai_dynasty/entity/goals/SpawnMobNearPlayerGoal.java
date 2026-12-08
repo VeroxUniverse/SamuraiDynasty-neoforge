@@ -67,9 +67,9 @@ public class SpawnMobNearPlayerGoal<T extends Mob> extends Goal {
 
         BlockPos spawnPos = mobPos.offset(mob.getRandom().nextInt(3) - 1, 0, mob.getRandom().nextInt(3) - 1);
 
-        if (level.isEmptyBlock(spawnPos) && spawnPos.getY() < level.getMaxBuildHeight()) {
+        if (level.isEmptyBlock(spawnPos) && spawnPos.getY() <= level.getMaxY()) {
             OnibiEntity onibiEntity = new OnibiEntity(ModEntityTypes.ONIBI.get(), level);
-            onibiEntity.moveTo(spawnPos.getX(), spawnPos.getY(), spawnPos.getZ(), mob.getYRot(), 0.0F);
+            onibiEntity.snapTo(spawnPos.getX(), spawnPos.getY(), spawnPos.getZ(), mob.getYRot(), 0.0F);
             onibiEntity.setSummoned(true);
             onibiEntity.setTarget(mob.getTarget());
 

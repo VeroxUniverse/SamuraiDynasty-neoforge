@@ -1,7 +1,6 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import net.minecraft.util.Util;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -16,6 +15,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.veroxuniverse.samurai_dynasty.entity.ModEntityTypes;
 import net.veroxuniverse.samurai_dynasty.entity.variant.TwoTailedVariant;
 import org.jetbrains.annotations.Nullable;
@@ -59,21 +60,21 @@ public class TwoTailedFox extends Fox {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
+    protected void addAdditionalSaveData(ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("TwoTailedVariant", this.entityData.get(DATA_TWO_TAILED_VARIANT));
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
+    protected void readAdditionalSaveData(ValueInput tag) {
         super.readAdditionalSaveData(tag);
-        this.entityData.set(DATA_TWO_TAILED_VARIANT, tag.getInt("TwoTailedVariant"));
+        this.entityData.set(DATA_TWO_TAILED_VARIANT, tag.getIntOr("TwoTailedVariant", 0));
     }
 
     @Nullable
     @Override
     public Fox getBreedOffspring(ServerLevel level, AgeableMob otherParent) {
-        TwoTailedFox baby = ModEntityTypes.TWOTAILED.get().create(level);
+        TwoTailedFox baby = ModEntityTypes.TWOTAILED.get().create(level, EntitySpawnReason.BREEDING);
         if (baby != null) {
             TwoTailedVariant variant = this.random.nextBoolean() || !(otherParent instanceof TwoTailedFox other)
                     ? this.getTwoTailedVariant()

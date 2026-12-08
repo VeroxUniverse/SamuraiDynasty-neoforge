@@ -25,6 +25,7 @@ public class ModEntityTypes {
 
     public static final Supplier<EntityType<AkanameEntity>> AKANAME = ENTITY_TYPES
             .register("akaname", id -> EntityType.Builder.of(AkanameEntity::new, MobCategory.MONSTER)
+                    .notInPeaceful()
                     .sized(0.8f, 1.8f)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
 
@@ -41,6 +42,7 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<KitsuneEntity>> KITSUNE = registerEntity(
             "kitsune",
                     EntityType.Builder.of(KitsuneEntity::new, MobCategory.MONSTER)
+                            .notInPeaceful()
                             .sized(1.3964844F, 1.6f)
                             .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
@@ -55,12 +57,14 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<EnenraEntity>> ENENRA = registerEntity(
             "enenra",
                     EntityType.Builder.of(EnenraEntity::new, MobCategory.MONSTER)
+                            .notInPeaceful()
                             .sized(0.8f, 1.8f)
                             .setShouldReceiveVelocityUpdates(true));
 
     public static final DeferredHolder<EntityType<?>, EntityType<OniEntity>> ONI = registerEntity(
             "oni",
                     EntityType.Builder.of(OniEntity::new, MobCategory.MONSTER)
+                            .notInPeaceful()
                             .sized(1.8f, 2.6f)
                             .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
@@ -68,6 +72,7 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<TenguEntity>> TENGU = registerEntity(
             "tengu",
                     EntityType.Builder.of(TenguEntity::new, MobCategory.MONSTER)
+                            .notInPeaceful()
                             .sized(0.7f, 2.2f)
                             .clientTrackingRange(10)
                             .setShouldReceiveVelocityUpdates(true));
@@ -89,6 +94,7 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<OnibiEntity>> ONIBI = registerEntity(
             "onibi",
                     EntityType.Builder.of(OnibiEntity::new, MobCategory.MONSTER)
+                            .notInPeaceful()
                             .sized(0.2f, 0.8f)
                             .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
@@ -96,6 +102,7 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<JorogumoEntity>> JOROGUMO = registerEntity(
             "jorogumo",
                    EntityType.Builder.of(JorogumoEntity::new, MobCategory.MONSTER)
+                            .notInPeaceful()
                             .sized(1.8f, 2.0f)
                             .fireImmune()
                            .setShouldReceiveVelocityUpdates(true));
@@ -103,6 +110,7 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<RaijinEntity>> RAIJIN = registerEntity(
             "raijin",
                     EntityType.Builder.of(RaijinEntity::new, MobCategory.MONSTER)
+                            .notInPeaceful()
                             .sized(2.2f, 4.0f)
                             .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));
@@ -110,6 +118,7 @@ public class ModEntityTypes {
     public static final DeferredHolder<EntityType<?>, EntityType<FujinEntity>> FUJIN = registerEntity(
             "fujin",
                     EntityType.Builder.of(FujinEntity::new, MobCategory.MONSTER)
+                            .notInPeaceful()
                             .sized(2.2f, 4.0f)
                             .fireImmune()
                             .setShouldReceiveVelocityUpdates(true));

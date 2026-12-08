@@ -3,7 +3,7 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +15,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -32,6 +33,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -51,6 +53,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 import java.util.UUID;
 
 import javax.annotation.Nullable;
@@ -111,7 +116,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
         this.moveControl = new BossFlightMoveControl(this);
         this.setNoGravity(true);
         this.setPathfindingMalus(PathType.POWDER_SNOW, -1.0F);
-        this.setPathfindingMalus(PathType.DANGER_POWDER_SNOW, -1.0F);
+        this.setPathfindingMalus(PathType.ON_TOP_OF_POWDER_SNOW, -1.0F);
         this.dispatcher = new FujinDispatcher(this);
         this.moveAnalysis = new MoveAnalysis(this);
         this.xpReward = XP_REWARD;
@@ -132,7 +137,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
         FlyingPathNavigation flyingPathNavigation = new FlyingPathNavigation(this, pLevel);
         flyingPathNavigation.setCanOpenDoors(false);
         flyingPathNavigation.setCanFloat(true);
-        flyingPathNavigation.setCanPassDoors(true);
+        flyingPathNavigation.getNodeEvaluator().setCanPassDoors(true);
         return flyingPathNavigation;
     }
 
@@ -179,7 +184,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
     }
 
     @Override
-    public boolean hurt(@NotNull DamageSource source, float amount) {
+    public boolean hurtServer(@NotNull ServerLevel level, @NotNull DamageSource source, float amount) {
         if (this.barrierActive && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             if (this.level() instanceof ServerLevel serverLevel) {
                 serverLevel.sendParticles(ParticleTypes.CLOUD,
@@ -189,7 +194,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
             this.playSound(SoundEvents.BREEZE_DEFLECT, 1.1F, 1.1F);
             return false;
         }
-        return super.hurt(source, amount);
+        return super.hurtServer(level, source, amount);
     }
 
     @Override
@@ -313,20 +318,20 @@ public class FujinEntity extends Monster implements DuoBossMob {
     }
 
     @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void addAdditionalSaveData(@NotNull ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         this.partnerUuid = this.duoBossPair.resolvePartnerUuid(this, this.partnerUuid);
         if (this.partnerUuid != null) {
-            tag.putUUID("DuoPartner", this.partnerUuid);
+            tag.store("DuoPartner", UUIDUtil.CODEC, this.partnerUuid);
         }
         tag.putBoolean("PhaseTwo", this.phaseTwoEntered);
     }
 
     @Override
-    public void readAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void readAdditionalSaveData(@NotNull ValueInput tag) {
         super.readAdditionalSaveData(tag);
-        this.partnerUuid = tag.hasUUID("DuoPartner") ? tag.getUUID("DuoPartner") : null;
-        this.phaseTwoEntered = tag.getBoolean("PhaseTwo");
+        this.partnerUuid = tag.read("DuoPartner", UUIDUtil.CODEC).orElse(null);
+        this.phaseTwoEntered = tag.getBooleanOr("PhaseTwo", false);
         if (this.phaseTwoEntered) {
             this.bossEvent.setOverlay(BossEvent.BossBarOverlay.NOTCHED_6);
         }
@@ -380,7 +385,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
                 break;
             }
         }
-        this.moveTo(nx, standY + 1.5D, nz, this.getYRot(), this.getXRot());
+        this.snapTo(nx, standY + 1.5D, nz, this.getYRot(), this.getXRot());
 
         this.dispatcher.attack();
         this.playSound(SoundEvents.BREEZE_CHARGE, 3.0F, 0.7F);
@@ -442,7 +447,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
             double nz = len > 0.001D ? dz / len : 0.0D;
 
             nearby.setDeltaMovement(nx * SHOCKWAVE_PUSH_STRENGTH, SHOCKWAVE_LAUNCH_STRENGTH, nz * SHOCKWAVE_PUSH_STRENGTH);
-            nearby.hurtMarked = true;
+            nearby.syncVelocity = true;
             nearby.hurt(this.level().damageSources().mobAttack(this), 6.0F);
             trySignalAirborneCombo(nearby);
         }
@@ -515,7 +520,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
             double falloff = 1.0D - (distance / WIND_RANGE) * 0.5D;
             Vec3 push = toEntityNormalized.scale(WIND_STRENGTH * falloff);
             nearby.setDeltaMovement(nearby.getDeltaMovement().add(push.x, 1.4D, push.z));
-            nearby.hurtMarked = true;
+            nearby.syncVelocity = true;
 
             trySignalAirborneCombo(nearby);
 
@@ -626,7 +631,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
         }
         BlockPos groundPos = new BlockPos((int) this.getX(), 0, (int) this.getZ());
         int groundY = this.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, groundPos).getY();
-        boolean noRelevantGround = groundY <= this.level().getMinBuildHeight() + 1
+        boolean noRelevantGround = groundY <= this.level().getMinY() + 1
                 || (this.getY() - groundY) > 20.0D;
         double result;
         if (noRelevantGround) {
@@ -665,7 +670,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
         }
     }
 
-    private final ServerBossEvent bossEvent = (ServerBossEvent) (new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS)).setDarkenScreen(true);
+    private final ServerBossEvent bossEvent = (ServerBossEvent) (new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), BossEvent.BossBarColor.BLUE, BossEvent.BossBarOverlay.PROGRESS)).setDarkenScreen(true);
 
     public void setCustomName(@Nullable Component component) {
         super.setCustomName(component);
@@ -683,15 +688,15 @@ public class FujinEntity extends Monster implements DuoBossMob {
     }
 
     public void checkDespawn() {
-        if (this.level().getDifficulty() == Difficulty.PEACEFUL && this.shouldDespawnInPeaceful()) {
+        if (this.level().getDifficulty() == Difficulty.PEACEFUL && !this.getType().isAllowedInPeaceful()) {
             this.discard();
         } else {
             this.noActionTime = 0;
         }
     }
 
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         updateDuoLink();
         this.duoBossPair.tick(this.level().getGameTime());
@@ -725,7 +730,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
     }
 
     @Override
-    public boolean causeFallDamage(float pFallDistance, float pMultiplier, @NotNull DamageSource pSource) {
+    public boolean causeFallDamage(double pFallDistance, float pMultiplier, @NotNull DamageSource pSource) {
         return false;
     }
 
@@ -733,8 +738,8 @@ public class FujinEntity extends Monster implements DuoBossMob {
     }
 
     @Override
-    public int getCurrentSwingDuration() {
-        return 18;
+    public boolean swing(InteractionHand hand, SwingAnimation animation, boolean sendToSwingingEntity) {
+        return super.swing(hand, new SwingAnimation(animation.type(), 18), sendToSwingingEntity);
     }
 
     protected SoundEvent getAmbientSound() {

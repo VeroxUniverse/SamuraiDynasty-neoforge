@@ -14,7 +14,7 @@ public final class BossTerrainHelper {
     public static double findGroundY(Level level, double x, double startY, double z, int maxDepth) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(Mth.floor(x), Mth.floor(startY), Mth.floor(z));
         for (int i = 0; i <= maxDepth; i++) {
-            if (pos.getY() < level.getMinBuildHeight()) {
+            if (pos.getY() < level.getMinY()) {
                 return Double.NaN;
             }
             BlockState state = level.getBlockState(pos);

@@ -10,6 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -22,11 +23,11 @@ public class NetheriteKunaiEntity extends ThrowableItemProjectile {
     public NetheriteKunaiEntity(EntityType<? extends ThrowableItemProjectile> pEntityType, Level pLevel) {super(pEntityType, pLevel);}
 
     public NetheriteKunaiEntity(Level pLevel, LivingEntity pShooter) {
-        super(ModEntityTypes.KUNAI_NETHERITE.get(), pShooter, pLevel);
+        super(ModEntityTypes.KUNAI_NETHERITE.get(), pShooter, pLevel, new ItemStack(ItemsRegistry.KUNAI_NETHERITE.get()));
     }
 
     public NetheriteKunaiEntity(Level level, double x, double y, double z, ItemStack itemStack) {
-        super(ModEntityTypes.KUNAI_NETHERITE.get(), x, y, z, level);
+        super(ModEntityTypes.KUNAI_NETHERITE.get(), x, y, z, level, new ItemStack(ItemsRegistry.KUNAI_NETHERITE.get()));
     }
 
 
@@ -36,7 +37,7 @@ public class NetheriteKunaiEntity extends ThrowableItemProjectile {
 
     private ParticleOptions getParticle() {
         ItemStack itemstack = this.getItem();
-        return itemstack.isEmpty() ? ParticleTypes.CRIT : new ItemParticleOption(ParticleTypes.ITEM, itemstack);
+        return itemstack.isEmpty() ? ParticleTypes.CRIT : new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(itemstack));
     }
 
     public void handleEntityEvent(byte pId) {

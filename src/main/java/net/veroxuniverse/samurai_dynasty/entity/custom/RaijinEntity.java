@@ -3,7 +3,7 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -15,9 +15,11 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -32,6 +34,7 @@ import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -51,6 +54,9 @@ import net.veroxuniverse.samurai_dynasty.entity.goals.OrbitNearestPlayerGoal;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+
 import java.util.UUID;
 
 import javax.annotation.Nullable;
@@ -127,7 +133,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
         this.moveControl = new BossFlightMoveControl(this);
         this.setNoGravity(true);
         this.setPathfindingMalus(PathType.POWDER_SNOW, -1.0F);
-        this.setPathfindingMalus(PathType.DANGER_POWDER_SNOW, -1.0F);
+        this.setPathfindingMalus(PathType.ON_TOP_OF_POWDER_SNOW, -1.0F);
         this.dispatcher = new RaijinDispatcher(this);
         this.moveAnalysis = new MoveAnalysis(this);
         this.xpReward = XP_REWARD;
@@ -148,7 +154,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
         FlyingPathNavigation flyingPathNavigation = new FlyingPathNavigation(this, pLevel);
         flyingPathNavigation.setCanOpenDoors(false);
         flyingPathNavigation.setCanFloat(true);
-        flyingPathNavigation.setCanPassDoors(true);
+        flyingPathNavigation.getNodeEvaluator().setCanPassDoors(true);
         return flyingPathNavigation;
     }
 
@@ -200,7 +206,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
     }
 
     @Override
-    public boolean hurt(@NotNull DamageSource source, float amount) {
+    public boolean hurtServer(@NotNull ServerLevel level, @NotNull DamageSource source, float amount) {
         if (this.barrierActive && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             if (!(source.getDirectEntity() instanceof Projectile) && source.getEntity() instanceof LivingEntity attacker) {
                 attacker.addEffect(new MobEffectInstance(ModMobEffects.STRUCK, STRUCK_DURATION_TICKS, 0));
@@ -209,18 +215,18 @@ public class RaijinEntity extends Monster implements DuoBossMob {
                             attacker.getX(), attacker.getY() + attacker.getBbHeight() * 0.5D, attacker.getZ(),
                             15, 0.3D, 0.4D, 0.3D, 0.05D);
                 }
-                this.playSound(SoundEvents.SHIELD_BLOCK, 1.3F, 1.3F);
+                this.playSound(SoundEvents.SHIELD_BLOCK.value(), 1.3F, 1.3F);
             } else {
                 if (this.level() instanceof ServerLevel serverLevel) {
                     serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK,
                             this.getX(), this.getY() + this.getBbHeight() * 0.5D, this.getZ(),
                             6, 0.3D, 0.3D, 0.3D, 0.02D);
                 }
-                this.playSound(SoundEvents.SHIELD_BLOCK, 1.1F, 1.4F);
+                this.playSound(SoundEvents.SHIELD_BLOCK.value(), 1.1F, 1.4F);
             }
             return false;
         }
-        return super.hurt(source, amount);
+        return super.hurtServer(level, source, amount);
     }
 
     private void updateLookTarget() {
@@ -272,20 +278,20 @@ public class RaijinEntity extends Monster implements DuoBossMob {
     }
 
     @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void addAdditionalSaveData(@NotNull ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         this.partnerUuid = this.duoBossPair.resolvePartnerUuid(this, this.partnerUuid);
         if (this.partnerUuid != null) {
-            tag.putUUID("DuoPartner", this.partnerUuid);
+            tag.store("DuoPartner", UUIDUtil.CODEC, this.partnerUuid);
         }
         tag.putBoolean("PhaseTwo", this.phaseTwoEntered);
     }
 
     @Override
-    public void readAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void readAdditionalSaveData(@NotNull ValueInput tag) {
         super.readAdditionalSaveData(tag);
-        this.partnerUuid = tag.hasUUID("DuoPartner") ? tag.getUUID("DuoPartner") : null;
-        this.phaseTwoEntered = tag.getBoolean("PhaseTwo");
+        this.partnerUuid = tag.read("DuoPartner", UUIDUtil.CODEC).orElse(null);
+        this.phaseTwoEntered = tag.getBooleanOr("PhaseTwo", false);
         if (this.phaseTwoEntered) {
             this.bossEvent.setOverlay(BossEvent.BossBarOverlay.NOTCHED_6);
         }
@@ -319,7 +325,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
             barrierActive = true;
             barrierTimer = BARRIER_DURATION;
             this.bossEvent.setColor(BossEvent.BossBarColor.YELLOW);
-            this.playSound(SoundEvents.SHIELD_BLOCK, 1.5F, 0.7F);
+            this.playSound(SoundEvents.SHIELD_BLOCK.value(), 1.5F, 0.7F);
         }
     }
 
@@ -394,7 +400,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
         double nx = target.getX() + Math.cos(angle) * STAR_BARRAGE_STAND_DISTANCE;
         double nz = target.getZ() + Math.sin(angle) * STAR_BARRAGE_STAND_DISTANCE;
         double ny = target.getY() + 2.5D;
-        this.moveTo(nx, ny, nz, this.getYRot(), this.getXRot());
+        this.snapTo(nx, ny, nz, this.getYRot(), this.getXRot());
 
         this.dispatcher.attack();
         this.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 3.5F, 0.7F);
@@ -474,7 +480,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
                 continue;
             }
 
-            LightningBeamEntity beam = ModEntityTypes.LIGHTNING_BEAM.get().create(serverLevel);
+            LightningBeamEntity beam = ModEntityTypes.LIGHTNING_BEAM.get().create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
             if (beam != null) {
                 beam.setPos(px, groundY, pz);
                 beam.setLifetime(10);
@@ -573,7 +579,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
     }
 
     private void spawnBeamEffect(ServerLevel serverLevel, double x, double baseY, double z) {
-        LightningBeamEntity beam = ModEntityTypes.LIGHTNING_BEAM.get().create(serverLevel);
+        LightningBeamEntity beam = ModEntityTypes.LIGHTNING_BEAM.get().create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
         if (beam != null) {
             beam.setPos(x, baseY, z);
             beam.setLifetime(LightningBeamEntity.DEFAULT_LIFETIME);
@@ -592,7 +598,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
             double upward = 0.4D + this.random.nextDouble() * 0.5D;
             Vec3 direction = new Vec3(Math.cos(angle), upward, Math.sin(angle)).normalize();
 
-            LightningBeamEntity crack = ModEntityTypes.LIGHTNING_BEAM.get().create(serverLevel);
+            LightningBeamEntity crack = ModEntityTypes.LIGHTNING_BEAM.get().create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
             if (crack != null) {
                 crack.setPos(x, baseY, z);
                 crack.setLifetime(6);
@@ -708,7 +714,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
         }
         BlockPos groundPos = new BlockPos((int) this.getX(), 0, (int) this.getZ());
         int groundY = this.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, groundPos).getY();
-        boolean noRelevantGround = groundY <= this.level().getMinBuildHeight() + 1
+        boolean noRelevantGround = groundY <= this.level().getMinY() + 1
                 || (this.getY() - groundY) > 20.0D;
         double result;
         if (noRelevantGround) {
@@ -747,7 +753,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
         }
     }
 
-    private final ServerBossEvent bossEvent = (ServerBossEvent) (new ServerBossEvent(this.getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS)).setDarkenScreen(true);
+    private final ServerBossEvent bossEvent = (ServerBossEvent) (new ServerBossEvent(Mth.createInsecureUUID(this.random), this.getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS)).setDarkenScreen(true);
 
     public void setCustomName(@Nullable Component component) {
         super.setCustomName(component);
@@ -765,15 +771,15 @@ public class RaijinEntity extends Monster implements DuoBossMob {
     }
 
     public void checkDespawn() {
-        if (this.level().getDifficulty() == Difficulty.PEACEFUL && this.shouldDespawnInPeaceful()) {
+        if (this.level().getDifficulty() == Difficulty.PEACEFUL && !this.getType().isAllowedInPeaceful()) {
             this.discard();
         } else {
             this.noActionTime = 0;
         }
     }
 
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         updateDuoLink();
         this.duoBossPair.tick(this.level().getGameTime());
@@ -821,7 +827,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
     }
 
     @Override
-    public boolean causeFallDamage(float pFallDistance, float pMultiplier, @NotNull DamageSource pSource) {
+    public boolean causeFallDamage(double pFallDistance, float pMultiplier, @NotNull DamageSource pSource) {
         return false;
     }
 
@@ -829,8 +835,8 @@ public class RaijinEntity extends Monster implements DuoBossMob {
     }
 
     @Override
-    public int getCurrentSwingDuration() {
-        return 18;
+    public boolean swing(InteractionHand hand, SwingAnimation animation, boolean sendToSwingingEntity) {
+        return super.swing(hand, new SwingAnimation(animation.type(), 18), sendToSwingingEntity);
     }
 
     protected SoundEvent getAmbientSound() {

@@ -61,7 +61,7 @@ public class SpecialWeaponEvents {
         if (push.lengthSqr() > 1.0E-4D) {
             push = push.normalize().scale(GUST_STRENGTH);
             target.push(push.x, 0.35D, push.z);
-            target.hurtMarked = true;
+            target.syncVelocity = true;
         }
         target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, LEVITATION_TICKS, 0), owner);
         level.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + target.getBbHeight() * 0.5D, target.getZ(), 12, 0.4D, 0.4D, 0.4D, 0.05D);

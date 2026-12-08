@@ -2,7 +2,6 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.util.Util;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -29,6 +28,9 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.veroxuniverse.samurai_dynasty.curios.MaskCurioItem;
 import net.veroxuniverse.samurai_dynasty.curios.MaskKind;
 import net.veroxuniverse.samurai_dynasty.client.entities.KitsuneDispatcher;
@@ -55,7 +57,7 @@ public class KitsuneEntity extends Monster {
     public KitsuneEntity(EntityType<? extends Monster> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
         this.setPathfindingMalus(PathType.POWDER_SNOW, -1.0F);
-        this.setPathfindingMalus(PathType.DANGER_POWDER_SNOW, -1.0F);
+        this.setPathfindingMalus(PathType.ON_TOP_OF_POWDER_SNOW, -1.0F);
         this.dispatcher = new KitsuneDispatcher(this);
         this.moveAnalysis = new MoveAnalysis(this);
     }
@@ -81,7 +83,7 @@ public class KitsuneEntity extends Monster {
 
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-                target -> !wearsKitsuneMask(target)));
+                (target, level) -> !wearsKitsuneMask(target)));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
     }
 
@@ -103,8 +105,8 @@ public class KitsuneEntity extends Monster {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         LivingEntity target = this.getTarget();
         if (target instanceof Player player && wearsKitsuneMask(player) && this.getLastHurtByMob() != player) {
             this.setTarget(null);
@@ -130,7 +132,7 @@ public class KitsuneEntity extends Monster {
 
             if (this.random.nextInt(TAME_CHANCE) == 0) {
                 KitsuneVariant variant = this.getVariant();
-                TamedKitsuneEntity tamed = this.convertTo(ModEntityTypes.TAMED_KITSUNE.get(), false);
+                TamedKitsuneEntity tamed = this.convertTo(ModEntityTypes.TAMED_KITSUNE.get(), ConversionParams.single(this, false, false), kitsune -> {});
                 if (tamed != null && !EventHooks.onAnimalTame(tamed, player)) {
                     tamed.setVariant(variant);
                     tamed.tame(player);
@@ -145,7 +147,7 @@ public class KitsuneEntity extends Monster {
                         7, 0.4D, 0.3D, 0.4D, 0.02D);
             }
         }
-        return InteractionResult.sidedSuccess(this.level().isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override
@@ -174,50 +176,48 @@ public class KitsuneEntity extends Monster {
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) {
-        super.readAdditionalSaveData(pCompound);
-        this.entityData.set(DATA_ID_TYPE_VARIANT, pCompound.getInt("Variant"));
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        this.entityData.set(DATA_ID_TYPE_VARIANT, input.getIntOr("Variant", 0));
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag pCompound) {
-        super.addAdditionalSaveData(pCompound);
-        pCompound.putInt("Variant", this.getTypeVariant());
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("Variant", this.getTypeVariant());
     }
 
     @Override
-    public int getCurrentSwingDuration() {
-        return 18;
+    public boolean swing(InteractionHand hand, SwingAnimation animation, boolean sendToSwingingEntity) {
+        return super.swing(hand, new SwingAnimation(animation.type(), 18), sendToSwingingEntity);
     }
 
-    static boolean hurtAndThrowTarget(LivingEntity pKitsune, LivingEntity pTarget) {
+    static boolean hurtAndThrowTarget(ServerLevel serverlevel, LivingEntity pKitsune, LivingEntity pTarget) {
         float f1 = (float)pKitsune.getAttributeValue(Attributes.ATTACK_DAMAGE);
         float f;
         if ((int)f1 > 0) {
-            f = f1 / 2.0F + (float)pKitsune.level().random.nextInt((int)f1);
+            f = f1 / 2.0F + (float)pKitsune.getRandom().nextInt((int)f1);
         } else {
             f = f1;
         }
 
         DamageSource damagesource = pKitsune.damageSources().mobAttack(pKitsune);
-        boolean flag = pTarget.hurt(pTarget.damageSources().mobAttack(pKitsune), f);
+        boolean flag = pTarget.hurtServer(serverlevel, pTarget.damageSources().mobAttack(pKitsune), f);
         if (flag) {
-            if (pKitsune.level() instanceof ServerLevel serverlevel) {
-                EnchantmentHelper.doPostAttackEffects(serverlevel, pTarget, damagesource);
-                throwTarget(pKitsune, pTarget);
-            }
+            EnchantmentHelper.doPostAttackEffects(serverlevel, pTarget, damagesource);
+            throwTarget(pKitsune, pTarget);
         }
 
         return flag;
     }
 
     @Override
-    public boolean doHurtTarget(@NotNull Entity pEntity) {
+    public boolean doHurtTarget(ServerLevel level, @NotNull Entity pEntity) {
         if (!(pEntity instanceof LivingEntity)) {
             return false;
         } else {
             this.playSound(SoundEvents.FOX_BITE, 1.0F, 0.4F);
-            return hurtAndThrowTarget(this, (LivingEntity)pEntity);
+            return hurtAndThrowTarget(level, this, (LivingEntity)pEntity);
         }
     }
 

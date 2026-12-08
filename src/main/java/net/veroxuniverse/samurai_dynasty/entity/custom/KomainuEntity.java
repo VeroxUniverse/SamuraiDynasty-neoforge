@@ -3,13 +3,13 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.animal.wolf.WolfSoundVariants;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -17,6 +17,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -133,13 +135,13 @@ public class KomainuEntity extends TamableAnimal {
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag pCompound) {
+    protected void readAdditionalSaveData(ValueInput pCompound) {
         super.readAdditionalSaveData(pCompound);
-        this.entityData.set(DATA_ID_TYPE_VARIANT, pCompound.getInt("Variant"));
+        this.entityData.set(DATA_ID_TYPE_VARIANT, pCompound.getIntOr("Variant", 0));
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag pCompound) {
+    protected void addAdditionalSaveData(ValueOutput pCompound) {
         super.addAdditionalSaveData(pCompound);
         pCompound.putInt("Variant", this.getTypeVariant());
     }
@@ -176,7 +178,7 @@ public class KomainuEntity extends TamableAnimal {
                 }
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EAT, this.getSoundSource(), 1.0F, 1.0F);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         if (isTame() && this.isOwnedBy(pPlayer) && pHand == InteractionHand.MAIN_HAND && !isFood(itemstack)) {
@@ -187,7 +189,7 @@ public class KomainuEntity extends TamableAnimal {
                 this.navigation.stop();
                 this.setTarget(null);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         return super.mobInteract(pPlayer, pHand);
@@ -200,22 +202,22 @@ public class KomainuEntity extends TamableAnimal {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(SoundEvents.WOLF_STEP, 0.15F, 1.0F);
+        this.playSound(SoundEvents.WOLF_STEP.value(), 0.15F, 1.0F);
     }
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.WOLF_AMBIENT;
+        return SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return SoundEvents.WOLF_HURT;
+        return SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().hurtSound().value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.WOLF_DEATH;
+        return SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().deathSound().value();
     }
 
     @Override
@@ -226,14 +228,14 @@ public class KomainuEntity extends TamableAnimal {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel pLevel, AgeableMob pOtherParent) {
-        KomainuEntity baby = ModEntityTypes.KOMAINU.get().create(pLevel);
+        KomainuEntity baby = ModEntityTypes.KOMAINU.get().create(pLevel, EntitySpawnReason.BREEDING);
         if (baby != null) {
             KomainuVariant variant = this.random.nextBoolean() || !(pOtherParent instanceof KomainuEntity other)
                     ? this.getVariant()
                     : other.getVariant();
             baby.setVariant(variant);
-            if (this.isTame() && this.getOwnerUUID() != null) {
-                baby.setOwnerUUID(this.getOwnerUUID());
+            if (this.isTame() && this.getOwnerReference() != null) {
+                baby.setOwnerReference(this.getOwnerReference());
                 baby.setTame(true, true);
             }
         }

@@ -27,8 +27,8 @@ public class AnimatedMeleeAttackGoal<T extends PathfinderMob> extends MeleeAttac
                 animationCallback.accept(mobTyped, target);
             }
 
-            this.mob.swing(InteractionHand.MAIN_HAND);
-            this.mob.doHurtTarget(target);
+            this.mob.swingForAttack(InteractionHand.MAIN_HAND);
+            this.mob.doHurtTarget(getServerLevel(this.mob), target);
         }
     }
 }

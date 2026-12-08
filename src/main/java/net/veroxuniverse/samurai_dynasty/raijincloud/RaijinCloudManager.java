@@ -103,7 +103,7 @@ public class RaijinCloudManager {
         if (player.onGround()) {
             Vec3 motion = player.getDeltaMovement();
             player.setDeltaMovement(motion.x, LIFT_SPEED, motion.z);
-            player.hurtMarked = true;
+            player.syncVelocity = true;
         } else {
             setFlight(player, true);
         }

@@ -1,7 +1,6 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -9,10 +8,14 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -72,16 +75,16 @@ public class StormCrystalEntity extends Entity {
     }
 
     @Override
-    public boolean hurt(@NotNull DamageSource source, float amount) {
-        if (this.isInvulnerableTo(source) || source.is(DamageTypeTags.IS_LIGHTNING) || isStormBoss(source.getEntity())) {
+    public boolean hurtServer(@NotNull ServerLevel serverLevel, @NotNull DamageSource source, float amount) {
+        if (this.isInvulnerableToBase(source) || source.is(DamageTypeTags.IS_LIGHTNING) || isStormBoss(source.getEntity())) {
             return false;
         }
-        if (!this.isRemoved() && this.level() instanceof ServerLevel serverLevel) {
+        if (!this.isRemoved()) {
             this.remove(RemovalReason.KILLED);
             serverLevel.explode(this, this.getX(), this.getY(), this.getZ(), 3.0F, Level.ExplosionInteraction.NONE);
-            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel);
+            LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
             if (bolt != null) {
-                bolt.moveTo(this.getX(), this.getY(), this.getZ());
+                bolt.snapTo(this.getX(), this.getY(), this.getZ());
                 bolt.setVisualOnly(true);
                 serverLevel.addFreshEntity(bolt);
             }
@@ -91,9 +94,9 @@ public class StormCrystalEntity extends Entity {
     }
 
     @Override
-    public void kill() {
+    public void kill(@NotNull ServerLevel level) {
         this.remove(RemovalReason.KILLED);
-        super.kill();
+        super.kill(level);
     }
 
     @Override
@@ -102,10 +105,10 @@ public class StormCrystalEntity extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void readAdditionalSaveData(@NotNull ValueInput tag) {
     }
 
     @Override
-    protected void addAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void addAdditionalSaveData(@NotNull ValueOutput tag) {
     }
 }

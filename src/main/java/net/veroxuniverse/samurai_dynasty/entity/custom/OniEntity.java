@@ -2,9 +2,9 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -22,8 +22,11 @@ import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.veroxuniverse.samurai_dynasty.client.entities.OniDispatcher;
 import net.veroxuniverse.samurai_dynasty.entity.goals.AnimatedMeleeAttackGoal;
 import net.veroxuniverse.samurai_dynasty.registry.ItemsRegistry;
@@ -97,20 +100,20 @@ public class OniEntity extends Monster {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
+    protected void addAdditionalSaveData(ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("WeaponGiven", this.weaponGiven);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
+    protected void readAdditionalSaveData(ValueInput tag) {
         super.readAdditionalSaveData(tag);
-        this.weaponGiven = tag.getBoolean("WeaponGiven");
+        this.weaponGiven = tag.getBooleanOr("WeaponGiven", false);
     }
 
     @Override
-    public int getCurrentSwingDuration() {
-        return 10;
+    public boolean swing(InteractionHand hand, SwingAnimation animation, boolean sendToSwingingEntity) {
+        return super.swing(hand, new SwingAnimation(animation.type(), 10), sendToSwingingEntity);
     }
 
     protected void playStepSound(BlockPos pos, BlockState blockIn) {

@@ -1,9 +1,6 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import mod.azure.azurelib.util.MoveAnalysis;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -17,6 +14,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.veroxuniverse.samurai_dynasty.client.projectiles.ThrownShurikenDispatcher;
@@ -127,22 +126,16 @@ public class ThrownShurikenEntity extends AbstractArrow  {
 
     }
 
-    public void readAdditionalSaveData(CompoundTag pCompound) {
+    protected void readAdditionalSaveData(ValueInput pCompound) {
         super.readAdditionalSaveData(pCompound);
-        if (pCompound.contains("Shuriken", 10)) {
-            //this.shurikenItem = ItemStack.of(pCompound.getCompound("Shuriken"));
-            this.shurikenItem = ItemStack.CODEC.parse(NbtOps.INSTANCE, pCompound.getCompound("Shuriken")).result().orElse(ItemStack.EMPTY);
+        pCompound.read("Shuriken", ItemStack.CODEC).ifPresent(stack -> this.shurikenItem = stack);
 
-        }
-
-        this.dealtDamage = pCompound.getBoolean("DealtDamage");
+        this.dealtDamage = pCompound.getBooleanOr("DealtDamage", false);
     }
 
-    public void addAdditionalSaveData(CompoundTag pCompound) {
+    protected void addAdditionalSaveData(ValueOutput pCompound) {
         super.addAdditionalSaveData(pCompound);
-        CompoundTag shurikenTag = new CompoundTag();
-        this.shurikenItem.save((HolderLookup.Provider) shurikenTag);
-        pCompound.put("Shuriken", shurikenTag);
+        pCompound.store("Shuriken", ItemStack.CODEC, this.shurikenItem);
         pCompound.putBoolean("DealtDamage", this.dealtDamage);
     }
 

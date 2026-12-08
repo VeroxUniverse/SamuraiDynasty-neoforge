@@ -132,10 +132,10 @@ public class DuoBossAttackGoal<T extends Mob & DuoBossMob> extends Goal {
                     mob.getBoundingBox().inflate(1.2D),
                     e -> e != mob && e.isAlive() && !(e instanceof DuoBossMob))) {
                 if (hitThisDash.add(nearby.getUUID())) {
-                    mob.doHurtTarget(nearby);
+                    mob.doHurtTarget(getServerLevel(mob), nearby);
                     Vec3 knockback = dashVelocity.normalize().scale(2.2D);
                     nearby.setDeltaMovement(nearby.getDeltaMovement().add(knockback.x, 0.5D, knockback.z));
-                    nearby.hurtMarked = true;
+                    nearby.syncVelocity = true;
 
                     if (mob.level() instanceof ServerLevel serverLevel) {
                         serverLevel.sendParticles(ParticleTypes.SWEEP_ATTACK,

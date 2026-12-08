@@ -2,7 +2,6 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -34,7 +33,10 @@ import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.veroxuniverse.samurai_dynasty.client.entities.TamedKitsuneDispatcher;
 import net.veroxuniverse.samurai_dynasty.entity.goals.AnimatedMeleeAttackGoal;
@@ -114,15 +116,15 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
+    protected void addAdditionalSaveData(ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("Variant", this.entityData.get(DATA_ID_TYPE_VARIANT));
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
+    protected void readAdditionalSaveData(ValueInput tag) {
         super.readAdditionalSaveData(tag);
-        this.entityData.set(DATA_ID_TYPE_VARIANT, tag.getInt("Variant"));
+        this.entityData.set(DATA_ID_TYPE_VARIANT, tag.getIntOr("Variant", 0));
     }
 
     @Override
@@ -158,8 +160,8 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         if (this.isVehicle()) {
             this.setTarget(null);
             this.getNavigation().stop();
@@ -178,7 +180,7 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
                 }
                 this.playSound(SoundEvents.FOX_EAT, 1.0F, 0.6F);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         if (!this.isOwnedBy(player) || hand != InteractionHand.MAIN_HAND) {
@@ -193,7 +195,7 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
                 this.getNavigation().stop();
                 this.setTarget(null);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         if (!this.isVehicle() && !this.isBaby()) {
@@ -206,7 +208,7 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
                 player.setXRot(this.getXRot());
                 player.startRiding(this);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         return super.mobInteract(player, hand);
@@ -247,7 +249,7 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
             this.doubleJumpUsed = false;
         }
 
-        if (this.pendingJumpPower >= 0 && this.isControlledByLocalInstance()) {
+        if (this.pendingJumpPower >= 0 && this.isLocalInstanceAuthoritative()) {
             int power = this.pendingJumpPower;
             this.pendingJumpPower = -1;
             if (this.onGround()) {
@@ -272,7 +274,7 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
             boostZ = Mth.cos(yawRad) * JUMP_FORWARD_BOOST;
         }
         this.setDeltaMovement(motion.x + boostX, strength, motion.z + boostZ);
-        this.hasImpulse = true;
+        this.needsSync = true;
         this.playSound(SoundEvents.FOX_SNIFF, 0.8F, 0.6F);
     }
 
@@ -330,12 +332,12 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
     }
 
     @Override
-    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+    public boolean causeFallDamage(double fallDistance, float multiplier, DamageSource source) {
         for (Entity passenger : this.getIndirectPassengers()) {
             passenger.resetFallDistance();
         }
-        float reduced = fallDistance - SAFE_FALL_DISTANCE;
-        if (reduced <= 0.0F) {
+        double reduced = fallDistance - SAFE_FALL_DISTANCE;
+        if (reduced <= 0.0D) {
             return false;
         }
         return super.causeFallDamage(reduced, multiplier, source);
@@ -348,14 +350,14 @@ public class TamedKitsuneEntity extends TamableAnimal implements PlayerRideableJ
     }
 
     @Override
-    public boolean doHurtTarget(@NotNull Entity target) {
+    public boolean doHurtTarget(ServerLevel level, @NotNull Entity target) {
         this.playSound(SoundEvents.FOX_BITE, 1.0F, 0.4F);
-        return super.doHurtTarget(target);
+        return super.doHurtTarget(level, target);
     }
 
     @Override
-    public int getCurrentSwingDuration() {
-        return 18;
+    public boolean swing(InteractionHand hand, SwingAnimation animation, boolean sendToSwingingEntity) {
+        return super.swing(hand, new SwingAnimation(animation.type(), 18), sendToSwingingEntity);
     }
 
     @Override

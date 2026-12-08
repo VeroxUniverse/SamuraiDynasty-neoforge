@@ -2,7 +2,6 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -10,6 +9,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -41,12 +41,14 @@ import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ProjectileWeaponItem;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.pathfinder.Path;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.veroxuniverse.samurai_dynasty.client.entities.TenguDispatcher;
 import net.veroxuniverse.samurai_dynasty.entity.goals.AnimatedMeleeAttackGoal;
@@ -88,7 +90,7 @@ public class TenguEntity extends Monster implements RangedAttackMob {
         FlyingPathNavigation flying = new FlyingPathNavigation(this, level);
         flying.setCanOpenDoors(false);
         flying.setCanFloat(true);
-        flying.setCanPassDoors(true);
+        flying.getNodeEvaluator().setCanPassDoors(true);
         this.flyingNavigation = flying;
 
         this.groundMoveControl = this.moveControl;
@@ -174,7 +176,7 @@ public class TenguEntity extends Monster implements RangedAttackMob {
         this.setFlying(true);
         Vec3 motion = this.getDeltaMovement();
         this.setDeltaMovement(motion.x, Math.max(motion.y, 0.35D), motion.z);
-        this.hasImpulse = true;
+        this.needsSync = true;
     }
 
     private void land() {
@@ -283,7 +285,7 @@ public class TenguEntity extends Monster implements RangedAttackMob {
     }
 
     @Override
-    public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+    public boolean causeFallDamage(double fallDistance, float multiplier, DamageSource source) {
         return false;
     }
 
@@ -320,8 +322,8 @@ public class TenguEntity extends Monster implements RangedAttackMob {
     }
 
     @Override
-    public int getCurrentSwingDuration() {
-        return 10;
+    public boolean swing(InteractionHand hand, SwingAnimation animation, boolean sendToSwingingEntity) {
+        return super.swing(hand, new SwingAnimation(animation.type(), 10), sendToSwingingEntity);
     }
 
     public boolean isHoldingBow() {
@@ -350,8 +352,8 @@ public class TenguEntity extends Monster implements RangedAttackMob {
     }
 
     @Override
-    public boolean canFireProjectileWeapon(ProjectileWeaponItem weapon) {
-        return weapon instanceof BowItem;
+    public boolean canUseNonMeleeWeapon(ItemStack item) {
+        return item.getItem() instanceof BowItem;
     }
 
     @Override
@@ -369,15 +371,15 @@ public class TenguEntity extends Monster implements RangedAttackMob {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
+    protected void addAdditionalSaveData(ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Flying", this.isFlying());
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
+    protected void readAdditionalSaveData(ValueInput tag) {
         super.readAdditionalSaveData(tag);
-        this.setFlying(tag.getBoolean("Flying"));
+        this.setFlying(tag.getBooleanOr("Flying", false));
         this.reassessWeaponGoal();
     }
 

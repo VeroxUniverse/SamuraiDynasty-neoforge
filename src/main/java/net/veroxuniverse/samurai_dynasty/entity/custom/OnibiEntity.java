@@ -3,7 +3,7 @@ package net.veroxuniverse.samurai_dynasty.entity.custom;
 import mod.azure.azurelib.util.MoveAnalysis;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -33,6 +33,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.veroxuniverse.samurai_dynasty.client.entities.OnibiDispatcher;
 import org.jetbrains.annotations.NotNull;
@@ -55,8 +57,8 @@ public class OnibiEntity extends Monster {
         this.setNoGravity(true);
         this.setPathfindingMalus(PathType.WATER, -1.0F);
         this.setPathfindingMalus(PathType.LAVA, 8.0F);
-        this.setPathfindingMalus(PathType.DANGER_FIRE, 0.0F);
-        this.setPathfindingMalus(PathType.DAMAGE_FIRE, 0.0F);
+        this.setPathfindingMalus(PathType.FIRE_IN_NEIGHBOR, 0.0F);
+        this.setPathfindingMalus(PathType.FIRE, 0.0F);
         this.xpReward = 10;
         this.dispatcher = new OnibiDispatcher(this);
         this.moveAnalysis = new MoveAnalysis(this);
@@ -76,7 +78,7 @@ public class OnibiEntity extends Monster {
         FlyingPathNavigation navigation = new FlyingPathNavigation(this, level);
         navigation.setCanOpenDoors(false);
         navigation.setCanFloat(true);
-        navigation.setCanPassDoors(true);
+        navigation.getNodeEvaluator().setCanPassDoors(true);
         return navigation;
     }
 
@@ -149,7 +151,7 @@ public class OnibiEntity extends Monster {
     }
 
     @Override
-    public boolean causeFallDamage(float fallDistance, float multiplier, @NotNull DamageSource source) {
+    public boolean causeFallDamage(double fallDistance, float multiplier, @NotNull DamageSource source) {
         return false;
     }
 
@@ -163,8 +165,8 @@ public class OnibiEntity extends Monster {
     }
 
     @Override
-    public boolean doHurtTarget(@NotNull Entity entity) {
-        if (!super.doHurtTarget(entity)) {
+    public boolean doHurtTarget(ServerLevel level, @NotNull Entity entity) {
+        if (!super.doHurtTarget(level, entity)) {
             return false;
         }
         if (entity instanceof LivingEntity) {
@@ -179,15 +181,15 @@ public class OnibiEntity extends Monster {
     }
 
     @Override
-    public void addAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void addAdditionalSaveData(@NotNull ValueOutput tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Summoned", this.summoned);
     }
 
     @Override
-    public void readAdditionalSaveData(@NotNull CompoundTag tag) {
+    protected void readAdditionalSaveData(@NotNull ValueInput tag) {
         super.readAdditionalSaveData(tag);
-        this.summoned = tag.getBoolean("Summoned");
+        this.summoned = tag.getBooleanOr("Summoned", false);
     }
 
     @Override

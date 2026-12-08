@@ -5,11 +5,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.animal.wolf.WolfSoundVariants;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -127,7 +129,7 @@ public class TanukiEntity extends TamableAnimal {
                 }
                 this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EAT, this.getSoundSource(), 1.0F, 1.0F);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         if (isTame() && this.isOwnedBy(pPlayer) && pHand == InteractionHand.MAIN_HAND
@@ -139,7 +141,7 @@ public class TanukiEntity extends TamableAnimal {
                 this.navigation.stop();
                 this.setTarget(null);
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
 
         return super.mobInteract(pPlayer, pHand);
@@ -152,7 +154,7 @@ public class TanukiEntity extends TamableAnimal {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState blockIn) {
-        this.playSound(SoundEvents.WOLF_STEP, 0.15F, 1.0F);
+        this.playSound(SoundEvents.WOLF_STEP.value(), 0.15F, 1.0F);
     }
 
     @Override
@@ -162,7 +164,7 @@ public class TanukiEntity extends TamableAnimal {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSourceIn) {
-        return SoundEvents.WOLF_HURT;
+        return SoundEvents.WOLF_SOUNDS.get(WolfSoundVariants.SoundSet.CLASSIC).adultSounds().hurtSound().value();
     }
 
     @Override
@@ -178,9 +180,9 @@ public class TanukiEntity extends TamableAnimal {
     @Nullable
     @Override
     public AgeableMob getBreedOffspring(ServerLevel pLevel, AgeableMob pOtherParent) {
-        TanukiEntity baby = ModEntityTypes.TANUKI.get().create(pLevel);
-        if (baby != null && this.isTame() && this.getOwnerUUID() != null) {
-            baby.setOwnerUUID(this.getOwnerUUID());
+        TanukiEntity baby = ModEntityTypes.TANUKI.get().create(pLevel, EntitySpawnReason.BREEDING);
+        if (baby != null && this.isTame() && this.getOwnerReference() != null) {
+            baby.setOwnerReference(this.getOwnerReference());
             baby.setTame(true, true);
         }
         return baby;

@@ -7,12 +7,12 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
@@ -103,9 +103,8 @@ public class EnenraEntity extends Monster {
     }
 
     @Override
-    public void move(MoverType type, Vec3 movement) {
-        super.move(type, movement);
-        this.checkInsideBlocks();
+    protected boolean isAffectedByBlocks() {
+        return !this.isRemoved();
     }
 
     @Override
@@ -143,6 +142,19 @@ public class EnenraEntity extends Monster {
         }
     }
 
+    private boolean isSunBurnTick() {
+        if (!this.level().isClientSide() && this.level().environmentAttributes().getValue(EnvironmentAttributes.MONSTERS_BURN, this.position())) {
+            float br = this.getLightLevelDependentMagicValue();
+            BlockPos roundedPos = BlockPos.containing(this.getX(), this.getEyeY(), this.getZ());
+            boolean isInNonBurnableBlock = this.isInWaterOrRain() || this.isInPowderSnow || this.wasInPowderSnow;
+            if (br > 0.5F && this.random.nextFloat() * 30.0F < (br - 0.4F) * 2.0F && !isInNonBurnableBlock && this.level().canSeeSky(roundedPos)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     @Override
     public void aiStep() {
         if (this.isAlive() && this.isSunBurnTick()) {
@@ -165,7 +177,7 @@ public class EnenraEntity extends Monster {
     }
 
     @Override
-    public boolean causeFallDamage(float pFallDistance, float pMultiplier, DamageSource pSource) {
+    public boolean causeFallDamage(double pFallDistance, float pMultiplier, DamageSource pSource) {
         return false;
     }
 
@@ -302,7 +314,7 @@ public class EnenraEntity extends Monster {
             this.enenra.getMoveControl().setWantedPosition(eye.x, eye.y - 0.8D, eye.z, CHARGE_SPEED);
 
             if (this.enenra.getBoundingBox().inflate(0.3D).intersects(target.getBoundingBox())) {
-                this.enenra.doHurtTarget(target);
+                this.enenra.doHurtTarget(getServerLevel(this.enenra), target);
                 endCharge(target);
             } else if (this.chargeTicks > MAX_CHARGE_TICKS) {
                 endCharge(target);
