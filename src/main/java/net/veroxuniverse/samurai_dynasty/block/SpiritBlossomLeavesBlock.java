@@ -1,25 +1,18 @@
 package net.veroxuniverse.samurai_dynasty.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.ParticleUtils;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.veroxuniverse.samurai_dynasty.particle.ModParticles;
 
 public class SpiritBlossomLeavesBlock extends LeavesBlock {
-    public static final MapCodec<SpiritBlossomLeavesBlock> CODEC = simpleCodec(SpiritBlossomLeavesBlock::new);
-
-    @Override
-    public MapCodec<SpiritBlossomLeavesBlock> codec() {
-        return CODEC;
-    }
-
     public SpiritBlossomLeavesBlock(Properties p_273704_) {
-        super(p_273704_);
+        super(AmbientLeavesBlockSoundPlayer.noAmbientSound(), p_273704_);
     }
 
     @Override

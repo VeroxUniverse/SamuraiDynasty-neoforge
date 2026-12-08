@@ -196,7 +196,7 @@ public class JorogumoEntity extends Monster {
         this.entityData.set(DATA_FLAGS_ID, b0);
     }
 
-    public boolean causeFallDamage(float pFallDistance, float pMultiplier, DamageSource pSource) {
+    public boolean causeFallDamage(double pFallDistance, float pMultiplier, DamageSource pSource) {
         return false;
     }
 

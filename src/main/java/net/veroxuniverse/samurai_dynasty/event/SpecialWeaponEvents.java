@@ -30,7 +30,7 @@ public class SpecialWeaponEvents {
         if (!(event.getEntity() instanceof AbstractArrow arrow) || !(arrow.level() instanceof ServerLevel level)) {
             return;
         }
-        if (!arrow.getPersistentData().getBoolean(TenguYumiItem.WIND_ARROW_KEY)) {
+        if (!arrow.getPersistentData().getBooleanOr(TenguYumiItem.WIND_ARROW_KEY, false)) {
             return;
         }
         if (arrow.tickCount > STRAIGHT_FLIGHT_TICKS && arrow.isNoGravity()) {
@@ -46,7 +46,7 @@ public class SpecialWeaponEvents {
         if (!(event.getProjectile() instanceof AbstractArrow arrow) || !(arrow.level() instanceof ServerLevel level)) {
             return;
         }
-        if (!arrow.getPersistentData().getBoolean(TenguYumiItem.WIND_ARROW_KEY)) {
+        if (!arrow.getPersistentData().getBooleanOr(TenguYumiItem.WIND_ARROW_KEY, false)) {
             return;
         }
         arrow.setNoGravity(false);

@@ -1,9 +1,9 @@
 package net.veroxuniverse.samurai_dynasty.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -12,6 +12,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.entity.player.Player;
@@ -36,13 +37,7 @@ import java.util.Optional;
 
 public class CloudBlock extends Block implements BucketPickup {
 
-    public static final MapCodec<CloudBlock> CODEC = simpleCodec(CloudBlock::new);
-
     private static final VoxelShape FALLING_COLLISION_SHAPE = Shapes.box(0.0, 0.0, 0.0, 1.0, 0.8999999761581421, 1.0);
-
-    public MapCodec<CloudBlock> codec() {
-        return CODEC;
-    }
 
     public CloudBlock(Properties properties) {
         super(properties);
@@ -52,7 +47,8 @@ public class CloudBlock extends Block implements BucketPickup {
         return adjacentState.is(this) ? true : super.skipRendering(state, adjacentState, direction);
     }
 
-    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
         if (!(entity instanceof LivingEntity) || entity.getInBlockState().is(this)) {
             entity.makeStuckInBlock(state, new Vec3(0.8999999761581421, 1.5, 0.8999999761581421));
             if (level.isClientSide()) {
@@ -67,14 +63,20 @@ public class CloudBlock extends Block implements BucketPickup {
             }
         }
 
-        if (!level.isClientSide()) {
-            if (entity.isOnFire() && (level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) || entity instanceof Player) && entity.mayInteract(level, pos)) {
+        if (level instanceof ServerLevel serverLevel) {
+            if (entity.isOnFire() && (serverLevel.getGameRules().get(GameRules.MOB_GRIEFING) || entity instanceof Player) && entity.mayInteract(serverLevel, pos)) {
                 level.destroyBlock(pos, false);
             }
 
             entity.setSharedFlagOnFire(false);
         }
 
+    }
+
+    @Override
+    protected VoxelShape getEntityInsideCollisionShape(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
+        VoxelShape collisionShape = this.getCollisionShape(state, level, pos, CollisionContext.of(entity));
+        return collisionShape.isEmpty() ? Shapes.block() : collisionShape;
     }
 
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
@@ -95,10 +97,11 @@ public class CloudBlock extends Block implements BucketPickup {
         return Shapes.empty();
     }
 
-    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
-        if (!((double)fallDistance < 4.0) && entity instanceof LivingEntity livingentity) {
-            LivingEntity.Fallsounds $$7 = livingentity.getFallSounds();
-            SoundEvent soundevent = (double)fallDistance < 7.0 ? $$7.small() : $$7.big();
+    @Override
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, double fallDistance) {
+        if (!(fallDistance < 4.0) && entity instanceof LivingEntity livingentity) {
+            LivingEntity.Fallsounds fallsounds = livingentity.getFallSounds();
+            SoundEvent soundevent = fallDistance < 7.0 ? fallsounds.small() : fallsounds.big();
             entity.playSound(soundevent, 1.0F, 1.0F);
         }
 
@@ -109,14 +112,15 @@ public class CloudBlock extends Block implements BucketPickup {
     }
 
     public static boolean canEntityWalkOnCloud(Entity entity) {
-        if (entity.getType().is(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS)) {
+        if (entity.is(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS)) {
             return true;
         } else {
             return entity instanceof LivingEntity ? ((LivingEntity)entity).getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow((LivingEntity)entity) : false;
         }
     }
 
-    public ItemStack pickupBlock(@Nullable Player player, LevelAccessor level, BlockPos pos, BlockState state) {
+    @Override
+    public ItemStack pickupBlock(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos, BlockState state) {
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), 11);
         if (!level.isClientSide()) {
             level.levelEvent(2001, pos, Block.getId(state));

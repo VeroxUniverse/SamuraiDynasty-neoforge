@@ -34,7 +34,7 @@ public class KunaiItem extends ESWeaponItem implements ProjectileItem {
     }
 
 
-    public int getUseDuration(ItemStack pStack) {
+    public int getUseDuration(ItemStack pStack, LivingEntity pEntity) {
         return 300;
     }
 

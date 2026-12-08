@@ -88,7 +88,7 @@ public class RaijinCloudManager {
             return;
         }
         if (state.energy < MIN_ENERGY_TO_START) {
-            player.displayClientMessage(Component.translatable("message.samurai_dynasty.raijin_cloud.recharging"), true);
+            player.sendOverlayMessage(Component.translatable("message.samurai_dynasty.raijin_cloud.recharging"));
             return;
         }
         activate(player, state);
@@ -107,7 +107,7 @@ public class RaijinCloudManager {
         } else {
             setFlight(player, true);
         }
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.4F, 1.6F);
         level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY(), player.getZ(), 16, 0.5D, 0.1D, 0.5D, 0.02D);
         sync(player, state, true);
@@ -123,7 +123,7 @@ public class RaijinCloudManager {
                 player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, SLOW_FALL_TICKS, 0, false, false, true));
             }
         }
-        player.serverLevel().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY(), player.getZ(), 12, 0.5D, 0.1D, 0.5D, 0.02D);
+        player.level().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY(), player.getZ(), 12, 0.5D, 0.1D, 0.5D, 0.02D);
         sync(player, state, true);
     }
 
@@ -158,7 +158,7 @@ public class RaijinCloudManager {
 
     private static int stormRiderLevel(ServerPlayer player) {
         Optional<Holder.Reference<Enchantment>> enchantment = player.registryAccess()
-                .registryOrThrow(Registries.ENCHANTMENT).getHolder(STORM_RIDER);
+                .lookupOrThrow(Registries.ENCHANTMENT).get(STORM_RIDER);
         return enchantment.map(holder -> EnchantmentHelper.getEnchantmentLevel(holder, player)).orElse(0);
     }
 
@@ -210,7 +210,7 @@ public class RaijinCloudManager {
             drain /= 1.0F + STORM_RIDER_BONUS_PER_LEVEL * stormRiderLevel(player);
             state.energy = Math.max(0.0F, state.energy - drain);
             if (player.tickCount % 3 == 0) {
-                player.serverLevel().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() - 0.2D, player.getZ(),
+                player.level().sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() - 0.2D, player.getZ(),
                         1, 0.3D, 0.05D, 0.3D, 0.0D);
             }
         } else {
@@ -233,7 +233,7 @@ public class RaijinCloudManager {
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && player.getPersistentData().getBoolean(FLIGHT_KEY)) {
+        if (event.getEntity() instanceof ServerPlayer player && player.getPersistentData().getBooleanOr(FLIGHT_KEY, false)) {
             player.getPersistentData().remove(FLIGHT_KEY);
             if (!player.isCreative() && !player.isSpectator()) {
                 setFlight(player, false);

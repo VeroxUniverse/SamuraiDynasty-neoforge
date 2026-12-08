@@ -1,6 +1,5 @@
 package net.veroxuniverse.samurai_dynasty.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -11,7 +10,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -39,7 +39,6 @@ import java.util.List;
 
 public class TaikoDrumBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<TaikoDrumBlock> CODEC = simpleCodec(TaikoDrumBlock::new);
     public static final IntegerProperty RITUAL_STAGE = IntegerProperty.create("ritual_stage", 0, 6);
 
     public static final int TOTEM_DISTANCE = 4;
@@ -65,11 +64,6 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(RITUAL_STAGE, 0));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -101,13 +95,13 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
         }
 
         if (bossesNearby(serverLevel, pos)) {
-            player.displayClientMessage(Component.translatable("message.samurai_dynasty.taiko_drum.storm_active"), true);
+            player.sendOverlayMessage(Component.translatable("message.samurai_dynasty.taiko_drum.storm_active"));
             return InteractionResult.CONSUME;
         }
 
         int totems = countTotems(serverLevel, pos);
         if (totems < 4) {
-            player.displayClientMessage(Component.translatable("message.samurai_dynasty.taiko_drum.missing_totems", totems), true);
+            player.sendOverlayMessage(Component.translatable("message.samurai_dynasty.taiko_drum.missing_totems", totems));
             return InteractionResult.CONSUME;
         }
 
@@ -196,7 +190,7 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
     }
 
     private static void strikeTotem(ServerLevel level, BlockPos drum, BlockPos totem) {
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
         if (bolt != null) {
             bolt.snapTo(Vec3.atBottomCenterOf(totem.above()));
             bolt.setVisualOnly(true);
@@ -242,8 +236,8 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
     }
 
     private static void spawnBosses(ServerLevel level, BlockPos pos) {
-        RaijinEntity raijin = ModEntityTypes.RAIJIN.get().create(level);
-        FujinEntity fujin = ModEntityTypes.FUJIN.get().create(level);
+        RaijinEntity raijin = ModEntityTypes.RAIJIN.get().create(level, EntitySpawnReason.TRIGGERED);
+        FujinEntity fujin = ModEntityTypes.FUJIN.get().create(level, EntitySpawnReason.TRIGGERED);
         if (raijin == null || fujin == null) {
             return;
         }
@@ -262,7 +256,7 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
         level.addFreshEntity(raijin);
         level.addFreshEntity(fujin);
 
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
         if (bolt != null) {
             bolt.snapTo(x - BOSS_SPAWN_OFFSET, y, z);
             bolt.setVisualOnly(true);
@@ -271,7 +265,7 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
         level.sendParticles(ParticleTypes.GUST_EMITTER_LARGE, x + BOSS_SPAWN_OFFSET, y, z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         level.playSound(null, pos, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 4.0F, 0.5F);
 
-        level.setWeatherParameters(0, STORM_DURATION, true, true);
+        level.getServer().setWeatherParameters(0, STORM_DURATION, true, true);
         spawnStormCrystals(level, pos);
     }
 
@@ -287,13 +281,13 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
                 }
                 cursor.move(Direction.UP);
             }
-            StormCrystalEntity crystal = ModEntityTypes.STORM_CRYSTAL.get().create(level);
+            StormCrystalEntity crystal = ModEntityTypes.STORM_CRYSTAL.get().create(level, EntitySpawnReason.TRIGGERED);
             if (crystal == null) {
                 continue;
             }
             crystal.snapTo(px + 0.5D, cursor.getY(), pz + 0.5D, 0.0F, 0.0F);
             level.addFreshEntity(crystal);
-            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+            LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.TRIGGERED);
             if (bolt != null) {
                 bolt.snapTo(px + 0.5D, cursor.getY(), pz + 0.5D);
                 bolt.setVisualOnly(true);
@@ -306,7 +300,7 @@ public class TaikoDrumBlock extends HorizontalDirectionalBlock {
         level.setBlock(pos, state.setValue(RITUAL_STAGE, 0), 3);
         AABB area = new AABB(pos).inflate(MESSAGE_RADIUS);
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, area)) {
-            player.displayClientMessage(Component.translatable("message.samurai_dynasty.taiko_drum.ritual_broken"), true);
+            player.sendOverlayMessage(Component.translatable("message.samurai_dynasty.taiko_drum.ritual_broken"));
         }
         level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.BLOCKS, 1.0F, 0.3F);
     }

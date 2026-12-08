@@ -20,6 +20,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.block.*;
+import net.veroxuniverse.samurai_dynasty.item.LampBlockItem;
 import net.veroxuniverse.samurai_dynasty.worldgen.ModTreeGrowers;
 
 import java.util.function.Function;
@@ -456,7 +457,7 @@ public class BlocksRegistry {
     }
 
     private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {
-        ItemsRegistry.ITEMS_BUILDING.registerItem(name, p -> new BlockItem(block.get(), p), p -> p.useBlockDescriptionPrefix());
+        ItemsRegistry.ITEMS_BUILDING.registerItem(name, p -> block.get() instanceof LampBlock ? new LampBlockItem(block.get(), p) : new BlockItem(block.get(), p), p -> p.useBlockDescriptionPrefix());
     }
 
     public static void register(IEventBus eventBus) {

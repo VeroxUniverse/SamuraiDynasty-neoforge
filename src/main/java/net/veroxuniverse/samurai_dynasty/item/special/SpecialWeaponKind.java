@@ -9,7 +9,7 @@ import java.util.function.BiConsumer;
 public enum SpecialWeaponKind {
     ONI("oni", (target, attacker) -> {
         target.igniteForSeconds(4.0F);
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0), attacker);
+        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0), attacker);
     }),
     KITSUNE("kitsune", (target, attacker) -> {
         target.igniteForSeconds(3.0F);
@@ -21,11 +21,11 @@ public enum SpecialWeaponKind {
     }),
     AKANAME("akaname", (target, attacker) -> {
         target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), attacker);
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0), attacker);
+        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0), attacker);
     }),
     JOROGUMO("jorogumo", (target, attacker) -> {
         target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), attacker);
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1), attacker);
+        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1), attacker);
     }),
     ONIBI("onibi", (target, attacker) -> {
         target.igniteForSeconds(3.0F);

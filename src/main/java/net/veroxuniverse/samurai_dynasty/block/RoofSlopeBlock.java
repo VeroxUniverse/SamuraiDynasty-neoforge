@@ -1,30 +1,32 @@
 package net.veroxuniverse.samurai_dynasty.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.veroxuniverse.samurai_dynasty.block.blockstate.RoofShape;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class RoofSlopeBlock extends HorizontalDirectionalBlock {
 
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final EnumProperty<RoofShape> SHAPE = EnumProperty.create("shape", RoofShape.class);
 
     private static final VoxelShape SHAPE_STRAIGHT = Shapes.or(
@@ -43,8 +45,6 @@ public class RoofSlopeBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape SHAPE_OUTER_RIGHT = Shapes.joinUnoptimized(SHAPE_STRAIGHT, SHAPE_SIDE_EAST, BooleanOp.AND);
 
     private static final Map<BlockState, VoxelShape> SHAPES_BY_STATE = new HashMap<>();
-
-    public static final MapCodec<RoofSlopeBlock> CODEC = simpleCodec(RoofSlopeBlock::new);
 
     public RoofSlopeBlock(Properties pProperties) {
         super(pProperties);
@@ -76,11 +76,6 @@ public class RoofSlopeBlock extends HorizontalDirectionalBlock {
         };
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
-    }
-
     public RenderShape getRenderShape(BlockState pState) {
         return RenderShape.MODEL;
     }
@@ -101,8 +96,8 @@ public class RoofSlopeBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    public @NotNull VoxelShape getOcclusionShape(BlockState pState, BlockGetter pLevel, BlockPos pPos) {
-        return getShape(pState, pLevel, pPos, CollisionContext.empty());
+    protected @NotNull VoxelShape getOcclusionShape(BlockState pState) {
+        return SHAPES_BY_STATE.getOrDefault(pState, SHAPE_STRAIGHT);
     }
 
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
@@ -111,16 +106,16 @@ public class RoofSlopeBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState updateShape(BlockState pState, Direction pDirection, BlockState pNeighborState, LevelAccessor pLevel, BlockPos pPos, BlockPos pNeighborPos) {
+    protected BlockState updateShape(BlockState pState, LevelReader pLevel, ScheduledTickAccess ticks, BlockPos pPos, Direction pDirection, BlockPos pNeighborPos, BlockState pNeighborState, RandomSource random) {
         if (pDirection.getAxis().isHorizontal()) {
             return pState.setValue(SHAPE, getRoofShape(pState, pLevel, pPos));
         }
-        return super.updateShape(pState, pDirection, pNeighborState, pLevel, pPos, pNeighborPos);
+        return super.updateShape(pState, pLevel, ticks, pPos, pDirection, pNeighborPos, pNeighborState, random);
     }
 
     @Override
-    protected void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, BlockPos pFromPos, boolean pIsMoving) {
-        super.neighborChanged(pState, pLevel, pPos, pBlock, pFromPos, pIsMoving);
+    protected void neighborChanged(BlockState pState, Level pLevel, BlockPos pPos, Block pBlock, @Nullable Orientation pOrientation, boolean pIsMoving) {
+        super.neighborChanged(pState, pLevel, pPos, pBlock, pOrientation, pIsMoving);
         if (!pLevel.isClientSide()) {
             BlockState newState = pState.setValue(SHAPE, getRoofShape(pState, pLevel, pPos));
             if (newState != pState) {

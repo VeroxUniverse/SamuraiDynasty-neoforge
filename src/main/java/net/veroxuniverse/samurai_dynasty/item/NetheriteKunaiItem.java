@@ -33,7 +33,7 @@ public class NetheriteKunaiItem extends ESWeaponItem implements ProjectileItem{
     public NetheriteKunaiItem(ToolMaterial tier, Properties properties) {
         super(tier, properties);
     }
-    public int getUseDuration(ItemStack pStack) {
+    public int getUseDuration(ItemStack pStack, LivingEntity pEntity) {
         return 300;
     }
 

@@ -1,6 +1,5 @@
 package net.veroxuniverse.samurai_dynasty.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -13,14 +12,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ModHorizontalBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<ModHorizontalBlock> CODEC = simpleCodec(ModHorizontalBlock::new);
-
     protected static final VoxelShape SHAPE = Block.box(5.0, 0.0, 5.0, 11.0, 10.0, 11.0);
-
-    @Override
-    public MapCodec<ModHorizontalBlock> codec() {
-        return CODEC;
-    }
 
     public ModHorizontalBlock(Properties pProperties) {
         super(pProperties);

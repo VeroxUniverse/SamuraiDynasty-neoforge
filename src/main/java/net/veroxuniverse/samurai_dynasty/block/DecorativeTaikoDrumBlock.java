@@ -1,6 +1,5 @@
 package net.veroxuniverse.samurai_dynasty.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -22,18 +21,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class DecorativeTaikoDrumBlock extends HorizontalDirectionalBlock {
 
-    public static final MapCodec<DecorativeTaikoDrumBlock> CODEC = simpleCodec(DecorativeTaikoDrumBlock::new);
-
     private static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
 
     public DecorativeTaikoDrumBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     @Override

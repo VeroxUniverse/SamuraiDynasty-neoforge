@@ -1,7 +1,7 @@
 package net.veroxuniverse.samurai_dynasty.curios;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -15,12 +15,13 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-import java.util.List;
+import java.util.function.Consumer;
 
 public class MaskCurioItem extends Item implements ICurioItem {
 
@@ -92,15 +93,15 @@ public class MaskCurioItem extends Item implements ICurioItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> components, TooltipFlag flag) {
-        components.add(Component.translatable("curios.samurai_dynasty.summary"));
-        if (Screen.hasShiftDown()) {
-            components.add(Component.literal(""));
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> components, TooltipFlag flag) {
+        components.accept(Component.translatable("curios.samurai_dynasty.summary"));
+        if (Minecraft.getInstance().hasShiftDown()) {
+            components.accept(Component.literal(""));
             for (String key : this.kind.tooltipKeys()) {
-                components.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
+                components.accept(Component.translatable(key).withStyle(ChatFormatting.GRAY));
             }
         }
-        super.appendHoverText(stack, context, components, flag);
+        super.appendHoverText(stack, context, display, components, flag);
     }
 
     @Override

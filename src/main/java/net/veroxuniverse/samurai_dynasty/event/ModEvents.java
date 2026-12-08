@@ -105,9 +105,9 @@ public class ModEvents {
 
         boolean isNightTime = false;
         if (level instanceof Level realLevel) {
-            isNightTime = realLevel.isNight();
+            isNightTime = realLevel.isDarkOutside();
         } else if (level instanceof ServerLevelAccessor serverLevel) {
-            isNightTime = serverLevel.getLevel().isNight();
+            isNightTime = serverLevel.getLevel().isDarkOutside();
         }
 
         int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());

@@ -24,14 +24,12 @@ public class StruckMobEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
-        entity.hurt(entity.damageSources().magic(), TICK_DAMAGE + amplifier);
+    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity entity, int amplifier) {
+        entity.hurtServer(serverLevel, entity.damageSources().magic(), TICK_DAMAGE + amplifier);
 
-        if (entity.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK,
-                    entity.getX(), entity.getY() + entity.getBbHeight() * 0.5D, entity.getZ(),
-                    6, 0.3D, 0.4D, 0.3D, 0.02D);
-        }
+        serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                entity.getX(), entity.getY() + entity.getBbHeight() * 0.5D, entity.getZ(),
+                6, 0.3D, 0.4D, 0.3D, 0.02D);
 
         return true;
     }

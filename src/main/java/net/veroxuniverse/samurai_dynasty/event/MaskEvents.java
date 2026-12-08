@@ -53,6 +53,6 @@ public class MaskEvents {
     }
 
     private static boolean hasBetrayed(Player player) {
-        return player.getPersistentData().getLong(BETRAYAL_KEY) > player.level().getGameTime();
+        return player.getPersistentData().getLongOr(BETRAYAL_KEY, 0L) > player.level().getGameTime();
     }
 }
