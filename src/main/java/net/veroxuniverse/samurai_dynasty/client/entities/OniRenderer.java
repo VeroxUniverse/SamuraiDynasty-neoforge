@@ -2,7 +2,7 @@ package net.veroxuniverse.samurai_dynasty.client.entities;
 
 import mod.azure.azurelib.render.entity.AzEntityRenderer;
 import mod.azure.azurelib.render.entity.AzEntityRendererConfig;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
@@ -23,7 +23,7 @@ public class OniRenderer extends AzEntityRenderer<OniEntity> {
         super(
                 AzEntityRendererConfig.<OniEntity>builder(GEO, TEX)
                         .setAnimatorProvider(OniAnimator::new)
-                        .setRenderType(RenderType.entityCutoutNoCull(TEX))
+                        .setRenderType(RenderTypes.entityCutout(TEX))
                         .addRenderLayer(new HeldItemBoneLayer<>("item", "item2", 1.6F))
                         .setShadowRadius(0.8f)
                         .build(),

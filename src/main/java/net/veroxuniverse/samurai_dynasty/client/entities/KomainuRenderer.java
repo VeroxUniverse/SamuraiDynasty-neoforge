@@ -1,11 +1,9 @@
 package net.veroxuniverse.samurai_dynasty.client.entities;
 
 import com.google.common.collect.Maps;
-import com.mojang.blaze3d.vertex.PoseStack;
 import mod.azure.azurelib.render.entity.AzEntityRenderer;
 import mod.azure.azurelib.render.entity.AzEntityRendererConfig;
 import net.minecraft.util.Util;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
@@ -53,19 +51,9 @@ public class KomainuRenderer extends AzEntityRenderer<KomainuEntity> {
                         )
                         .setAnimatorProvider(KomainuAnimator::new)
                         .setShadowRadius(0.3f)
+                        .setScale(entity -> entity.isBaby() ? BABY_SCALE : 1.0F)
                         .build(),
                 context
         );
-    }
-
-    @Override
-    public void render(KomainuEntity entity, float entityYaw, float partialTick, PoseStack poseStack,
-                       MultiBufferSource bufferSource, int packedLight) {
-        poseStack.pushPose();
-        if (entity.isBaby()) {
-            poseStack.scale(BABY_SCALE, BABY_SCALE, BABY_SCALE);
-        }
-        super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
-        poseStack.popPose();
     }
 }

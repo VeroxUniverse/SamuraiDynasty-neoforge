@@ -2,7 +2,7 @@ package net.veroxuniverse.samurai_dynasty.client.entities;
 
 import mod.azure.azurelib.render.entity.AzEntityRenderer;
 import mod.azure.azurelib.render.entity.AzEntityRendererConfig;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
@@ -19,7 +19,7 @@ public class TenguRenderer extends AzEntityRenderer<TenguEntity> {
         super(
                 AzEntityRendererConfig.<TenguEntity>builder(GEO, TEX)
                         .setAnimatorProvider(TenguAnimator::new)
-                        .setRenderType(RenderType.entityCutoutNoCull(TEX))
+                        .setRenderType(RenderTypes.entityCutout(TEX))
                         .addRenderLayer(new HeldItemBoneLayer<>("right_hand", "left_hand", 1.0F))
                         .setShadowRadius(0.6f)
                         .build(),

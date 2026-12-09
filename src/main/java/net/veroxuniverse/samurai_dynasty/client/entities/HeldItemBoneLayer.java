@@ -43,7 +43,7 @@ public class HeldItemBoneLayer<T extends LivingEntity> extends AzBlockAndItemLay
 
     @Override
     protected void renderItemForBone(AzRendererPipelineContext<UUID, T> context, AzBone bone, ItemStack stack, T entity) {
-        context.poseStack().mulPose(Axis.XP.rotationDegrees(-90f));
+        context.poseStack().rotate(Axis.XP.rotationDegrees(-90f));
         context.poseStack().translate(0.0D, 0.125D * this.scale, -0.0625D * this.scale);
         context.poseStack().scale(this.scale, this.scale, this.scale);
         super.renderItemForBone(context, bone, stack, entity);

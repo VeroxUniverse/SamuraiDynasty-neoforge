@@ -2,7 +2,7 @@ package net.veroxuniverse.samurai_dynasty.client.entities;
 
 import mod.azure.azurelib.render.entity.AzEntityRenderer;
 import mod.azure.azurelib.render.entity.AzEntityRendererConfig;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.Identifier;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
@@ -23,7 +23,7 @@ public class EnenraRenderer extends AzEntityRenderer<EnenraEntity> {
         super(
                 AzEntityRendererConfig.<EnenraEntity>builder(GEO, TEX)
                         .setAnimatorProvider(EnenraAnimator::new)
-                        .setRenderType(RenderType.entityCutoutNoCull(TEX))
+                        .setRenderType(RenderTypes.entityCutout(TEX))
                         .setShadowRadius(0.3f)
                         .build(),
                 context

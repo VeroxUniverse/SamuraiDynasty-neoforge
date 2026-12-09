@@ -2,36 +2,28 @@ package net.veroxuniverse.samurai_dynasty.client.entities;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
-import net.veroxuniverse.samurai_dynasty.entity.custom.TwoTailedFox;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 
-public class TwoTailedHeldItemLayer extends RenderLayer<TwoTailedFox, TwoTailedFoxModel<TwoTailedFox>> {
+public class TwoTailedHeldItemLayer extends RenderLayer<TwoTailedRenderState, TwoTailedFoxModel> {
 
-    private final ItemInHandRenderer itemInHandRenderer;
-
-    public TwoTailedHeldItemLayer(RenderLayerParent<TwoTailedFox, TwoTailedFoxModel<TwoTailedFox>> renderer,
-                                  ItemInHandRenderer itemInHandRenderer) {
+    public TwoTailedHeldItemLayer(RenderLayerParent<TwoTailedRenderState, TwoTailedFoxModel> renderer) {
         super(renderer);
-        this.itemInHandRenderer = itemInHandRenderer;
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, TwoTailedFox entity,
-                       float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
+    public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, TwoTailedRenderState state,
                        float netHeadYaw, float headPitch) {
-        ItemStack stack = entity.getItemBySlot(EquipmentSlot.MAINHAND);
-        if (stack.isEmpty()) {
+        ItemStackRenderState item = state.heldItem;
+        if (item.isEmpty()) {
             return;
         }
 
-        boolean sleeping = entity.isSleeping();
-        boolean baby = entity.isBaby();
+        boolean sleeping = state.isSleeping;
+        boolean baby = state.isBaby;
         poseStack.pushPose();
 
         if (baby) {
@@ -39,11 +31,11 @@ public class TwoTailedHeldItemLayer extends RenderLayer<TwoTailedFox, TwoTailedF
             poseStack.translate(0.0F, 0.5F, 0.209375F);
         }
 
-        TwoTailedFoxModel<TwoTailedFox> model = this.getParentModel();
-        poseStack.translate(model.head.x / 16.0F, model.head.y / 16.0F, model.head.z / 16.0F);
-        poseStack.mulPose(Axis.ZP.rotation(entity.getHeadRollAngle(partialTicks)));
-        poseStack.mulPose(Axis.YP.rotationDegrees(netHeadYaw));
-        poseStack.mulPose(Axis.XP.rotationDegrees(headPitch));
+        TwoTailedFoxModel model = this.getParentModel();
+        poseStack.translate(model.headX / 16.0F, model.headY / 16.0F, model.headZ / 16.0F);
+        poseStack.rotate(Axis.ZP.rotation(state.headRollAngle));
+        poseStack.rotate(Axis.YP.rotationDegrees(netHeadYaw));
+        poseStack.rotate(Axis.XP.rotationDegrees(headPitch));
 
         if (baby) {
             if (sleeping) {
@@ -57,12 +49,12 @@ public class TwoTailedHeldItemLayer extends RenderLayer<TwoTailedFox, TwoTailedF
             poseStack.translate(0.06F, 0.27F, -0.5F);
         }
 
-        poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+        poseStack.rotate(Axis.XP.rotationDegrees(90.0F));
         if (sleeping) {
-            poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            poseStack.rotate(Axis.ZP.rotationDegrees(90.0F));
         }
 
-        this.itemInHandRenderer.renderItem(entity, stack, ItemDisplayContext.GROUND, false, poseStack, buffer, packedLight);
+        item.submit(poseStack, submitNodeCollector, lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();
     }
 }

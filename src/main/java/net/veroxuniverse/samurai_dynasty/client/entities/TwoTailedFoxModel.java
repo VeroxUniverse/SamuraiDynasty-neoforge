@@ -1,7 +1,6 @@
 package net.veroxuniverse.samurai_dynasty.client.entities;
 
-import com.google.common.collect.ImmutableList;
-import net.minecraft.client.model.AgeableListModel;
+import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -13,9 +12,8 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
-import net.veroxuniverse.samurai_dynasty.entity.custom.TwoTailedFox;
 
-public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<T> {
+public class TwoTailedFoxModel extends EntityModel<TwoTailedRenderState> {
 
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "two_tailed_fox"), "main");
@@ -24,6 +22,11 @@ public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<
     private static final float LEFT_TAIL_SPREAD = 0.39269908F;
     private static final float RIGHT_TAIL_SPREAD = -0.34906584F;
     private static final float TAIL_OFFSET_X = 2.0F;
+    private static final float BABY_Y_HEAD_OFFSET = 8.0F;
+    private static final float BABY_Z_HEAD_OFFSET = 3.35F;
+    private static final float BABY_HEAD_SCALE = 0.75F;
+    private static final float BABY_BODY_SCALE = 0.5F;
+    private static final float BABY_BODY_Y_OFFSET = 24.0F;
 
     public final ModelPart head;
     private final ModelPart body;
@@ -34,9 +37,12 @@ public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<
     private final ModelPart leftTail;
     private final ModelPart rightTail;
     private float legMotionPos;
+    public float headX;
+    public float headY;
+    public float headZ;
 
     public TwoTailedFoxModel(ModelPart root) {
-        super(true, 8.0F, 3.35F);
+        super(root);
         this.head = root.getChild("head");
         this.body = root.getChild("body");
         this.rightHindLeg = root.getChild("right_hind_leg");
@@ -95,7 +101,13 @@ public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<
     }
 
     @Override
-    public void prepareMobModel(T entity, float limbSwing, float limbSwingAmount, float partialTick) {
+    public void setupAnim(TwoTailedRenderState state) {
+        super.setupAnim(state);
+        float limbSwing = state.walkAnimationPos;
+        float limbSwingAmount = state.walkAnimationSpeed;
+        float ageInTicks = state.ageInTicks;
+        float netHeadYaw = state.yRot;
+        float headPitch = state.xRot;
         this.body.xRot = (float) (Math.PI / 2);
         setTails(TAIL_REST_X_ROT, 15.0F, -1.0F);
         this.rightHindLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
@@ -104,7 +116,7 @@ public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<
         this.leftFrontLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
         this.head.setPos(-1.0F, 16.5F, -3.0F);
         this.head.yRot = 0.0F;
-        this.head.zRot = entity.getHeadRollAngle(partialTick);
+        this.head.zRot = state.headRollAngle;
         this.rightHindLeg.visible = true;
         this.leftHindLeg.visible = true;
         this.rightFrontLeg.visible = true;
@@ -114,17 +126,17 @@ public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<
         this.rightHindLeg.setPos(-5.0F, 17.5F, 7.0F);
         this.leftHindLeg.setPos(-1.0F, 17.5F, 7.0F);
 
-        if (entity.isCrouching()) {
+        if (state.isCrouching) {
             this.body.xRot = 1.6755161F;
-            float crouch = entity.getCrouchAmount(partialTick);
+            float crouch = state.crouchAmount;
             this.body.setPos(0.0F, 16.0F + crouch, -6.0F);
             this.head.setPos(-1.0F, 16.5F + crouch, -3.0F);
             this.head.yRot = 0.0F;
-        } else if (entity.isSleeping()) {
+        } else if (state.isSleeping) {
             this.body.zRot = (float) (-Math.PI / 2);
             this.body.setPos(0.0F, 21.0F, -6.0F);
             setTails((float) (-Math.PI * 5.0 / 6.0), 15.0F, -1.0F);
-            if (this.young) {
+            if (state.isBaby) {
                 setTails(-2.1816616F, 15.0F, -1.0F);
                 this.body.setPos(0.0F, 21.0F, -2.0F);
             }
@@ -136,14 +148,14 @@ public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<
             this.leftHindLeg.visible = false;
             this.rightFrontLeg.visible = false;
             this.leftFrontLeg.visible = false;
-        } else if (entity.isSitting()) {
+        } else if (state.isSitting) {
             this.body.xRot = (float) (Math.PI / 6);
             this.body.setPos(0.0F, 9.0F, -3.0F);
             setTails((float) (Math.PI / 4), 15.0F, -2.0F);
             this.head.setPos(-1.0F, 10.0F, -0.25F);
             this.head.xRot = 0.0F;
             this.head.yRot = 0.0F;
-            if (this.young) {
+            if (state.isBaby) {
                 this.head.setPos(-1.0F, 13.0F, -3.75F);
             }
             this.rightHindLeg.xRot = (float) (-Math.PI * 5.0 / 12.0);
@@ -153,32 +165,19 @@ public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<
             this.rightFrontLeg.xRot = (float) (-Math.PI / 12);
             this.leftFrontLeg.xRot = (float) (-Math.PI / 12);
         }
-    }
 
-    @Override
-    protected Iterable<ModelPart> headParts() {
-        return ImmutableList.of(this.head);
-    }
-
-    @Override
-    protected Iterable<ModelPart> bodyParts() {
-        return ImmutableList.of(this.body, this.rightHindLeg, this.leftHindLeg, this.rightFrontLeg, this.leftFrontLeg);
-    }
-
-    @Override
-    public void setupAnim(T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (!entity.isSleeping() && !entity.isFaceplanted() && !entity.isCrouching()) {
+        if (!state.isSleeping && !state.isFaceplanted && !state.isCrouching) {
             this.head.xRot = headPitch * (float) (Math.PI / 180.0);
             this.head.yRot = netHeadYaw * (float) (Math.PI / 180.0);
         }
 
-        if (entity.isSleeping()) {
+        if (state.isSleeping) {
             this.head.xRot = 0.0F;
             this.head.yRot = (float) (-Math.PI * 2.0 / 3.0);
             this.head.zRot = Mth.cos(ageInTicks * 0.027F) / 22.0F;
         }
 
-        if (entity.isCrouching()) {
+        if (state.isCrouching) {
             float wiggle = Mth.cos(ageInTicks) * 0.01F;
             this.body.yRot = wiggle;
             this.rightHindLeg.zRot = wiggle;
@@ -187,12 +186,34 @@ public class TwoTailedFoxModel<T extends TwoTailedFox> extends AgeableListModel<
             this.leftFrontLeg.zRot = wiggle / 2.0F;
         }
 
-        if (entity.isFaceplanted()) {
+        if (state.isFaceplanted) {
             this.legMotionPos += 0.67F;
             this.rightHindLeg.xRot = Mth.cos(this.legMotionPos * 0.4662F) * 0.1F;
             this.leftHindLeg.xRot = Mth.cos(this.legMotionPos * 0.4662F + (float) Math.PI) * 0.1F;
             this.rightFrontLeg.xRot = Mth.cos(this.legMotionPos * 0.4662F + (float) Math.PI) * 0.1F;
             this.leftFrontLeg.xRot = Mth.cos(this.legMotionPos * 0.4662F) * 0.1F;
         }
+
+        this.headX = this.head.x;
+        this.headY = this.head.y;
+        this.headZ = this.head.z;
+
+        if (state.isBaby) {
+            applyBabyTransform(this.head, BABY_Y_HEAD_OFFSET, BABY_Z_HEAD_OFFSET, BABY_HEAD_SCALE);
+            applyBabyTransform(this.body, BABY_BODY_Y_OFFSET, 0.0F, BABY_BODY_SCALE);
+            applyBabyTransform(this.rightHindLeg, BABY_BODY_Y_OFFSET, 0.0F, BABY_BODY_SCALE);
+            applyBabyTransform(this.leftHindLeg, BABY_BODY_Y_OFFSET, 0.0F, BABY_BODY_SCALE);
+            applyBabyTransform(this.rightFrontLeg, BABY_BODY_Y_OFFSET, 0.0F, BABY_BODY_SCALE);
+            applyBabyTransform(this.leftFrontLeg, BABY_BODY_Y_OFFSET, 0.0F, BABY_BODY_SCALE);
+        }
+    }
+
+    private static void applyBabyTransform(ModelPart part, float yOffset, float zOffset, float scale) {
+        part.x = part.x * scale;
+        part.y = (part.y + yOffset) * scale;
+        part.z = (part.z + zOffset) * scale;
+        part.xScale = scale;
+        part.yScale = scale;
+        part.zScale = scale;
     }
 }
