@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "tag": "c:feathers"
-    },
-    "S": {
-      "tag": "c:ingots/steel"
-    }
+    "X": "#c:feathers",
+    "S": "#c:ingots/steel"
   },
   "pattern": [
     " X ",

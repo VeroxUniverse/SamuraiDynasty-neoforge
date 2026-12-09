@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "tag": "samurai_dynasty:twistthorn_logs"
-    }
+    "#samurai_dynasty:twistthorn_logs"
   ],
   "result": {
     "count": 4,

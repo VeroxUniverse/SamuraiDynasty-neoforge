@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "tag": "c:ingots/steel"
-    },
-    "S": {
-      "item": "samurai_dynasty:cloth"
-    }
+    "X": "#c:ingots/steel",
+    "S": "samurai_dynasty:cloth"
   },
   "pattern": [
     "X X",

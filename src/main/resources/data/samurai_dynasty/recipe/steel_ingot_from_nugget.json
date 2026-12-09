@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "tag": "c:nuggets/steel"
-    }
+    "X": "#c:nuggets/steel"
   },
   "pattern": [
     "XXX",

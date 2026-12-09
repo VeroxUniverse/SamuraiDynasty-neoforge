@@ -3,8 +3,11 @@
   "biomes": "#c:is_forest",
   "spawners": {
     "type": "samurai_dynasty:komainu",
-    "maxCount": 4,
-    "minCount": 2,
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    },
     "weight": 2
   }
 }

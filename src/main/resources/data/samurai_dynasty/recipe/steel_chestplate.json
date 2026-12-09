@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "item": "minecraft:leather"
-    },
-    "S": {
-      "tag": "c:ingots/steel"
-    }
+    "X": "minecraft:leather",
+    "S": "#c:ingots/steel"
   },
   "pattern": [
     "SXS",

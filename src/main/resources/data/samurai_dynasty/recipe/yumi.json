@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "B": {
-      "item": "minecraft:bow"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "N": {
-      "tag": "c:ingots/steel"
-    }
+    "B": "minecraft:bow",
+    "L": "minecraft:leather",
+    "N": "#c:ingots/steel"
   },
   "pattern": [
     " N ",

@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": {
-      "item": "minecraft:stick"
-    },
-    "X": {
-      "item": "samurai_dynasty:katana_handle"
-    }
+    "S": "minecraft:stick",
+    "X": "samurai_dynasty:katana_handle"
   },
   "pattern": [
     "  S",

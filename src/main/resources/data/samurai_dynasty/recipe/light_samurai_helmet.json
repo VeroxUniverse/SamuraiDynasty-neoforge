@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "W": {
-      "item": "samurai_dynasty:straw_hat"
-    },
-    "L": {
-      "tag": "c:ingots/steel"
-    }
+    "W": "samurai_dynasty:straw_hat",
+    "L": "#c:ingots/steel"
   },
   "pattern": [
     " L ",

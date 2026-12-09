@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "samurai_dynasty:steel_ingot"
-    }
+    "samurai_dynasty:steel_ingot"
   ],
   "result": {
     "count": 9,

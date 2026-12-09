@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "#": {
-      "item": "samurai_dynasty:spirit_stone_bricks"
-    }
+    "#": "samurai_dynasty:spirit_stone_bricks"
   },
   "pattern": [
     "###",

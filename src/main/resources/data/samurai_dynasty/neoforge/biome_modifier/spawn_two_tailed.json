@@ -3,8 +3,11 @@
   "biomes": "minecraft:cherry_grove",
   "spawners": {
     "type": "samurai_dynasty:twotailed",
-    "maxCount": 5,
-    "minCount": 2,
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 5
+    },
     "weight": 50
   }
 }

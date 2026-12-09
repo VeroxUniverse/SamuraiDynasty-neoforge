@@ -8,8 +8,6 @@ import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 public class SpiritWisp extends SingleQuadParticle {
@@ -66,7 +64,6 @@ public class SpiritWisp extends SingleQuadParticle {
         return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
-    @OnlyIn(Dist.CLIENT)
     public static class SpiritProvider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet sprites;
 
@@ -81,7 +78,6 @@ public class SpiritWisp extends SingleQuadParticle {
         }
     }
 
-    @OnlyIn(Dist.CLIENT)
     public static class TwistthornProvider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet sprites;
 

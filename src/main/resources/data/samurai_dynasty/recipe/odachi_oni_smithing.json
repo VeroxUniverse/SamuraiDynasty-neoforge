@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "samurai_dynasty:spirit_upgrade_smithing_template"
-  },
-  "base": {
-    "item": "samurai_dynasty:odachi_netherite"
-  },
-  "addition": {
-    "item": "samurai_dynasty:oni_horn"
-  },
+  "template": "samurai_dynasty:spirit_upgrade_smithing_template",
+  "base": "samurai_dynasty:odachi_netherite",
+  "addition": "samurai_dynasty:oni_horn",
   "result": {
     "id": "samurai_dynasty:odachi_oni"
   }

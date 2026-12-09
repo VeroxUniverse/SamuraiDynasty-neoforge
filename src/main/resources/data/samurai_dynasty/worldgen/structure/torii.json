@@ -10,14 +10,20 @@
         {
           "type": "samurai_dynasty:tanuki",
           "weight": 1,
-          "minCount": 1,
-          "maxCount": 4
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 1,
+            "max_inclusive": 4
+          }
         },
         {
           "type": "samurai_dynasty:kawauso",
           "weight": 1,
-          "minCount": 1,
-          "maxCount": 4
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 1,
+            "max_inclusive": 4
+          }
         }
       ]
     }
@@ -45,14 +51,20 @@
           {
             "type": "samurai_dynasty:tanuki",
             "weight": 1,
-            "minCount": 1,
-            "maxCount": 4
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 1,
+              "max_inclusive": 4
+            }
           },
           {
             "type": "samurai_dynasty:kawauso",
             "weight": 1,
-            "minCount": 1,
-            "maxCount": 4
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 1,
+              "max_inclusive": 4
+            }
           }
         ]
       }

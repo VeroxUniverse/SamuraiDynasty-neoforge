@@ -7,15 +7,9 @@
     "PPP"
   ],
   "key": {
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "P": {
-      "item": "minecraft:dark_oak_planks"
-    },
-    "D": {
-      "item": "minecraft:red_dye"
-    }
+    "L": "minecraft:leather",
+    "P": "minecraft:dark_oak_planks",
+    "D": "minecraft:red_dye"
   },
   "result": {
     "id": "samurai_dynasty:decorative_taiko_drum",

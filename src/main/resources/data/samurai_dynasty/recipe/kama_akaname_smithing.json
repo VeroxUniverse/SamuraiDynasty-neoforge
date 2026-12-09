@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "samurai_dynasty:spirit_upgrade_smithing_template"
-  },
-  "base": {
-    "item": "samurai_dynasty:kama_netherite"
-  },
-  "addition": {
-    "item": "samurai_dynasty:akaname_tongue"
-  },
+  "template": "samurai_dynasty:spirit_upgrade_smithing_template",
+  "base": "samurai_dynasty:kama_netherite",
+  "addition": "samurai_dynasty:akaname_tongue",
   "result": {
     "id": "samurai_dynasty:kama_akaname"
   }

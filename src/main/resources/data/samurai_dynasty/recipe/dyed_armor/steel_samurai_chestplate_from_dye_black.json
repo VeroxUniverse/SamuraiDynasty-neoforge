@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "samurai_dynasty:cloth"
-  },
-  "base": {
-    "item": "samurai_dynasty:steel_samurai_chestplate"
-  },
-  "addition": {
-    "item": "minecraft:black_dye"
-  },
+  "template": "samurai_dynasty:cloth",
+  "base": "samurai_dynasty:steel_samurai_chestplate",
+  "addition": "minecraft:black_dye",
   "result": {
     "id": "samurai_dynasty:steel_samurai_chestplate",
     "components": {

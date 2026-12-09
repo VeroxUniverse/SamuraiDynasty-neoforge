@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "samurai_dynasty:spirit_upgrade_smithing_template"
-  },
-  "base": {
-    "item": "samurai_dynasty:nagamaki_netherite"
-  },
-  "addition": {
-    "item": "samurai_dynasty:spirit_flame"
-  },
+  "template": "samurai_dynasty:spirit_upgrade_smithing_template",
+  "base": "samurai_dynasty:nagamaki_netherite",
+  "addition": "samurai_dynasty:spirit_flame",
   "result": {
     "id": "samurai_dynasty:nagamaki_onibi"
   }

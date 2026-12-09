@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "W": {
-      "item": "minecraft:wheat"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    }
+    "W": "minecraft:wheat",
+    "L": "minecraft:leather"
   },
   "pattern": [
     " W ",

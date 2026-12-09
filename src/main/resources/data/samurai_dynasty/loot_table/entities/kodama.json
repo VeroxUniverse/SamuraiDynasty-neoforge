@@ -7,15 +7,14 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:glow_berries",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "min": 0,
-                "max": 2
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 0,
+              "max": 2
             }
-          ]
+          }
         }
       ]
     },

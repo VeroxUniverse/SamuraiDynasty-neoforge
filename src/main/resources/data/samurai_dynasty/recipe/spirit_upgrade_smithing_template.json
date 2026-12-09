@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "item": "samurai_dynasty:spirit_stone"
-    },
-    "D": {
-      "item": "minecraft:diamond"
-    },
-    "S": {
-      "item": "samurai_dynasty:spirit_upgrade_smithing_template"
-    }
+    "X": "samurai_dynasty:spirit_stone",
+    "D": "minecraft:diamond",
+    "S": "samurai_dynasty:spirit_upgrade_smithing_template"
   },
   "pattern": [
     "XDX",

@@ -1,18 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": {
-      "tag": "c:ingots/steel"
-    },
-    "G": {
-      "tag": "c:ingots/gold"
-    },
-    "I": {
-      "tag": "c:nuggets/steel"
-    },
-    "W": {
-      "item": "samurai_dynasty:katana_handle"
-    }
+    "S": "#c:ingots/steel",
+    "G": "#c:ingots/gold",
+    "I": "#c:nuggets/steel",
+    "W": "samurai_dynasty:katana_handle"
   },
   "pattern": [
     "I I",

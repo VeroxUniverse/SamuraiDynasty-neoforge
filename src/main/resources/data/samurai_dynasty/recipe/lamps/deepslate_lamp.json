@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": {
-      "item": "minecraft:polished_deepslatee_slab"
-    },
-    "B": {
-      "item": "minecraft:polished_deepslate"
-    },
-    "T": {
-      "item": "minecraft:torch"
-    }
+    "S": "minecraft:polished_deepslate_slab",
+    "B": "minecraft:polished_deepslate",
+    "T": "minecraft:torch"
   },
   "pattern": [
     "S",

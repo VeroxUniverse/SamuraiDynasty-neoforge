@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "L": {
-      "item": "samurai_dynasty:stripped_spirit_blossom_log"
-    }
+    "L": "samurai_dynasty:stripped_spirit_blossom_log"
   },
   "pattern": [
     "LL",

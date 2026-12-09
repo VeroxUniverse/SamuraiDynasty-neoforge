@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "item": "samurai_dynasty:kitsune_hide"
-    },
-    "S": {
-      "tag": "c:ingots/steel"
-    }
+    "X": "samurai_dynasty:kitsune_hide",
+    "S": "#c:ingots/steel"
   },
   "pattern": [
     "XSX",

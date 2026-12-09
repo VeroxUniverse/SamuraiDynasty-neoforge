@@ -1,15 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "samurai_dynasty:spirit_stone"
-    },
-    {
-      "item": "minecraft:vine"
-    }
+    "samurai_dynasty:spirit_stone",
+    "minecraft:vine"
   ],
   "result": {
     "id": "samurai_dynasty:mossy_spirit_stone_bricks"
   }
 }
-

@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "samurai_dynasty:spirit_upgrade_smithing_template"
-  },
-  "base": {
-    "item": "samurai_dynasty:yumi"
-  },
-  "addition": {
-    "item": "samurai_dynasty:tengu_feather"
-  },
+  "template": "samurai_dynasty:spirit_upgrade_smithing_template",
+  "base": "samurai_dynasty:yumi",
+  "addition": "samurai_dynasty:tengu_feather",
   "result": {
     "id": "samurai_dynasty:yumi_tengu"
   }

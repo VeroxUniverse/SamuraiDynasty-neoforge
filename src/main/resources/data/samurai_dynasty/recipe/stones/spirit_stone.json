@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "item": "minecraft:stone"
-    },
-    "S": {
-      "item": "samurai_dynasty:spirit_flame"
-    }
+    "X": "minecraft:stone",
+    "S": "samurai_dynasty:spirit_flame"
   },
   "pattern": [
     "XXX",

@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "item": "samurai_dynasty:oni_horn"
-    },
-    "S": {
-      "tag": "c:ingots/steel"
-    }
+    "X": "samurai_dynasty:oni_horn",
+    "S": "#c:ingots/steel"
   },
   "pattern": [
     "XSX",

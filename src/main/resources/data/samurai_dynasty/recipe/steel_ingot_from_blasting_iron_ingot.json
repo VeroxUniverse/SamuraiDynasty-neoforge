@@ -2,9 +2,7 @@
   "type": "minecraft:blasting",
   "cookingtime": 300,
   "experience": 1.5,
-  "ingredient": {
-    "item": "minecraft:iron_ingot"
-  },
+  "ingredient": "minecraft:iron_ingot",
   "result": {
     "id": "samurai_dynasty:steel_ingot"
   }

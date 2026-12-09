@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": {
-      "tag": "c:ingots/steel"
-    },
-    "K": {
-      "item": "samurai_dynasty:katana"
-    }
+    "S": "#c:ingots/steel",
+    "K": "samurai_dynasty:katana"
   },
   "pattern": [
     "  S",

@@ -1,15 +1,9 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "item": "minecraft:netherite_ingot"
-  },
-  "base": {
-    "item": "samurai_dynasty:katana"
-  },
+  "addition": "minecraft:netherite_ingot",
+  "base": "samurai_dynasty:katana",
   "result": {
     "id": "samurai_dynasty:katana_netherite"
   },
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
-  }
+  "template": "minecraft:netherite_upgrade_smithing_template"
 }

@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": {
-      "item": "minecraft:polished_granite_slab"
-    },
-    "B": {
-      "item": "minecraft:polished_granite"
-    },
-    "T": {
-      "item": "minecraft:torch"
-    }
+    "S": "minecraft:polished_granite_slab",
+    "B": "minecraft:polished_granite",
+    "T": "minecraft:torch"
   },
   "pattern": [
     "S",

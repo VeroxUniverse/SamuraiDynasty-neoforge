@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "item": "samurai_dynasty:cloth"
-    }
+    "X": "samurai_dynasty:cloth"
   },
   "pattern": [
     "XX",

@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": {
-      "item": "minecraft:stick"
-    },
-    "X": {
-      "tag": "c:nuggets/gold"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    }
+    "S": "minecraft:stick",
+    "X": "#c:nuggets/gold",
+    "L": "minecraft:leather"
   },
   "pattern": [
     " X ",

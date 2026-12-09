@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": {
-      "item": "minecraft:polished_diorite_slab"
-    },
-    "B": {
-      "item": "minecraft:polished_diorite"
-    },
-    "T": {
-      "item": "minecraft:torch"
-    }
+    "S": "minecraft:polished_diorite_slab",
+    "B": "minecraft:polished_diorite",
+    "T": "minecraft:torch"
   },
   "pattern": [
     "S",

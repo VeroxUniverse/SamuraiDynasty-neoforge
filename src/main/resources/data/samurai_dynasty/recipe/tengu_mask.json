@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "F": {
-      "item": "minecraft:feather"
-    },
-    "S": {
-      "tag": "c:ingots/steel"
-    },
-    "R": {
-      "tag": "c:dyes/red"
-    }
+    "F": "minecraft:feather",
+    "S": "#c:ingots/steel",
+    "R": "#c:dyes/red"
   },
   "pattern": [
     "FRF",

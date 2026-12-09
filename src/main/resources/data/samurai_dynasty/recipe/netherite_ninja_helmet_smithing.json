@@ -1,15 +1,9 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "item": "minecraft:netherite_ingot"
-  },
-  "base": {
-    "item": "samurai_dynasty:steel_ninja_helmet"
-  },
+  "addition": "minecraft:netherite_ingot",
+  "base": "samurai_dynasty:steel_ninja_helmet",
   "result": {
     "id": "samurai_dynasty:netherite_ninja_helmet"
   },
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
-  }
+  "template": "minecraft:netherite_upgrade_smithing_template"
 }

@@ -1,9 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "X": {
-      "tag": "c:gems/jade"
-    }
+    "X": "#c:gems/jade"
   },
   "pattern": [
     "XXX",

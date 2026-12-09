@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "S": {
-      "item": "minecraft:polished_andesite_slab"
-    },
-    "B": {
-      "item": "minecraft:polished_andesite"
-    },
-    "T": {
-      "item": "minecraft:torch"
-    }
+    "S": "minecraft:polished_andesite_slab",
+    "B": "minecraft:polished_andesite",
+    "T": "minecraft:torch"
   },
   "pattern": [
     "S",

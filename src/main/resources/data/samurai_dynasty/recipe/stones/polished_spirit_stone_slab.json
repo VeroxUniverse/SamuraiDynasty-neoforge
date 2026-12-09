@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "samurai_dynasty:polished_spirit_stone"
-    }
+    "#": "samurai_dynasty:polished_spirit_stone"
   },
   "pattern": [
     "###"

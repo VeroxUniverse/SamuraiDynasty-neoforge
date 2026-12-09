@@ -10,14 +10,16 @@
         {
           "type": "samurai_dynasty:kitsune",
           "weight": 2,
-          "minCount": 1,
-          "maxCount": 1
+          "count": 1
         },
         {
           "type": "samurai_dynasty:onibi",
           "weight": 1,
-          "minCount": 1,
-          "maxCount": 2
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 1,
+            "max_inclusive": 2
+          }
         }
       ]
     },
@@ -27,8 +29,11 @@
         {
           "type": "samurai_dynasty:twotailed",
           "weight": 1,
-          "minCount": 1,
-          "maxCount": 2
+          "count": {
+            "type": "minecraft:uniform",
+            "min_inclusive": 1,
+            "max_inclusive": 2
+          }
         }
       ]
     }
@@ -55,14 +60,16 @@
           {
             "type": "samurai_dynasty:kitsune",
             "weight": 2,
-            "minCount": 1,
-            "maxCount": 1
+            "count": 1
           },
           {
             "type": "samurai_dynasty:onibi",
             "weight": 1,
-            "minCount": 1,
-            "maxCount": 2
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 1,
+              "max_inclusive": 2
+            }
           }
         ]
       },
@@ -72,8 +79,11 @@
           {
             "type": "samurai_dynasty:twotailed",
             "weight": 1,
-            "minCount": 1,
-            "maxCount": 2
+            "count": {
+              "type": "minecraft:uniform",
+              "min_inclusive": 1,
+              "max_inclusive": 2
+            }
           }
         ]
       }

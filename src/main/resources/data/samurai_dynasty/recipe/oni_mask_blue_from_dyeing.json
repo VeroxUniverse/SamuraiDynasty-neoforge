@@ -3,12 +3,8 @@
   "category": "equipment",
   "group": "samurai_dynasty:oni_menpo_masks_dyeing",
   "ingredients": [
-    {
-      "tag": "samurai_dynasty:oni_menpo_masks"
-    },
-    {
-      "tag": "c:dyes/blue"
-    }
+    "#samurai_dynasty:oni_menpo_masks",
+    "#c:dyes/blue"
   ],
   "result": {
     "id": "samurai_dynasty:oni_mask_blue"

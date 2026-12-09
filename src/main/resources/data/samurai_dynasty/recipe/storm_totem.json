@@ -7,18 +7,10 @@
     "SSS"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:wind_charge"
-    },
-    "B": {
-      "item": "minecraft:breeze_rod"
-    },
-    "R": {
-      "item": "minecraft:lightning_rod"
-    },
-    "S": {
-      "item": "samurai_dynasty:spirit_stone_bricks"
-    }
+    "W": "minecraft:wind_charge",
+    "B": "minecraft:breeze_rod",
+    "R": "minecraft:lightning_rod",
+    "S": "samurai_dynasty:spirit_stone_bricks"
   },
   "result": {
     "count": 1,

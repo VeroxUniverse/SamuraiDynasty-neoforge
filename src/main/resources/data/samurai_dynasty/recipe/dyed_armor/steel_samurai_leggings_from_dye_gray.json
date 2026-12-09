@@ -1,14 +1,8 @@
 {
   "type": "minecraft:smithing_transform",
-  "template": {
-    "item": "samurai_dynasty:cloth"
-  },
-  "base": {
-    "item": "samurai_dynasty:steel_samurai_leggings"
-  },
-  "addition": {
-    "item": "minecraft:gray_dye"
-  },
+  "template": "samurai_dynasty:cloth",
+  "base": "samurai_dynasty:steel_samurai_leggings",
+  "addition": "minecraft:gray_dye",
   "result": {
     "id": "samurai_dynasty:steel_samurai_leggings",
     "components": {

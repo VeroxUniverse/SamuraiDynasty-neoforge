@@ -3,12 +3,8 @@
   "category": "equipment",
   "group": "samurai_dynasty:kitsune_masks_dyeing",
   "ingredients": [
-    {
-      "tag": "samurai_dynasty:kitsune_masks"
-    },
-    {
-      "tag": "c:dyes/black"
-    }
+    "#samurai_dynasty:kitsune_masks",
+    "#c:dyes/black"
   ],
   "result": {
     "id": "samurai_dynasty:kitsune_mask_black"
