@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "samurai_dynasty:item/odachi_netherite",
+    "model": {
+      "type": "azurelib:azurelib"
+    }
+  }
+}

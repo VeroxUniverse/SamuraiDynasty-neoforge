@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "samurai_dynasty:spirit_blossom_pressure_plate"
+        "recipes": "samurai_dynasty:spirit_blossom_pressure_plate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

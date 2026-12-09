@@ -1,14 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "spirit_blossom_fence",
   "key": {
-    "#": {
-      "item": "minecraft:stick"
-    },
-    "W": {
-      "item": "samurai_dynasty:spirit_blossom_planks"
-    }
+    "#": "minecraft:stick",
+    "W": "samurai_dynasty:spirit_blossom_planks"
   },
   "pattern": [
     "W#W",

@@ -1,14 +1,17 @@
 {
   "type": "samurai_dynasty:mod_loot_modifier",
-  "conditions": [
-    {
-      "chance": 0.75,
-      "condition": "minecraft:random_chance"
-    },
-    {
-      "condition": "neoforge:loot_table_id",
-      "loot_table_id": "minecraft:chests/bastion_bridge"
-    }
-  ],
+  "condition": {
+    "type": "minecraft:all_of",
+    "terms": [
+      {
+        "type": "minecraft:random_chance",
+        "chance": 0.75
+      },
+      {
+        "type": "neoforge:loot_table_id",
+        "loot_table_id": "minecraft:chests/bastion_bridge"
+      }
+    ]
+  },
   "item": "samurai_dynasty:spirit_upgrade_smithing_template"
 }

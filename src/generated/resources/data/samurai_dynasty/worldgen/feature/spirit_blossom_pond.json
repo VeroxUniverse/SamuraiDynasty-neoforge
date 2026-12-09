@@ -1,0 +1,56 @@
+{
+  "type": "samurai_dynasty:koi_pond",
+  "bottom": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": "minecraft:sand",
+        "weight": 2
+      },
+      {
+        "data": "minecraft:clay",
+        "weight": 1
+      },
+      {
+        "data": "minecraft:gravel",
+        "weight": 1
+      }
+    ]
+  },
+  "lily_pad_chance": 0.15,
+  "max_radius": 5,
+  "max_rocks": 3,
+  "min_radius": 3,
+  "reed_chance": 0.08,
+  "rock": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": "minecraft:andesite",
+        "weight": 2
+      },
+      {
+        "data": "minecraft:mossy_cobblestone",
+        "weight": 1
+      },
+      {
+        "data": "samurai_dynasty:spirit_stone",
+        "weight": 1
+      }
+    ]
+  },
+  "shore": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": "minecraft:sand",
+        "weight": 3
+      },
+      {
+        "data": "minecraft:gravel",
+        "weight": 1
+      }
+    ]
+  },
+  "shore_chance": 0.85
+}

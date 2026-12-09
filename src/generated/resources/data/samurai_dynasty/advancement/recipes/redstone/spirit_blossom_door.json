@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "samurai_dynasty:spirit_blossom_door"
+        "recipes": "samurai_dynasty:spirit_blossom_door"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

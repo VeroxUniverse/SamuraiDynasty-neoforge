@@ -7,6 +7,8 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.numeric.UseDuration;
@@ -99,10 +101,21 @@ public class ModModelProvider extends ModelProvider {
     }
 
     private void woodBlocks(BlockModelGenerators blockModels, Block log, Block wood, Block strippedLog, Block strippedWood, Block leaves, Block sapling) {
-        blockModels.woodProvider(track(log)).log(log).wood(track(wood));
-        blockModels.woodProvider(track(strippedLog)).log(strippedLog).wood(track(strippedWood));
+        blockModels.woodProvider(track(log)).logWithHorizontal(log);
+        woodWithHorizontal(blockModels, log, track(wood));
+        blockModels.woodProvider(track(strippedLog)).logWithHorizontal(strippedLog);
+        woodWithHorizontal(blockModels, strippedLog, track(strippedWood));
         blockModels.createTrivialBlock(track(leaves), TexturedModel.LEAVES);
         blockModels.createCrossBlockWithDefaultItem(track(sapling), BlockModelGenerators.PlantType.NOT_TINTED);
+    }
+
+    private void woodWithHorizontal(BlockModelGenerators blockModels, Block log, Block wood) {
+        TextureMapping logMapping = TextureMapping.logColumn(log);
+        TextureMapping woodMapping = logMapping.copyAndUpdate(TextureSlot.END, logMapping.get(TextureSlot.SIDE));
+        Identifier model = ModelTemplates.CUBE_COLUMN.create(wood, woodMapping, blockModels.modelOutput);
+        Identifier horizontalModel = ModelTemplates.CUBE_COLUMN_HORIZONTAL.create(wood, woodMapping, blockModels.modelOutput);
+        blockModels.blockStateOutput.accept(BlockModelGenerators.createRotatedPillarWithHorizontalVariant(wood,
+                BlockModelGenerators.plainVariant(model), BlockModelGenerators.plainVariant(horizontalModel)));
     }
 
     private void plankBlocks(BlockModelGenerators blockModels, Block planks, Block stairs, Block slab, Block pressurePlate, Block button,

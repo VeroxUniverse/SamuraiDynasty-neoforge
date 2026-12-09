@@ -1,10 +1,7 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "samurai_dynasty:spirit_stone_bricks"
-  },
+  "ingredient": "samurai_dynasty:spirit_stone_bricks",
   "result": {
-    "count": 1,
     "id": "samurai_dynasty:spirit_stone_roof_tip"
   }
 }

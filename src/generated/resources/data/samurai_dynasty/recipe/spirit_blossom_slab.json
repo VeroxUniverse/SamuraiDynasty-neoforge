@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "samurai_dynasty:spirit_blossom_planks"
-    }
+    "#": "samurai_dynasty:spirit_blossom_planks"
   },
   "pattern": [
     "###"

@@ -3,9 +3,7 @@
   "category": "redstone",
   "group": "spirit_blossom_door",
   "key": {
-    "#": {
-      "item": "samurai_dynasty:spirit_blossom_planks"
-    }
+    "#": "samurai_dynasty:spirit_blossom_planks"
   },
   "pattern": [
     "##",

@@ -15,7 +15,6 @@ public class SteelSamuraiArmorItem extends SamuraiArmorItem {
 
     public SteelSamuraiArmorItem(ArmorMaterial material, ArmorType type, Properties properties) {
         super(material, type, properties);
-        this.itemStack = new ItemStack(this);
     }
 
     public String getColorNameFromRGB(int rgbValue) {
@@ -39,7 +38,10 @@ public class SteelSamuraiArmorItem extends SamuraiArmorItem {
     }
 
     public ItemStack getItemStack() {
-        return itemStack;
+        if (this.itemStack == null) {
+            this.itemStack = new ItemStack(this);
+        }
+        return this.itemStack;
     }
 
 }

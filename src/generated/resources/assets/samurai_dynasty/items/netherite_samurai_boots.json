@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "samurai_dynasty:item/netherite_samurai_boots",
+    "tints": [
+      {
+        "type": "samurai_dynasty:base_color",
+        "default": "gray"
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

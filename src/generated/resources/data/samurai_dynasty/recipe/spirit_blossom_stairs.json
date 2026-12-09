@@ -3,9 +3,7 @@
   "category": "building",
   "group": "spirit_blossom_stairs",
   "key": {
-    "#": {
-      "item": "samurai_dynasty:spirit_blossom_planks"
-    }
+    "#": "samurai_dynasty:spirit_blossom_planks"
   },
   "pattern": [
     "#  ",

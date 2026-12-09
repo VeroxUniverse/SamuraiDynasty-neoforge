@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "samurai_dynasty:stones/spirit_stone_roof_from_spirit_stone_bricks_stonecutting"
+        "recipes": "samurai_dynasty:stones/spirit_stone_roof_from_spirit_stone_bricks_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

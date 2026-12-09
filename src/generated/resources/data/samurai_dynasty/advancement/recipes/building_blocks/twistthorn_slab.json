@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "samurai_dynasty:twistthorn_slab"
+        "recipes": "samurai_dynasty:twistthorn_slab"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

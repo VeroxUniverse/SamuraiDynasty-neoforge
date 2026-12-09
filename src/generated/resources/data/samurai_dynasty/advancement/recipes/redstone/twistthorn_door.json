@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "samurai_dynasty:twistthorn_door"
+        "recipes": "samurai_dynasty:twistthorn_door"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

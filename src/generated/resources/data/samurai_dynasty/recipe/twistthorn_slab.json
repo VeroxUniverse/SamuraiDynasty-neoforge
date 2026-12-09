@@ -2,9 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": {
-      "item": "samurai_dynasty:twistthorn_planks"
-    }
+    "#": "samurai_dynasty:twistthorn_planks"
   },
   "pattern": [
     "###"

@@ -16,7 +16,6 @@ public class NetheriteSamuraiArmorItem extends SamuraiArmorItem {
 
     public NetheriteSamuraiArmorItem(ArmorMaterial material, ArmorType type, Properties properties) {
         super(material, type, properties);
-        this.itemStack = new ItemStack(this);
     }
 
     @Override
@@ -40,7 +39,10 @@ public class NetheriteSamuraiArmorItem extends SamuraiArmorItem {
     }
 
     public ItemStack getItemStack() {
-        return itemStack;
+        if (this.itemStack == null) {
+            this.itemStack = new ItemStack(this);
+        }
+        return this.itemStack;
     }
 
 }

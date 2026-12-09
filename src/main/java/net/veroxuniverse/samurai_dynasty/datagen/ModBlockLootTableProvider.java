@@ -6,7 +6,6 @@ import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.veroxuniverse.samurai_dynasty.registry.BlocksRegistry;
 import net.veroxuniverse.samurai_dynasty.registry.ItemsRegistry;
 
@@ -53,7 +52,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(BlocksRegistry.MUD_BRICKS_ROOF_TOP.get());
         this.dropSelf(BlocksRegistry.MUD_BRICKS_ROOF_TIP.get());
         this.dropSelf(BlocksRegistry.MOSSY_SPIRIT_STONE_BRICKS.get());
-        this.dropOther(BlocksRegistry.CLOUD.get(), Blocks.AIR);
+        this.add(BlocksRegistry.CLOUD.get(), noDrop());
 
         this.add(BlocksRegistry.TANUKI_STATUE.get(),
                 block -> createDoorTable(BlocksRegistry.TANUKI_STATUE.get()));

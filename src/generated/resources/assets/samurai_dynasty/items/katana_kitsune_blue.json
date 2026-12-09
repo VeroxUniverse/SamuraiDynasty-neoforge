@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "samurai_dynasty:item/katana_kitsune_blue",
+    "model": {
+      "type": "azurelib:azurelib"
+    }
+  }
+}

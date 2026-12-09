@@ -3,9 +3,7 @@
   "category": "building",
   "group": "twistthorn_stairs",
   "key": {
-    "#": {
-      "item": "samurai_dynasty:twistthorn_planks"
-    }
+    "#": "samurai_dynasty:twistthorn_planks"
   },
   "pattern": [
     "#  ",

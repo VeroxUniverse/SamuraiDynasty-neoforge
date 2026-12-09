@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "samurai_dynasty:item/nagamaki_onibi",
+    "model": {
+      "type": "azurelib:azurelib"
+    }
+  }
+}

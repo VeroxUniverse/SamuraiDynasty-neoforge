@@ -1,14 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "twistthorn_fence",
   "key": {
-    "#": {
-      "item": "minecraft:stick"
-    },
-    "W": {
-      "item": "samurai_dynasty:twistthorn_planks"
-    }
+    "#": "minecraft:stick",
+    "W": "samurai_dynasty:twistthorn_planks"
   },
   "pattern": [
     "W#W",
