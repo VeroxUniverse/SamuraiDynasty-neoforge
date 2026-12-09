@@ -1,6 +1,22 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "samurai_dynasty:item/kitsune_mask_black"
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "samurai_dynasty:item/kitsune_mask_black2d"
+        },
+        "when": [
+          "gui",
+          "ground"
+        ]
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "samurai_dynasty:item/kitsune_mask_black3d"
+    },
+    "property": "minecraft:display_context"
   }
 }

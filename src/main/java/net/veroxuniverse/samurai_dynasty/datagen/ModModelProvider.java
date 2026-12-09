@@ -12,12 +12,14 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.numeric.UseDuration;
+import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.client.color.BaseColorTint;
@@ -200,6 +202,18 @@ public class ModModelProvider extends ModelProvider {
             handled.add(weapon);
         }
 
+        for (Supplier<? extends Item> item : List.of(
+                ItemsRegistry.ONI_MASK, ItemsRegistry.ONI_MASK_RED,
+                ItemsRegistry.ONI_MASK_WHITE, ItemsRegistry.ONI_MASK_BLUE,
+                ItemsRegistry.ONI_FACE_MASK, ItemsRegistry.ONI_FACE_MASK_BLACK,
+                ItemsRegistry.ONI_FACE_MASK_WHITE, ItemsRegistry.ONI_FACE_MASK_BLUE,
+                ItemsRegistry.KITSUNE_MASK, ItemsRegistry.KITSUNE_MASK_RED,
+                ItemsRegistry.KITSUNE_MASK_BLACK, ItemsRegistry.KITSUNE_MASK_BLUE,
+                ItemsRegistry.TENGU_MASK, ItemsRegistry.TENGU_MASK_BLACK,
+                ItemsRegistry.TENGU_MASK_WHITE, ItemsRegistry.TENGU_MASK_BLUE)) {
+            mask(itemModels, handled, item.get());
+        }
+
         getKnownItems().map(Holder::value)
                 .filter(item -> !handled.contains(item))
                 .forEach(item -> itemModels.itemModelOutput.accept(item, ItemModelUtils.plainModel(itemModel(item))));
@@ -207,6 +221,15 @@ public class ModModelProvider extends ModelProvider {
 
     private void tinted(ItemModelGenerators itemModels, Set<Item> handled, Item item, ItemTintSource... tints) {
         itemModels.itemModelOutput.accept(item, ItemModelUtils.tintedModel(itemModel(item), tints));
+        handled.add(item);
+    }
+
+    private void mask(ItemModelGenerators itemModels, Set<Item> handled, Item item) {
+        ItemModel.Unbaked flat = ItemModelUtils.plainModel(itemModel(item, "2d"));
+        ItemModel.Unbaked worn = ItemModelUtils.plainModel(itemModel(item, "3d"));
+        itemModels.itemModelOutput.accept(item,
+                ItemModelUtils.select(new DisplayContext(), worn,
+                        ItemModelUtils.when(List.of(ItemDisplayContext.GUI, ItemDisplayContext.GROUND), flat)));
         handled.add(item);
     }
 
