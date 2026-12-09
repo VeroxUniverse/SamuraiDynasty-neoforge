@@ -25,7 +25,18 @@
     {
       "type": "minecraft:alter_ground",
       "provider": {
-        "id": "minecraft:moss_block"
+        "type": "minecraft:rule_based",
+        "rules": [
+          {
+            "if_true": {
+              "type": "minecraft:matching_block_tag",
+              "tag": "minecraft:dirt"
+            },
+            "then": {
+              "id": "minecraft:moss_block"
+            }
+          }
+        ]
       }
     },
     {

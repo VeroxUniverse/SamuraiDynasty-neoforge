@@ -17,6 +17,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.RandomSelectorFeature;
 import net.minecraft.world.level.levelgen.feature.WeightedPlacedFeature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider;
 import net.minecraft.world.level.levelgen.feature.treedecorators.AlterGroundDecorator;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
@@ -37,11 +38,11 @@ public class ModTreeConfiguredFeatures {
     }
 
     public static AlterGroundDecorator spiritMossBlockDecorator() {
-        return new AlterGroundDecorator(BlockStateProvider.holderOf(BlocksRegistry.SPIRIT_MOSS_BLOCK.get().defaultBlockState()));
+        return new AlterGroundDecorator(Holder.direct(RuleBasedStateProvider.ifTrueThenProvide(BlockPredicate.matchesTag(BlockTags.DIRT), BlocksRegistry.SPIRIT_MOSS_BLOCK.get())));
     }
 
     public static AlterGroundDecorator mossBlockDecorator() {
-        return new AlterGroundDecorator(BlockStateProvider.holderOf(Blocks.MOSS_BLOCK.defaultBlockState()));
+        return new AlterGroundDecorator(Holder.direct(RuleBasedStateProvider.ifTrueThenProvide(BlockPredicate.matchesTag(BlockTags.DIRT), Blocks.MOSS_BLOCK)));
     }
 
     public static RootTreeDecorator spiritWoodRootDecorator() {

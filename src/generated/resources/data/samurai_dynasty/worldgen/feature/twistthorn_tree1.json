@@ -16,7 +16,18 @@
     {
       "type": "minecraft:alter_ground",
       "provider": {
-        "id": "samurai_dynasty:spirit_moss_block"
+        "type": "minecraft:rule_based",
+        "rules": [
+          {
+            "if_true": {
+              "type": "minecraft:matching_block_tag",
+              "tag": "minecraft:dirt"
+            },
+            "then": {
+              "id": "samurai_dynasty:spirit_moss_block"
+            }
+          }
+        ]
       }
     },
     {
