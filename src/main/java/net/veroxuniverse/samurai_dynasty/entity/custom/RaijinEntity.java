@@ -123,7 +123,7 @@ public class RaijinEntity extends Monster implements DuoBossMob {
     private int comboStrikeCooldownTimer = 0;
     private LivingEntity comboStrikeTarget;
 
-    private static final int XP_REWARD = 150;
+    private static final int XP_REWARD = 500;
     private static final int RELINK_INTERVAL = 20;
     private static final int GROUND_SEARCH_DEPTH = 12;
     private UUID partnerUuid;

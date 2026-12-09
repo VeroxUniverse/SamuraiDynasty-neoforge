@@ -1,11 +1,14 @@
 package net.veroxuniverse.samurai_dynasty.item.armor;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.veroxuniverse.samurai_dynasty.item.armor.lib.SamuraiArmorItem;
@@ -22,6 +25,20 @@ public class RaijinSamuraiArmorItem extends SamuraiArmorItem {
     @Override
     public boolean isDamageable(ItemStack stack) {
         return false;
+    }
+
+    @Override
+    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+        return !isBlockedEnchantment(enchantment) && super.supportsEnchantment(stack, enchantment);
+    }
+
+    @Override
+    public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+        return !isBlockedEnchantment(enchantment) && super.isPrimaryItemFor(stack, enchantment);
+    }
+
+    private static boolean isBlockedEnchantment(Holder<Enchantment> enchantment) {
+        return enchantment.is(Enchantments.MENDING) || enchantment.is(Enchantments.UNBREAKING);
     }
 
     @Override
