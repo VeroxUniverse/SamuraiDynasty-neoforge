@@ -199,6 +199,9 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ItemsRegistry.CLOTH.key());
 
         tag(ModTags.Items.REPAIRS_RAIJIN_ARMOR);
+
+        tag(ItemTags.LOOM_PATTERNS)
+                .add(ItemsRegistry.LOTUS_BANNER_PATTERN.key());
     }
 
     private static ResourceKey<Item> itemKey(ItemLike itemLike) {
