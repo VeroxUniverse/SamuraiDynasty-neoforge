@@ -3,11 +3,12 @@ package net.veroxuniverse.samurai_dynasty.particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-public class SpiritBlossomLeaves extends TextureSheetParticle {
+public class SpiritBlossomLeaves extends SingleQuadParticle {
     private static final float ACCELERATION_SCALE = 0.0025F;
     private static final int INITIAL_LIFETIME = 300;
     private static final int CURVE_ENDPOINT_TIME = 300;
@@ -18,7 +19,7 @@ public class SpiritBlossomLeaves extends TextureSheetParticle {
     private final float spinAcceleration;
 
     protected SpiritBlossomLeaves(ClientLevel pLevel, double pX, double pY, double pZ, SpriteSet pSpriteSet) {
-        super(pLevel, pX, pY, pZ);
+        super(pLevel, pX, pY, pZ, pSpriteSet.first());
         this.setSprite(pSpriteSet.get(this.random.nextInt(12), 12));
         this.rotSpeed = (float)Math.toRadians(this.random.nextBoolean() ? -30.0 : 30.0);
         this.particleRandom = this.random.nextFloat();
@@ -32,8 +33,8 @@ public class SpiritBlossomLeaves extends TextureSheetParticle {
     }
 
     @Override
-    public ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_OPAQUE;
+    protected SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.OPAQUE;
     }
 
     @Override
@@ -79,7 +80,7 @@ public class SpiritBlossomLeaves extends TextureSheetParticle {
 
         public Particle createParticle(@NotNull SimpleParticleType particleType, @NotNull ClientLevel level,
                                        double x, double y, double z,
-                                       double dx, double dy, double dz) {
+                                       double dx, double dy, double dz, @NotNull RandomSource random) {
             return new SpiritBlossomLeaves(level, x, y, z, this.sprites);
         }
     }

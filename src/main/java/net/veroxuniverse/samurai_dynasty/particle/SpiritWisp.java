@@ -3,16 +3,16 @@ package net.veroxuniverse.samurai_dynasty.particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
-import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-public class SpiritWisp extends TextureSheetParticle {
+public class SpiritWisp extends SingleQuadParticle {
 
     private static final int FULL_BRIGHT = 0xF000F0;
     private static final float MAX_ALPHA = 0.85F;
@@ -23,7 +23,7 @@ public class SpiritWisp extends TextureSheetParticle {
 
     protected SpiritWisp(ClientLevel level, double x, double y, double z, SpriteSet sprites,
                          float red, float green, float blue) {
-        super(level, x, y, z, 0.0D, 0.0D, 0.0D);
+        super(level, x, y, z, 0.0D, 0.0D, 0.0D, sprites.first());
         this.lifetime = 100 + this.random.nextInt(80);
         this.gravity = 0.0F;
         this.friction = 0.96F;
@@ -38,7 +38,7 @@ public class SpiritWisp extends TextureSheetParticle {
         this.xd = (this.random.nextDouble() - 0.5D) * 0.01D;
         this.yd = 0.004D + this.random.nextDouble() * 0.006D;
         this.zd = (this.random.nextDouble() - 0.5D) * 0.01D;
-        this.pickSprite(sprites);
+        this.setSprite(sprites.get(this.random));
     }
 
     @Override
@@ -57,13 +57,13 @@ public class SpiritWisp extends TextureSheetParticle {
     }
 
     @Override
-    protected int getLightColor(float partialTick) {
+    protected int getLightCoords(float partialTick) {
         return FULL_BRIGHT;
     }
 
     @Override
-    public @NotNull ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    protected SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -76,7 +76,7 @@ public class SpiritWisp extends TextureSheetParticle {
 
         @Override
         public Particle createParticle(@NotNull SimpleParticleType type, @NotNull ClientLevel level,
-                                       double x, double y, double z, double dx, double dy, double dz) {
+                                       double x, double y, double z, double dx, double dy, double dz, @NotNull RandomSource random) {
             return new SpiritWisp(level, x, y, z, this.sprites, 0.55F, 1.0F, 0.95F);
         }
     }
@@ -91,7 +91,7 @@ public class SpiritWisp extends TextureSheetParticle {
 
         @Override
         public Particle createParticle(@NotNull SimpleParticleType type, @NotNull ClientLevel level,
-                                       double x, double y, double z, double dx, double dy, double dz) {
+                                       double x, double y, double z, double dx, double dy, double dz, @NotNull RandomSource random) {
             return new SpiritWisp(level, x, y, z, this.sprites, 1.0F, 0.45F, 0.5F);
         }
     }

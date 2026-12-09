@@ -59,7 +59,6 @@ import net.veroxuniverse.samurai_dynasty.particle.ModParticles;
 import net.veroxuniverse.samurai_dynasty.recipe.ModRecipes;
 import net.veroxuniverse.samurai_dynasty.worldgen.features.ModFeatures;
 import net.veroxuniverse.samurai_dynasty.registry.*;
-import net.veroxuniverse.samurai_dynasty.utils.ModItemProperties;
 import net.veroxuniverse.samurai_dynasty.worldgen.biomes.ModSurfaceRuleData;
 import net.veroxuniverse.samurai_dynasty.worldgen.biomes.SpiritBlossomForestRegion;
 import net.veroxuniverse.samurai_dynasty.worldgen.biomes.ThwistthornForestRegion;
@@ -240,7 +239,6 @@ public class SamuraiDynastyMod
 
             MaskRenderers.register();
 
-            ModItemProperties.addCustomItemProperties();
 
         }
     }

@@ -276,7 +276,7 @@
   "tooltip.samurai_dynasty.special_weapon.tengu": "Arrows fly straight and a gust lifts the target",
   "item.samurai_dynasty.odachi_oni": "Oni Odachi",
   "block.samurai_dynasty.decorative_taiko_drum": "Decorative Taiko Drum",
-  "key.categories.samurai_dynasty": "Samurai Dynasty",
+  "key.category.samurai_dynasty.samurai_dynasty": "Samurai Dynasty",
   "key.samurai_dynasty.raijin_cloud": "Raijin's Cloud",
   "message.samurai_dynasty.raijin_cloud.recharging": "Raijin's Cloud is still recharging",
   "tooltip.samurai_dynasty.raijin_set.title": "Full Set Bonus:",

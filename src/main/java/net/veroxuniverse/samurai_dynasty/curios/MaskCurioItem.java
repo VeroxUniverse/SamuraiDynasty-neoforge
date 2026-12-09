@@ -54,7 +54,7 @@ public class MaskCurioItem extends Item implements ICurioItem {
         }
         switch (this.kind) {
             case ONI_MENPO -> {
-                entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                entity.removeEffect(MobEffects.SLOWNESS);
                 addModifier(entity, Attributes.MOVEMENT_SPEED, SPEED_ID, 0.1D, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
             }
             case ONI -> {

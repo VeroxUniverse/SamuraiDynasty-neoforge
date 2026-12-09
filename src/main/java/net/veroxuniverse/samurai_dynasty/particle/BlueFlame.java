@@ -3,14 +3,15 @@ package net.veroxuniverse.samurai_dynasty.particle;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.RandomSource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
-public class BlueFlame extends TextureSheetParticle {
+public class BlueFlame extends SingleQuadParticle {
     public BlueFlame(ClientLevel level, double xCoord, double yCoord, double zCoord,
                      SpriteSet spriteSet, double xd, double yd, double zd) {
-        super(level, xCoord, yCoord, zCoord, xd, yd, zd);
+        super(level, xCoord, yCoord, zCoord, xd, yd, zd, spriteSet.first());
 
         this.friction = 0.8F;
         this.xd = xd;
@@ -36,8 +37,8 @@ public class BlueFlame extends TextureSheetParticle {
     }
 
     @Override
-    public @NotNull ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+    protected SingleQuadParticle.Layer getLayer() {
+        return SingleQuadParticle.Layer.TRANSLUCENT;
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -50,7 +51,7 @@ public class BlueFlame extends TextureSheetParticle {
 
         public Particle createParticle(@NotNull SimpleParticleType particleType, @NotNull ClientLevel level,
                                        double x, double y, double z,
-                                       double dx, double dy, double dz) {
+                                       double dx, double dy, double dz, @NotNull RandomSource random) {
             return new BlueFlame(level, x, y, z, this.sprites, dx, dy, dz);
         }
     }

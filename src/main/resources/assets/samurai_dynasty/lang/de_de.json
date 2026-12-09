@@ -224,7 +224,7 @@
   "tooltip.samurai_dynasty.special_weapon.tengu": "Pfeile fliegen gerade, ein Windstoß hebt das Ziel an",
   "item.samurai_dynasty.odachi_oni": "Oni-Odachi",
   "block.samurai_dynasty.decorative_taiko_drum": "Dekorative Taiko-Trommel",
-  "key.categories.samurai_dynasty": "Samurai Dynasty",
+  "key.category.samurai_dynasty.samurai_dynasty": "Samurai Dynasty",
   "key.samurai_dynasty.raijin_cloud": "Raijins Wolke",
   "message.samurai_dynasty.raijin_cloud.recharging": "Raijins Wolke lädt sich noch auf",
   "tooltip.samurai_dynasty.raijin_set.title": "Set-Bonus:",
