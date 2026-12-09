@@ -48,7 +48,7 @@ public class KawausoEntity extends TamableAnimal {
     }
 
     public static AttributeSupplier setAttributes() {
-        return TamableAnimal.createMobAttributes()
+        return TamableAnimal.createAnimalAttributes()
                 .add(Attributes.MAX_HEALTH, 20.0D)
                 .add(Attributes.FOLLOW_RANGE, 25D)
                 .add(Attributes.ATTACK_DAMAGE, 3.0f)
