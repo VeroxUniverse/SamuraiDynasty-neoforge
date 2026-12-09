@@ -100,7 +100,7 @@ public class FujinEntity extends Monster implements DuoBossMob {
     private LivingEntity shockwaveTarget;
     private final Set<UUID> shockwaveHit = new HashSet<>();
 
-    private static final int XP_REWARD = 150;
+    private static final int XP_REWARD = 500;
     private static final int RELINK_INTERVAL = 20;
     private static final int GROUND_SEARCH_DEPTH = 10;
     private static final float DEFLECT_DAMAGE = 6.0F;
