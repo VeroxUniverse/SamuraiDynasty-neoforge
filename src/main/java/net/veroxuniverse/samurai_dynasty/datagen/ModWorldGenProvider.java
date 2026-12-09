@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
     public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-            .add(Registries.CONFIGURED_FEATURE, context -> {
+            .add(Registries.FEATURE, context -> {
                 ModConfiguredFeatures.bootstrap(context);
 
                 ModTreeConfiguredFeatures.CONFIGURED_FEATURES_MOD.forEach((configuredFeatureResourceKey, configuredFeatureFactory) ->
@@ -28,7 +28,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                 ModPlacedFeatures.bootstrap(context);
 
                 ModTreePlacedFeatures.PLACED_FEATURES_MOD.forEach((placedFeatureResourceKey, placedFeatureFactory) ->
-                        context.register(placedFeatureResourceKey, placedFeatureFactory.generate(context.lookup(Registries.CONFIGURED_FEATURE)))
+                        context.register(placedFeatureResourceKey, placedFeatureFactory.generate(context.lookup(Registries.FEATURE)))
                 );
             });
 

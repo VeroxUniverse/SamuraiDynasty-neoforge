@@ -27,7 +27,7 @@ public class LeavesAwareAttachedToLogsDecorator extends TreeDecorator {
                     Codec.floatRange(0.0F, 1.0F).fieldOf("probability").forGetter(LeavesAwareAttachedToLogsDecorator::getProbability),
                     Codec.intRange(0, 16).fieldOf("exclusion_radius_xz").forGetter(LeavesAwareAttachedToLogsDecorator::getExclusionRadiusXZ),
                     Codec.intRange(0, 16).fieldOf("exclusion_radius_y").forGetter(LeavesAwareAttachedToLogsDecorator::getExclusionRadiusY),
-                    BlockStateProvider.CODEC.fieldOf("block_provider").forGetter(LeavesAwareAttachedToLogsDecorator::getBlockProvider),
+                    BlockStateProvider.DIRECT_CODEC.fieldOf("block_provider").forGetter(LeavesAwareAttachedToLogsDecorator::getBlockProvider),
                     Codec.intRange(1, 16).fieldOf("required_empty_blocks").forGetter(LeavesAwareAttachedToLogsDecorator::getRequiredEmptyBlocks),
                     ExtraCodecs.nonEmptyList(Direction.CODEC.listOf()).fieldOf("directions").forGetter(LeavesAwareAttachedToLogsDecorator::getDirections)
             ).apply(builder, LeavesAwareAttachedToLogsDecorator::new)
@@ -85,7 +85,7 @@ public class LeavesAwareAttachedToLogsDecorator extends TreeDecorator {
                 processedPositions.add(pos.immutable());
             }
 
-            BlockState state = this.blockProvider.getState(random, relative);
+            BlockState state = this.blockProvider.getState(context.level(), random, relative);
             if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                 state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, direction);
             }

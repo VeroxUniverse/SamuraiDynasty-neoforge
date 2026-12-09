@@ -21,7 +21,7 @@ public class BranchTreeDecorator extends TreeDecorator {
     public static final MapCodec<BranchTreeDecorator> CODEC = RecordCodecBuilder.mapCodec(builder ->
             builder.group(
                     Codec.floatRange(0.0F, 1.0F).fieldOf("probability").forGetter(BranchTreeDecorator::getProbability),
-                    BlockStateProvider.CODEC.fieldOf("block_provider").forGetter(BranchTreeDecorator::getBlockProvider),
+                    BlockStateProvider.DIRECT_CODEC.fieldOf("block_provider").forGetter(BranchTreeDecorator::getBlockProvider),
                     Codec.BOOL.fieldOf("require_leaves_above").forGetter(BranchTreeDecorator::isRequireLeavesAbove),
                     Codec.INT.fieldOf("min_count").forGetter(BranchTreeDecorator::getMinCount),
                     Codec.INT.fieldOf("max_count").forGetter(BranchTreeDecorator::getMaxCount)
@@ -91,7 +91,7 @@ public class BranchTreeDecorator extends TreeDecorator {
                     continue;
                 }
 
-                BlockState branchState = this.blockProvider.getState(random, branchPos);
+                BlockState branchState = this.blockProvider.getState(context.level(), random, branchPos);
                 if (branchState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                     branchState = branchState.setValue(BlockStateProperties.HORIZONTAL_FACING, direction);
                 }

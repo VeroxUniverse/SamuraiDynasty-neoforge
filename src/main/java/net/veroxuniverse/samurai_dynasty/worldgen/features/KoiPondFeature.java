@@ -1,6 +1,5 @@
 package net.veroxuniverse.samurai_dynasty.worldgen.features;
 
-import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -10,8 +9,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.veroxuniverse.samurai_dynasty.utils.ModTags;
 
 import java.util.ArrayList;
@@ -21,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class KoiPondFeature extends Feature<KoiPondConfiguration> {
+public final class KoiPondFeature {
 
     private static final int CLEAR_HEIGHT = 3;
     private static final int MIN_WATER_CELLS = 6;
@@ -29,16 +26,10 @@ public class KoiPondFeature extends Feature<KoiPondConfiguration> {
     private static final float SHORE_PATCH_THRESHOLD = 0.55F;
     private static final float SECOND_ROCK_CHANCE = 0.45F;
 
-    public KoiPondFeature(Codec<KoiPondConfiguration> codec) {
-        super(codec);
+    private KoiPondFeature() {
     }
 
-    @Override
-    public boolean place(FeaturePlaceContext<KoiPondConfiguration> context) {
-        WorldGenLevel level = context.level();
-        RandomSource random = context.random();
-        KoiPondConfiguration config = context.config();
-        BlockPos origin = context.origin();
+    public static boolean place(KoiPondConfiguration config, WorldGenLevel level, RandomSource random, BlockPos origin) {
 
         int surfaceY = origin.getY() - 1;
         int minRadius = Math.min(config.minRadius(), config.maxRadius());
@@ -95,7 +86,7 @@ public class KoiPondFeature extends Feature<KoiPondConfiguration> {
             float patch = 0.5F + 0.5F * Mth.sin(angle * 2.0F + shorePhase);
             if (patch > SHORE_PATCH_THRESHOLD && touchesWater(waterCells, shore) && random.nextFloat() < config.shoreChance()) {
                 clearAbove(level, shore);
-                level.setBlock(shore, config.shore().getState(random, shore), 2);
+                level.setBlock(shore, config.shore().getState(level, random, shore), 2);
             }
         }
 
@@ -107,7 +98,7 @@ public class KoiPondFeature extends Feature<KoiPondConfiguration> {
                 level.setBlock(cell.below(i), Blocks.WATER.defaultBlockState(), 2);
             }
             BlockPos bottomPos = cell.below(depth);
-            level.setBlock(bottomPos, config.bottom().getState(random, bottomPos), 2);
+            level.setBlock(bottomPos, config.bottom().getState(level, random, bottomPos), 2);
             if (depth >= 2 && random.nextFloat() < SEAGRASS_CHANCE) {
                 level.setBlock(bottomPos.above(), Blocks.SEAGRASS.defaultBlockState(), 2);
             }
@@ -156,7 +147,7 @@ public class KoiPondFeature extends Feature<KoiPondConfiguration> {
         return base * wobble;
     }
 
-    private boolean isValidArea(WorldGenLevel level, BlockPos origin, int surfaceY, int bound) {
+    private static boolean isValidArea(WorldGenLevel level, BlockPos origin, int surfaceY, int bound) {
         for (int dx = -bound; dx <= bound; dx++) {
             for (int dz = -bound; dz <= bound; dz++) {
                 int x = origin.getX() + dx;
@@ -174,7 +165,7 @@ public class KoiPondFeature extends Feature<KoiPondConfiguration> {
         return true;
     }
 
-    private void secureShore(WorldGenLevel level, BlockPos shore) {
+    private static void secureShore(WorldGenLevel level, BlockPos shore) {
         BlockState current = level.getBlockState(shore);
         if (current.isSolid()) {
             return;
@@ -186,7 +177,7 @@ public class KoiPondFeature extends Feature<KoiPondConfiguration> {
         level.setBlock(shore, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
     }
 
-    private void clearAbove(WorldGenLevel level, BlockPos pos) {
+    private static void clearAbove(WorldGenLevel level, BlockPos pos) {
         for (int i = 1; i <= CLEAR_HEIGHT; i++) {
             BlockPos above = pos.above(i);
             BlockState state = level.getBlockState(above);
@@ -197,21 +188,21 @@ public class KoiPondFeature extends Feature<KoiPondConfiguration> {
         }
     }
 
-    private void placeRock(WorldGenLevel level, RandomSource random, KoiPondConfiguration config, BlockPos pos) {
+    private static void placeRock(WorldGenLevel level, RandomSource random, KoiPondConfiguration config, BlockPos pos) {
         if (!level.getBlockState(pos.below()).isSolid() || !level.getBlockState(pos).canBeReplaced()) {
             return;
         }
-        level.setBlock(pos, config.rock().getState(random, pos), 2);
+        level.setBlock(pos, config.rock().getState(level, random, pos), 2);
         if (random.nextFloat() < SECOND_ROCK_CHANCE) {
             Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(random);
             BlockPos side = pos.relative(direction);
             if (level.getBlockState(side.below()).isSolid() && level.getBlockState(side).canBeReplaced()) {
-                level.setBlock(side, config.rock().getState(random, side), 2);
+                level.setBlock(side, config.rock().getState(level, random, side), 2);
             }
         }
     }
 
-    private void placeReed(WorldGenLevel level, RandomSource random, BlockPos pos) {
+    private static void placeReed(WorldGenLevel level, RandomSource random, BlockPos pos) {
         BlockState cane = Blocks.SUGAR_CANE.defaultBlockState();
         if (!level.isEmptyBlock(pos) || !cane.canSurvive(level, pos)) {
             return;

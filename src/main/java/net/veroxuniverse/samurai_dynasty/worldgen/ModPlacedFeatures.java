@@ -11,11 +11,13 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
+import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.utils.ModTags;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ModPlacedFeatures {
@@ -44,16 +47,16 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> TWISTTHORN_POND_PLACED_KEY = registerKey("twistthorn_pond_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> configuredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
+        HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
         register(context, SPIDER_LILLY_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.SPIDER_LILLY_KEY),
-                groundVegetation(5));
+                groundVegetation(5, 2));
         register(context, TWISTTHORN_PETALS_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.TWISTTHORN_PETALS_KEY),
-                groundVegetation(5));
+                groundVegetation(5, 1));
         register(context, SPIRIT_BLOSSOM_PETALS_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.SPIRIT_BLOSSOM_PETALS_KEY),
-                groundVegetation(4));
+                groundVegetation(4, 1));
         register(context, MOSS_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.MOSS_KEY),
-                groundVegetation(7));
+                groundVegetation(7, 1));
 
         register(context, ANDESITE_ROCK_PLACED_KEY, configuredFeatures.getOrThrow(ModConfiguredFeatures.ANDESITE_ROCK_KEY),
                 List.of(
@@ -81,19 +84,25 @@ public class ModPlacedFeatures {
                         BiomeFilter.biome()
                 ));
 
-        register(context, SPIRIT_FERN_PLACED_KEY, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_LARGE_FERN),
+        register(context, SPIRIT_FERN_PLACED_KEY, configuredFeatures.getOrThrow(VegetationFeatures.LARGE_FERN),
                 List.of(
                         RarityFilter.onAverageOnceEvery(4),
                         InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP,
-                        BiomeFilter.biome()
+                        BiomeFilter.biome(),
+                        CountPlacement.of(96),
+                        OffsetPlacement.ofTriangle(7, 3),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)
                 ));
-        register(context, SPIRIT_TAIGA_GRASS_PLACED_KEY, configuredFeatures.getOrThrow(VegetationFeatures.PATCH_TAIGA_GRASS),
+        register(context, SPIRIT_TAIGA_GRASS_PLACED_KEY, configuredFeatures.getOrThrow(VegetationFeatures.TAIGA_GRASS),
                 List.of(
                         CountPlacement.of(5),
                         InSquarePlacement.spread(),
                         PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
-                        BiomeFilter.biome()
+                        BiomeFilter.biome(),
+                        CountPlacement.of(32),
+                        OffsetPlacement.ofTriangle(7, 3),
+                        BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)
                 ));
         register(context, SPIRIT_BAMBOO_PLACED_KEY, configuredFeatures.getOrThrow(VegetationFeatures.BAMBOO_NO_PODZOL),
                 List.of(
@@ -119,8 +128,8 @@ public class ModPlacedFeatures {
                 ));
     }
 
-    private static List<PlacementModifier> groundVegetation(int rarity) {
-        return List.of(
+    private static List<PlacementModifier> groundVegetation(int rarity, int ySpread) {
+        List<PlacementModifier> modifiers = new ArrayList<>(List.of(
                 RarityFilter.onAverageOnceEvery(rarity),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
@@ -128,6 +137,19 @@ public class ModPlacedFeatures {
                         BlockPredicate.matchesTag(new BlockPos(0, -1, 0), ModTags.SPIRIT_VALID_GROUND)
                 ),
                 BiomeFilter.biome()
+        ));
+        modifiers.addAll(groundPatch(ySpread));
+        return modifiers;
+    }
+
+    private static List<PlacementModifier> groundPatch(int ySpread) {
+        return List.of(
+                CountPlacement.of(42),
+                OffsetPlacement.ofTriangle(6, ySpread),
+                BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+                        BlockPredicate.matchesBlocks(Blocks.AIR),
+                        BlockPredicate.matchesTag(new BlockPos(0, -1, 0), ModTags.SPIRIT_VALID_GROUND)
+                ))
         );
     }
 
@@ -135,7 +157,7 @@ public class ModPlacedFeatures {
         return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, name));
     }
 
-    private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> configuration,
+    private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<Feature> configuration,
                                  List<PlacementModifier> modifiers) {
         context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
     }

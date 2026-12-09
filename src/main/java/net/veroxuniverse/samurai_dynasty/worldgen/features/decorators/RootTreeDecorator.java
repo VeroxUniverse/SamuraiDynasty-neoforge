@@ -20,7 +20,7 @@ public class RootTreeDecorator extends TreeDecorator {
     public static final MapCodec<RootTreeDecorator> CODEC = RecordCodecBuilder.mapCodec(builder ->
             builder.group(
                     com.mojang.serialization.Codec.floatRange(0.0F, 1.0F).fieldOf("probability").forGetter(RootTreeDecorator::getProbability),
-                    BlockStateProvider.CODEC.fieldOf("block_provider").forGetter(RootTreeDecorator::getBlockProvider)
+                    BlockStateProvider.DIRECT_CODEC.fieldOf("block_provider").forGetter(RootTreeDecorator::getBlockProvider)
             ).apply(builder, RootTreeDecorator::new)
     );
 
@@ -59,7 +59,7 @@ public class RootTreeDecorator extends TreeDecorator {
                     continue;
                 }
 
-                BlockState rootState = this.blockProvider.getState(random, rootPos);
+                BlockState rootState = this.blockProvider.getState(context.level(), random, rootPos);
                 if (rootState.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
                     rootState = rootState.setValue(BlockStateProperties.HORIZONTAL_FACING, direction);
                 }
