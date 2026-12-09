@@ -1,64 +1,65 @@
 package net.veroxuniverse.samurai_dynasty.datagen;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.*;
-import net.minecraft.world.item.crafting.*;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.registry.BlocksRegistry;
 
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
-public class ModRecipeProvider extends RecipeProvider implements IConditionBuilder {
-    public ModRecipeProvider(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pRegistries) {
-        super(pOutput, pRegistries);
+public class ModRecipeProvider extends RecipeProvider {
+    public ModRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput);
     }
 
     @Override
-    protected void buildRecipes(RecipeOutput pRecipeOutput) {
+    protected void buildRecipes() {
 
-        slab(pRecipeOutput, RecipeCategory.BUILDING_BLOCKS, BlocksRegistry.SPIRIT_BLOSSOM_SLAB.get(), BlocksRegistry.SPIRIT_BLOSSOM_PLANKS);
+        slab(RecipeCategory.BUILDING_BLOCKS, BlocksRegistry.SPIRIT_BLOSSOM_SLAB.get(), BlocksRegistry.SPIRIT_BLOSSOM_PLANKS);
         stairBuilder(BlocksRegistry.SPIRIT_BLOSSOM_STAIRS.get(), Ingredient.of(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).group("spirit_blossom_stairs")
-                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(output);
         doorBuilder(BlocksRegistry.SPIRIT_BLOSSOM_DOOR.get(), Ingredient.of(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).group("spirit_blossom_door")
-                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(output);
         trapdoorBuilder(BlocksRegistry.SPIRIT_BLOSSOM_TRAPDOOR.get(), Ingredient.of(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).group("spirit_blossom_trapdoor")
-                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(pRecipeOutput);
-        pressurePlate(pRecipeOutput, BlocksRegistry.SPIRIT_BLOSSOM_PRESSURE_PLATE.get(), BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get());
+                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(output);
+        pressurePlate(BlocksRegistry.SPIRIT_BLOSSOM_PRESSURE_PLATE.get(), BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get());
         buttonBuilder(BlocksRegistry.SPIRIT_BLOSSOM_BUTTON.get(), Ingredient.of(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).group("spirit_blossom_button")
-                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(output);
         fenceBuilder(BlocksRegistry.SPIRIT_BLOSSOM_FENCE.get(), Ingredient.of(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).group("spirit_blossom_fence")
-                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(output);
         fenceGateBuilder(BlocksRegistry.SPIRIT_BLOSSOM_FENCE_GATE.get(), Ingredient.of(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).group("spirit_blossom_fence_gate")
-                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_spirit_blossom_planks", has(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get())).save(output);
 
 
-        slab(pRecipeOutput, RecipeCategory.BUILDING_BLOCKS, BlocksRegistry.TWISTTHORN_SLAB.get(), BlocksRegistry.TWISTTHORN_PLANKS);
+        slab(RecipeCategory.BUILDING_BLOCKS, BlocksRegistry.TWISTTHORN_SLAB.get(), BlocksRegistry.TWISTTHORN_PLANKS);
         stairBuilder(BlocksRegistry.TWISTTHORN_STAIRS.get(), Ingredient.of(BlocksRegistry.TWISTTHORN_PLANKS.get())).group("twistthorn_stairs")
-                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(output);
         doorBuilder(BlocksRegistry.TWISTTHORN_DOOR.get(), Ingredient.of(BlocksRegistry.TWISTTHORN_PLANKS.get())).group("twistthorn_door")
-                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(output);
         trapdoorBuilder(BlocksRegistry.TWISTTHORN_TRAPDOOR.get(), Ingredient.of(BlocksRegistry.TWISTTHORN_PLANKS.get())).group("twistthorn_trapdoor")
-                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(pRecipeOutput);
-        pressurePlate(pRecipeOutput, BlocksRegistry.TWISTTHORN_PRESSURE_PLATE.get(), BlocksRegistry.TWISTTHORN_PLANKS.get());
+                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(output);
+        pressurePlate(BlocksRegistry.TWISTTHORN_PRESSURE_PLATE.get(), BlocksRegistry.TWISTTHORN_PLANKS.get());
         buttonBuilder(BlocksRegistry.TWISTTHORN_BUTTON.get(), Ingredient.of(BlocksRegistry.TWISTTHORN_PLANKS.get())).group("twistthorn_button")
-                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(output);
         fenceBuilder(BlocksRegistry.TWISTTHORN_FENCE.get(), Ingredient.of(BlocksRegistry.TWISTTHORN_PLANKS.get())).group("twistthorn_fence")
-                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(output);
         fenceGateBuilder(BlocksRegistry.TWISTTHORN_FENCE_GATE.get(), Ingredient.of(BlocksRegistry.TWISTTHORN_PLANKS.get())).group("twistthorn_fence_gate")
-                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(pRecipeOutput);
+                .unlockedBy("has_twistthorn_planks", has(BlocksRegistry.TWISTTHORN_PLANKS.get())).save(output);
 
         for (RoofMaterial roofMaterial : ROOF_MATERIALS) {
             Block base = roofMaterial.base().get();
-            roofStonecuttingRecipe(pRecipeOutput, base, roofMaterial.roof().get(), roofMaterial.name() + "_roof");
-            roofStonecuttingRecipe(pRecipeOutput, base, roofMaterial.roofTop().get(), roofMaterial.name() + "_roof_top");
-            roofStonecuttingRecipe(pRecipeOutput, base, roofMaterial.roofTip().get(), roofMaterial.name() + "_roof_tip");
+            roofStonecuttingRecipe(base, roofMaterial.roof().get(), roofMaterial.name() + "_roof");
+            roofStonecuttingRecipe(base, roofMaterial.roofTop().get(), roofMaterial.name() + "_roof_top");
+            roofStonecuttingRecipe(base, roofMaterial.roofTip().get(), roofMaterial.name() + "_roof_tip");
         }
 
     }
@@ -90,29 +91,9 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
                     () -> BlocksRegistry.MUD_BRICKS_ROOF_TIP.get())
     );
 
-    private void roofStonecuttingRecipe(RecipeOutput pRecipeOutput, ItemLike base, ItemLike result, String resultName) {
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, result)
+    private void roofStonecuttingRecipe(ItemLike base, ItemLike result, String resultName) {
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(base), RecipeCategory.BUILDING_BLOCKS, result, 1)
                 .unlockedBy(getHasName(base), has(base))
-                .save(pRecipeOutput, SamuraiDynastyMod.MOD_ID + ":stones/" + resultName + "_from_" + getItemName(base) + "_stonecutting");
-    }
-
-    protected static void oreSmelting(RecipeOutput pRecipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult,
-                                      float pExperience, int pCookingTIme, String pGroup) {
-        oreCooking(pRecipeOutput, RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new, pIngredients, pCategory, pResult,
-                pExperience, pCookingTIme, pGroup, "_from_smelting");
-    }
-
-    protected static void oreBlasting(RecipeOutput pRecipeOutput, List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult,
-                                      float pExperience, int pCookingTime, String pGroup) {
-        oreCooking(pRecipeOutput, RecipeSerializer.BLASTING_RECIPE, BlastingRecipe::new, pIngredients, pCategory, pResult,
-                pExperience, pCookingTime, pGroup, "_from_blasting");
-    }
-
-    protected static <T extends AbstractCookingRecipe> void oreCooking(RecipeOutput pRecipeOutput, RecipeSerializer<T> pCookingSerializer, AbstractCookingRecipe.Factory<T> factory,
-                                                                       List<ItemLike> pIngredients, RecipeCategory pCategory, ItemLike pResult, float pExperience, int pCookingTime, String pGroup, String pRecipeName) {
-        for(ItemLike itemlike : pIngredients) {
-            SimpleCookingRecipeBuilder.generic(Ingredient.of(itemlike), pCategory, pResult, pExperience, pCookingTime, pCookingSerializer, factory).group(pGroup).unlockedBy(getHasName(itemlike), has(itemlike))
-                    .save(pRecipeOutput, SamuraiDynastyMod.MOD_ID + ":" + getItemName(pResult) + pRecipeName + "_" + getItemName(itemlike));
-        }
+                .save(output, SamuraiDynastyMod.MOD_ID + ":stones/" + resultName + "_from_" + getItemName(base) + "_stonecutting");
     }
 }

@@ -37,7 +37,7 @@ public class ModEnchantments {
     }
 
     private static void register(BootstrapContext<Enchantment> bootstrapContext, ResourceKey<Enchantment> resourceKey, Enchantment.Builder builder) {
-        bootstrapContext.register(resourceKey, builder.build(resourceKey.location()));
+        bootstrapContext.register(resourceKey, builder.build(resourceKey.identifier()));
     }
 
     private static ResourceKey<Enchantment> key(String string) {

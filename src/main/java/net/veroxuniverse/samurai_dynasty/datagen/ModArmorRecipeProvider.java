@@ -1,29 +1,31 @@
 package net.veroxuniverse.samurai_dynasty.datagen;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.NonNullList;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
-import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.registry.ItemsRegistry;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 
-public class ModArmorRecipeProvider extends RecipeProvider implements IConditionBuilder {
+public class ModArmorRecipeProvider extends RecipeProvider {
 
     private static final Map<String, DeferredHolder<Item, ?>> PIECES = new LinkedHashMap<>();
     private static final Map<String, Item> COLOR_DYES = new LinkedHashMap<>();
@@ -34,30 +36,30 @@ public class ModArmorRecipeProvider extends RecipeProvider implements ICondition
         PIECES.put("leggings", ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS);
         PIECES.put("boots", ItemsRegistry.NETHERITE_SAMURAI_BOOTS);
 
-        COLOR_DYES.put("white", Items.WHITE_DYE);
-        COLOR_DYES.put("orange", Items.ORANGE_DYE);
-        COLOR_DYES.put("magenta", Items.MAGENTA_DYE);
-        COLOR_DYES.put("light_blue", Items.LIGHT_BLUE_DYE);
-        COLOR_DYES.put("yellow", Items.YELLOW_DYE);
-        COLOR_DYES.put("lime", Items.LIME_DYE);
-        COLOR_DYES.put("pink", Items.PINK_DYE);
-        COLOR_DYES.put("gray", Items.GRAY_DYE);
-        COLOR_DYES.put("light_gray", Items.LIGHT_GRAY_DYE);
-        COLOR_DYES.put("cyan", Items.CYAN_DYE);
-        COLOR_DYES.put("purple", Items.PURPLE_DYE);
-        COLOR_DYES.put("blue", Items.BLUE_DYE);
-        COLOR_DYES.put("brown", Items.BROWN_DYE);
-        COLOR_DYES.put("green", Items.GREEN_DYE);
-        COLOR_DYES.put("red", Items.RED_DYE);
-        COLOR_DYES.put("black", Items.BLACK_DYE);
+        COLOR_DYES.put("white", Items.DYE.white());
+        COLOR_DYES.put("orange", Items.DYE.orange());
+        COLOR_DYES.put("magenta", Items.DYE.magenta());
+        COLOR_DYES.put("light_blue", Items.DYE.lightBlue());
+        COLOR_DYES.put("yellow", Items.DYE.yellow());
+        COLOR_DYES.put("lime", Items.DYE.lime());
+        COLOR_DYES.put("pink", Items.DYE.pink());
+        COLOR_DYES.put("gray", Items.DYE.gray());
+        COLOR_DYES.put("light_gray", Items.DYE.lightGray());
+        COLOR_DYES.put("cyan", Items.DYE.cyan());
+        COLOR_DYES.put("purple", Items.DYE.purple());
+        COLOR_DYES.put("blue", Items.DYE.blue());
+        COLOR_DYES.put("brown", Items.DYE.brown());
+        COLOR_DYES.put("green", Items.DYE.green());
+        COLOR_DYES.put("red", Items.DYE.red());
+        COLOR_DYES.put("black", Items.DYE.black());
     }
 
-    public ModArmorRecipeProvider(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pRegistries) {
-        super(pOutput, pRegistries);
+    public ModArmorRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput);
     }
 
     @Override
-    protected void buildRecipes(RecipeOutput pRecipeOutput) {
+    protected void buildRecipes() {
         for (Map.Entry<String, DeferredHolder<Item, ?>> pieceEntry : PIECES.entrySet()) {
             String piece = pieceEntry.getKey();
             Item armorPiece = pieceEntry.getValue().get();
@@ -66,25 +68,26 @@ public class ModArmorRecipeProvider extends RecipeProvider implements ICondition
                 String color = colorEntry.getKey();
                 Item dye = colorEntry.getValue();
 
-                buildDyeRecipe(pRecipeOutput, armorPiece, dye, piece, color);
+                buildDyeRecipe(armorPiece, dye, piece, color);
             }
         }
     }
 
-    private void buildDyeRecipe(RecipeOutput pRecipeOutput, Item armorPiece, Item dye, String piece, String color) {
-        ItemStack result = new ItemStack(armorPiece);
-        result.set(DataComponents.BASE_COLOR, DyeColor.byName(color, DyeColor.WHITE));
+    private void buildDyeRecipe(Item armorPiece, Item dye, String piece, String color) {
+        ItemStackTemplate result = new ItemStackTemplate(armorPiece, DataComponentPatch.builder()
+                .set(DataComponents.BASE_COLOR, DyeColor.byName(color, DyeColor.WHITE))
+                .build());
 
         ShapelessRecipe recipe = new ShapelessRecipe(
-                "",
-                CraftingBookCategory.EQUIPMENT,
+                new Recipe.CommonInfo(true),
+                new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.EQUIPMENT, ""),
                 result,
-                NonNullList.of(Ingredient.EMPTY, Ingredient.of(armorPiece), Ingredient.of(dye))
+                List.of(Ingredient.of(armorPiece), Ingredient.of(dye))
         );
 
-        Identifier id = Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
-                "netherite_samurai_" + piece + "_from_dye_" + color);
+        ResourceKey<Recipe<?>> id = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
+                "netherite_samurai_" + piece + "_from_dye_" + color));
 
-        pRecipeOutput.accept(id, recipe, null);
+        output.accept(id, recipe, null);
     }
 }

@@ -1,38 +1,32 @@
 package net.veroxuniverse.samurai_dynasty.datagen;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
-import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.veroxuniverse.samurai_dynasty.worldgen.ModConfiguredFeatures;
 import net.veroxuniverse.samurai_dynasty.worldgen.ModPlacedFeatures;
 import net.veroxuniverse.samurai_dynasty.worldgen.features.ModTreeConfiguredFeatures;
 import net.veroxuniverse.samurai_dynasty.worldgen.features.ModTreePlacedFeatures;
 
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
+public final class ModWorldGenProvider {
 
-public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
-    public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-            .add(Registries.FEATURE, context -> {
-                ModConfiguredFeatures.bootstrap(context);
+    private ModWorldGenProvider() {
+    }
 
-                ModTreeConfiguredFeatures.CONFIGURED_FEATURES_MOD.forEach((configuredFeatureResourceKey, configuredFeatureFactory) ->
-                        context.register(configuredFeatureResourceKey, configuredFeatureFactory.generate(context))
-                );
-            })
+    public static void bootstrapFeatures(BootstrapContext<Feature> context) {
+        ModConfiguredFeatures.bootstrap(context);
 
-            .add(Registries.PLACED_FEATURE, context -> {
-                ModPlacedFeatures.bootstrap(context);
+        ModTreeConfiguredFeatures.CONFIGURED_FEATURES_MOD.forEach((configuredFeatureResourceKey, configuredFeatureFactory) ->
+                context.register(configuredFeatureResourceKey, configuredFeatureFactory.generate(context))
+        );
+    }
 
-                ModTreePlacedFeatures.PLACED_FEATURES_MOD.forEach((placedFeatureResourceKey, placedFeatureFactory) ->
-                        context.register(placedFeatureResourceKey, placedFeatureFactory.generate(context.lookup(Registries.FEATURE)))
-                );
-            });
+    public static void bootstrapPlacedFeatures(BootstrapContext<PlacedFeature> context) {
+        ModPlacedFeatures.bootstrap(context);
 
-    public ModWorldGenProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, BUILDER, Set.of(SamuraiDynastyMod.MOD_ID));
+        ModTreePlacedFeatures.PLACED_FEATURES_MOD.forEach((placedFeatureResourceKey, placedFeatureFactory) ->
+                context.register(placedFeatureResourceKey, placedFeatureFactory.generate(context.lookup(Registries.FEATURE)))
+        );
     }
 }

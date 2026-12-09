@@ -2,187 +2,206 @@ package net.veroxuniverse.samurai_dynasty.datagen;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 import net.veroxuniverse.samurai_dynasty.registry.BlocksRegistry;
 import net.veroxuniverse.samurai_dynasty.registry.ItemsRegistry;
+import net.veroxuniverse.samurai_dynasty.utils.ModTags;
 
-import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagGenerator extends ItemTagsProvider {
-    public ModItemTagGenerator(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pLookupProvider,
-                             CompletableFuture<TagLookup<Block>> pBlockTags, @Nullable ExistingFileHelper existingFileHelper) {
-        super(pOutput, pLookupProvider, pBlockTags, SamuraiDynastyMod.MOD_ID, existingFileHelper);
+    public ModItemTagGenerator(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pLookupProvider) {
+        super(pOutput, pLookupProvider, SamuraiDynastyMod.MOD_ID);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
         tag(ItemTags.HEAD_ARMOR_ENCHANTABLE)
-                .add(ItemsRegistry.STEEL_HELMET.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.RAIJIN_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.STEEL_NINJA_HELMET.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_HELMET.get())
-                .add(ItemsRegistry.STRAW_HAT.get());
+                .add(ItemsRegistry.STEEL_HELMET.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.STEEL_NINJA_HELMET.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_HELMET.key())
+                .add(ItemsRegistry.STRAW_HAT.key());
         tag(ItemTags.CHEST_ARMOR_ENCHANTABLE)
-                .add(ItemsRegistry.STEEL_CHESTPLATE.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.RAIJIN_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.STEEL_NINJA_CHESTPLATE.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.get())
-                .add(ItemsRegistry.KIMONO.get());
+                .add(ItemsRegistry.STEEL_CHESTPLATE.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.STEEL_NINJA_CHESTPLATE.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.key())
+                .add(ItemsRegistry.KIMONO.key());
         tag(ItemTags.LEG_ARMOR_ENCHANTABLE)
-                .add(ItemsRegistry.STEEL_LEGGINGS.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.RAIJIN_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.NINJA_LEGGINGS.get());
+                .add(ItemsRegistry.STEEL_LEGGINGS.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.NINJA_LEGGINGS.key());
         tag(ItemTags.FOOT_ARMOR_ENCHANTABLE)
-                .add(ItemsRegistry.STEEL_BOOTS.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.RAIJIN_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.STEEL_NINJA_BOOTS.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_BOOTS.get());
+                .add(ItemsRegistry.STEEL_BOOTS.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.STEEL_NINJA_BOOTS.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_BOOTS.key());
 
         tag(Tags.Items.ARMORS)
-                .add(ItemsRegistry.STEEL_HELMET.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.RAIJIN_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.STEEL_NINJA_HELMET.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_HELMET.get())
-                .add(ItemsRegistry.STRAW_HAT.get())
-                .add(ItemsRegistry.STEEL_CHESTPLATE.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.RAIJIN_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.STEEL_NINJA_CHESTPLATE.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.get())
-                .add(ItemsRegistry.KIMONO.get())
-                .add(ItemsRegistry.STEEL_LEGGINGS.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.RAIJIN_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.NINJA_LEGGINGS.get())
-                .add(ItemsRegistry.STEEL_BOOTS.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.RAIJIN_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.STEEL_NINJA_BOOTS.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_BOOTS.get());
+                .add(ItemsRegistry.STEEL_HELMET.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.STEEL_NINJA_HELMET.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_HELMET.key())
+                .add(ItemsRegistry.STRAW_HAT.key())
+                .add(ItemsRegistry.STEEL_CHESTPLATE.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.STEEL_NINJA_CHESTPLATE.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.key())
+                .add(ItemsRegistry.KIMONO.key())
+                .add(ItemsRegistry.STEEL_LEGGINGS.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.NINJA_LEGGINGS.key())
+                .add(ItemsRegistry.STEEL_BOOTS.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.RAIJIN_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.STEEL_NINJA_BOOTS.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_BOOTS.key());
 
         tag(ItemTags.BOW_ENCHANTABLE)
-                .add(ItemsRegistry.YUMI.get())
-                .add(ItemsRegistry.YUMI_TENGU.get());
+                .add(ItemsRegistry.YUMI.key())
+                .add(ItemsRegistry.YUMI_TENGU.key());
 
         tag(ItemTags.SWORDS)
-                .add(ItemsRegistry.KATANA.get())
-                .add(ItemsRegistry.WAKIZASHI.get())
-                .add(ItemsRegistry.NAGINATA.get())
-                .add(ItemsRegistry.NAGAMAKI.get())
-                .add(ItemsRegistry.SHUKO.get())
-                .add(ItemsRegistry.TETSUBO.get())
-                .add(ItemsRegistry.ODACHI.get())
-                .add(ItemsRegistry.TONBUKIRI.get())
-                .add(ItemsRegistry.KAMAYARI.get())
-                .add(ItemsRegistry.MASAKARI.get())
-                .add(ItemsRegistry.MASAKARI_NETHERITE.get())
-                .add(ItemsRegistry.KUNAI.get())
-                .add(ItemsRegistry.SAI.get())
-                .add(ItemsRegistry.KABUTOWARI.get())
-                .add(ItemsRegistry.KAMA.get())
-                .add(ItemsRegistry.KAMA_NETHERITE.get())
-                .add(ItemsRegistry.KATANA_NETHERITE.get())
-                .add(ItemsRegistry.WAKIZASHI_NETHERITE.get())
-                .add(ItemsRegistry.NAGINATA_NETHERITE.get())
-                .add(ItemsRegistry.NAGAMAKI_NETHERITE.get())
-                .add(ItemsRegistry.SHUKO_NETHERITE.get())
-                .add(ItemsRegistry.TETSUBO_NETHERITE.get())
-                .add(ItemsRegistry.ODACHI_NETHERITE.get())
-                .add(ItemsRegistry.TONBUKIRI_NETHERITE.get())
-                .add(ItemsRegistry.KAMAYARI_NETHERITE.get())
-                .add(ItemsRegistry.KUNAI_NETHERITE.get())
-                .add(ItemsRegistry.SAI_NETHERITE.get())
-                .add(ItemsRegistry.KABUTOWARI_NETHERITE.get())
-                .add(ItemsRegistry.ODACHI_ONI.get())
-                .add(ItemsRegistry.KATANA_KITSUNE.get())
-                .add(ItemsRegistry.KATANA_KITSUNE_BLUE.get())
-                .add(ItemsRegistry.NAGAMAKI_ONIBI.get())
-                .add(ItemsRegistry.KAMA_AKANAME.get())
-                .add(ItemsRegistry.SAI_JOROGUMO.get());
+                .add(ItemsRegistry.KATANA.key())
+                .add(ItemsRegistry.WAKIZASHI.key())
+                .add(ItemsRegistry.NAGINATA.key())
+                .add(ItemsRegistry.NAGAMAKI.key())
+                .add(ItemsRegistry.SHUKO.key())
+                .add(ItemsRegistry.TETSUBO.key())
+                .add(ItemsRegistry.ODACHI.key())
+                .add(ItemsRegistry.TONBUKIRI.key())
+                .add(ItemsRegistry.KAMAYARI.key())
+                .add(ItemsRegistry.MASAKARI.key())
+                .add(ItemsRegistry.MASAKARI_NETHERITE.key())
+                .add(ItemsRegistry.KUNAI.key())
+                .add(ItemsRegistry.SAI.key())
+                .add(ItemsRegistry.KABUTOWARI.key())
+                .add(ItemsRegistry.KAMA.key())
+                .add(ItemsRegistry.KAMA_NETHERITE.key())
+                .add(ItemsRegistry.KATANA_NETHERITE.key())
+                .add(ItemsRegistry.WAKIZASHI_NETHERITE.key())
+                .add(ItemsRegistry.NAGINATA_NETHERITE.key())
+                .add(ItemsRegistry.NAGAMAKI_NETHERITE.key())
+                .add(ItemsRegistry.SHUKO_NETHERITE.key())
+                .add(ItemsRegistry.TETSUBO_NETHERITE.key())
+                .add(ItemsRegistry.ODACHI_NETHERITE.key())
+                .add(ItemsRegistry.TONBUKIRI_NETHERITE.key())
+                .add(ItemsRegistry.KAMAYARI_NETHERITE.key())
+                .add(ItemsRegistry.KUNAI_NETHERITE.key())
+                .add(ItemsRegistry.SAI_NETHERITE.key())
+                .add(ItemsRegistry.KABUTOWARI_NETHERITE.key())
+                .add(ItemsRegistry.ODACHI_ONI.key())
+                .add(ItemsRegistry.KATANA_KITSUNE.key())
+                .add(ItemsRegistry.KATANA_KITSUNE_BLUE.key())
+                .add(ItemsRegistry.NAGAMAKI_ONIBI.key())
+                .add(ItemsRegistry.KAMA_AKANAME.key())
+                .add(ItemsRegistry.SAI_JOROGUMO.key());
 
         tag(ItemTags.LOGS_THAT_BURN)
-                .add(BlocksRegistry.SPIRIT_BLOSSOM_LOG.get().asItem())
-                .add(BlocksRegistry.STRIPPED_SPIRIT_BLOSSOM_LOG.get().asItem())
-                .add(BlocksRegistry.SPIRIT_BLOSSOM_WOOD.get().asItem())
-                .add(BlocksRegistry.STRIPPED_SPIRIT_BLOSSOM_WOOD.get().asItem())
-                .add(BlocksRegistry.TWISTTHORN_LOG.get().asItem())
-                .add(BlocksRegistry.STRIPPED_TWISTTHORN_LOG.get().asItem())
-                .add(BlocksRegistry.TWISTTHORN_WOOD.get().asItem())
-                .add(BlocksRegistry.STRIPPED_TWISTTHORN_WOOD.get().asItem());
+                .add(itemKey(BlocksRegistry.SPIRIT_BLOSSOM_LOG))
+                .add(itemKey(BlocksRegistry.STRIPPED_SPIRIT_BLOSSOM_LOG))
+                .add(itemKey(BlocksRegistry.SPIRIT_BLOSSOM_WOOD))
+                .add(itemKey(BlocksRegistry.STRIPPED_SPIRIT_BLOSSOM_WOOD))
+                .add(itemKey(BlocksRegistry.TWISTTHORN_LOG))
+                .add(itemKey(BlocksRegistry.STRIPPED_TWISTTHORN_LOG))
+                .add(itemKey(BlocksRegistry.TWISTTHORN_WOOD))
+                .add(itemKey(BlocksRegistry.STRIPPED_TWISTTHORN_WOOD));
 
         tag(ItemTags.PLANKS)
-                .add(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS.get().asItem())
-                .add(BlocksRegistry.TWISTTHORN_PLANKS.get().asItem());
+                .add(itemKey(BlocksRegistry.SPIRIT_BLOSSOM_PLANKS))
+                .add(itemKey(BlocksRegistry.TWISTTHORN_PLANKS));
 
         tag(ItemTags.DIRT)
-                .add(BlocksRegistry.SPIRIT_MOSS_BLOCK.get().asItem());
+                .add(itemKey(BlocksRegistry.SPIRIT_MOSS_BLOCK));
 
         tag(ItemTags.DURABILITY_ENCHANTABLE)
-                .add(ItemsRegistry.YUMI.get())
-                .add(ItemsRegistry.YUMI_TENGU.get())
-                .add(ItemsRegistry.STEEL_HELMET.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_HELMET.get())
-                .add(ItemsRegistry.STEEL_NINJA_HELMET.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_HELMET.get())
-                .add(ItemsRegistry.STRAW_HAT.get())
-                .add(ItemsRegistry.STEEL_CHESTPLATE.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.get())
-                .add(ItemsRegistry.STEEL_NINJA_CHESTPLATE.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.get())
-                .add(ItemsRegistry.KIMONO.get())
-                .add(ItemsRegistry.STEEL_LEGGINGS.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.get())
-                .add(ItemsRegistry.NINJA_LEGGINGS.get())
-                .add(ItemsRegistry.STEEL_BOOTS.get())
-                .add(ItemsRegistry.STEEL_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.NETHERITE_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.LIGHT_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.MASTER_SAMURAI_BOOTS.get())
-                .add(ItemsRegistry.STEEL_NINJA_BOOTS.get())
-                .add(ItemsRegistry.NETHERITE_NINJA_BOOTS.get());
+                .add(ItemsRegistry.YUMI.key())
+                .add(ItemsRegistry.YUMI_TENGU.key())
+                .add(ItemsRegistry.STEEL_HELMET.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_HELMET.key())
+                .add(ItemsRegistry.STEEL_NINJA_HELMET.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_HELMET.key())
+                .add(ItemsRegistry.STRAW_HAT.key())
+                .add(ItemsRegistry.STEEL_CHESTPLATE.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_CHESTPLATE.key())
+                .add(ItemsRegistry.STEEL_NINJA_CHESTPLATE.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_CHESTPLATE.key())
+                .add(ItemsRegistry.KIMONO.key())
+                .add(ItemsRegistry.STEEL_LEGGINGS.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_LEGGINGS.key())
+                .add(ItemsRegistry.NINJA_LEGGINGS.key())
+                .add(ItemsRegistry.STEEL_BOOTS.key())
+                .add(ItemsRegistry.STEEL_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.NETHERITE_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.LIGHT_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.MASTER_SAMURAI_BOOTS.key())
+                .add(ItemsRegistry.STEEL_NINJA_BOOTS.key())
+                .add(ItemsRegistry.NETHERITE_NINJA_BOOTS.key());
+
+        tag(ModTags.Items.STEEL_TOOL_MATERIALS)
+                .add(ItemsRegistry.STEEL_INGOT.key());
+
+        tag(ModTags.Items.REPAIRS_STEEL_ARMOR)
+                .add(ItemsRegistry.STEEL_INGOT.key());
+
+        tag(ModTags.Items.REPAIRS_STRAW_ARMOR)
+                .add(itemKey(Items.WHEAT));
+
+        tag(ModTags.Items.REPAIRS_CLOTH_ARMOR)
+                .add(ItemsRegistry.CLOTH.key());
+
+        tag(ModTags.Items.REPAIRS_RAIJIN_ARMOR);
+    }
+
+    private static ResourceKey<Item> itemKey(ItemLike itemLike) {
+        return itemLike.asItem().builtInRegistryHolder().key();
     }
 }
