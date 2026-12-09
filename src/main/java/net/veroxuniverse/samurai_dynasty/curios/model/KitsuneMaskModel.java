@@ -9,10 +9,9 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.LivingEntity;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
 
-public class KitsuneMaskModel<T extends LivingEntity> extends MaskModel<T> {
+public class KitsuneMaskModel extends MaskModel {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID, "kitsune_mask"), "main");
 

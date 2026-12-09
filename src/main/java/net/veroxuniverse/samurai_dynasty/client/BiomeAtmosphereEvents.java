@@ -3,7 +3,6 @@ package net.veroxuniverse.samurai_dynasty.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -75,9 +74,6 @@ public class BiomeAtmosphereEvents {
         if (mistFactor <= 0.0F || lastMood == Mood.NONE) {
             return;
         }
-        if (event.getMode() != FogRenderer.FogMode.FOG_TERRAIN) {
-            return;
-        }
         if (event.getCamera().getFluidInCamera() != FogType.NONE) {
             return;
         }
@@ -89,7 +85,6 @@ public class BiomeAtmosphereEvents {
         float newNear = Mth.lerp(mistFactor, event.getNearPlaneDistance(), targetFar * NEAR_SCALE);
         event.setFarPlaneDistance(newFar);
         event.setNearPlaneDistance(newNear);
-        event.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -119,12 +114,12 @@ public class BiomeAtmosphereEvents {
     }
 
     private static boolean isNight(ClientLevel level) {
-        long time = level.getDayTime() % 24000L;
+        long time = level.getDefaultClockTime() % 24000L;
         return time >= NIGHT_START && time <= NIGHT_END;
     }
 
     private static void spawnWisps(ClientLevel level, LocalPlayer player) {
-        RandomSource random = level.random;
+        RandomSource random = level.getRandom();
         for (int i = 0; i < WISP_ATTEMPTS_PER_TICK; i++) {
             BlockPos pos = player.blockPosition().offset(
                     random.nextInt(WISP_HORIZONTAL_RANGE * 2 + 1) - WISP_HORIZONTAL_RANGE,

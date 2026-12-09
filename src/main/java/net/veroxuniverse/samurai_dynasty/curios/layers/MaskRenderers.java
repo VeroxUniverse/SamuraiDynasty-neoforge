@@ -3,7 +3,6 @@ package net.veroxuniverse.samurai_dynasty.curios.layers;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.veroxuniverse.samurai_dynasty.SamuraiDynastyMod;
@@ -13,7 +12,7 @@ import net.veroxuniverse.samurai_dynasty.curios.model.OniFaceMaskModel;
 import net.veroxuniverse.samurai_dynasty.curios.model.OniMaskModel;
 import net.veroxuniverse.samurai_dynasty.curios.model.TenguMaskModel;
 import net.veroxuniverse.samurai_dynasty.registry.ItemsRegistry;
-import top.theillusivec4.curios.api.client.CuriosRendererRegistry;
+import top.theillusivec4.curios.api.client.ICurioRenderer;
 
 import java.util.List;
 import java.util.function.Function;
@@ -38,10 +37,10 @@ public final class MaskRenderers {
         }
     }
 
-    private static void register(DeferredItem<Item> item, Function<ModelPart, MaskModel<LivingEntity>> factory,
+    private static void register(DeferredItem<Item> item, Function<ModelPart, MaskModel> factory,
                                  ModelLayerLocation layer, float yOffset) {
         Identifier texture = Identifier.fromNamespaceAndPath(SamuraiDynastyMod.MOD_ID,
                 "textures/models/armor/" + item.getId().getPath() + ".png");
-        CuriosRendererRegistry.register(item.get(), () -> new MaskCurioRenderer(factory, layer, texture, yOffset));
+        ICurioRenderer.register(item.get(), () -> new MaskCurioRenderer(factory, layer, texture, yOffset));
     }
 }

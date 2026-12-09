@@ -1,10 +1,13 @@
 package net.veroxuniverse.samurai_dynasty.client.armors.kimono;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import net.veroxuniverse.samurai_dynasty.item.armor.lib.DyeableClothArmor;
@@ -34,14 +37,12 @@ public final class KimonoLoomPreview {
     private KimonoLoomPreview() {
     }
 
-    public static void render(GuiGraphics guiGraphics, int leftPos, int topPos, ItemStack kimono) {
+    public static void render(GuiGraphicsExtractor guiGraphics, int leftPos, int topPos, ItemStack kimono) {
         int x = leftPos + CENTER_X - WIDTH / 2;
         int y = topPos + TOP_Y;
         Identifier texture = DyeableClothArmor.texture(kimono, "kimono", KimonoArmorRenderer.TEXTURE);
 
-        guiGraphics.pose().pushPose();
-        guiGraphics.pose().translate(0.0F, 0.0F, 100.0F);
-        guiGraphics.blit(texture, x, y, WIDTH, HEIGHT, BACK_U, BACK_V, BACK_WIDTH, BACK_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, BACK_U, BACK_V, WIDTH, HEIGHT, BACK_WIDTH, BACK_HEIGHT, TEXTURE_WIDTH, TEXTURE_HEIGHT);
 
         BannerPatternLayers patterns = kimono.getOrDefault(DataComponents.BANNER_PATTERNS, BannerPatternLayers.EMPTY);
         List<BannerPatternLayers.Layer> layers = patterns.layers();
@@ -51,20 +52,16 @@ public final class KimonoLoomPreview {
             int spriteWidth = Math.round(SPRITE_SIZE);
             guiGraphics.enableScissor(x, y, x + WIDTH, y + HEIGHT);
             for (BannerPatternLayers.Layer layer : layers) {
-                TextureAtlasSprite sprite = Sheets.getBannerMaterial(layer.pattern()).sprite();
-                int color = layer.color().getTextureDiffuseColor();
-                float red = ((color >> 16) & 0xFF) / 255.0F;
-                float green = ((color >> 8) & 0xFF) / 255.0F;
-                float blue = (color & 0xFF) / 255.0F;
+                TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().get(Sheets.getBannerSprite(layer.pattern()));
+                int color = ARGB.opaque(layer.color().getTextureDiffuseColor());
 
-                guiGraphics.pose().pushPose();
-                guiGraphics.pose().translate(x - FLAG_U * scaleX, y - FLAG_V * scaleY, 1.0F);
-                guiGraphics.pose().scale(scaleX, scaleY, 1.0F);
-                guiGraphics.blit(0, 0, 0, spriteWidth, spriteWidth, sprite, red, green, blue, 1.0F);
-                guiGraphics.pose().popPose();
+                guiGraphics.pose().pushMatrix();
+                guiGraphics.pose().translate(x - FLAG_U * scaleX, y - FLAG_V * scaleY);
+                guiGraphics.pose().scale(scaleX, scaleY);
+                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, 0, 0, spriteWidth, spriteWidth, color);
+                guiGraphics.pose().popMatrix();
             }
             guiGraphics.disableScissor();
         }
-        guiGraphics.pose().popPose();
     }
 }

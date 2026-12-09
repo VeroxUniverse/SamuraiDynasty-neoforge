@@ -1,6 +1,6 @@
 package net.veroxuniverse.samurai_dynasty.mixin;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.LoomScreen;
 import net.minecraft.network.chat.Component;
@@ -50,8 +50,8 @@ public abstract class LoomScreenMixin extends AbstractContainerScreen<LoomMenu> 
         }
     }
 
-    @Inject(method = "renderBg", at = @At("TAIL"))
-    private void samurai_dynasty$renderKimono(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY, CallbackInfo ci) {
+    @Inject(method = "extractBackground", at = @At("TAIL"))
+    private void samurai_dynasty$renderKimono(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         if (!this.samurai_dynasty$kimonoPreview.isEmpty() && !this.hasMaxPatterns) {
             KimonoLoomPreview.render(guiGraphics, this.leftPos, this.topPos, this.samurai_dynasty$kimonoPreview);
         }

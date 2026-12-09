@@ -3,13 +3,15 @@ package net.veroxuniverse.samurai_dynasty.client.armors.kimono;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import mod.azure.azurelib.model.AzBone;
+import mod.azure.azurelib.render.AzBufferSource;
 import mod.azure.azurelib.render.AzRendererPipelineContext;
 import mod.azure.azurelib.render.armor.AzArmorRendererPipelineContext;
 import mod.azure.azurelib.render.layer.AzRenderLayer;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
@@ -55,13 +57,14 @@ public class KimonoBannerLayer implements AzRenderLayer<UUID, ItemStack> {
         }
 
         PoseStack.Pose pose = context.poseStack().last();
-        MultiBufferSource buffers = context.multiBufferSource();
+        AzBufferSource buffers = context.multiBufferSource();
         int light = context.packedLight();
         int overlay = context.packedOverlay();
 
         for (BannerPatternLayers.Layer layer : layers) {
-            Material material = Sheets.getBannerMaterial(layer.pattern());
-            drawQuad(pose, material.buffer(buffers, RenderType::entityNoOutline),
+            SpriteId spriteId = Sheets.getBannerSprite(layer.pattern());
+            TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().get(spriteId);
+            drawQuad(pose, sprite.wrap(buffers.getBuffer(spriteId.renderType(RenderTypes::bannerPattern))),
                     layer.color().getTextureDiffuseColor() | 0xFF000000, light, overlay);
         }
 
