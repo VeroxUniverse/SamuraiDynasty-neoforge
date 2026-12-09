@@ -1,9 +1,7 @@
 package net.veroxuniverse.samurai_dynasty.entity.custom;
 
 import mod.azure.azurelib.common.util.MoveAnalysis;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -130,9 +128,7 @@ public class ThrownShurikenEntity extends AbstractArrow  {
     public void readAdditionalSaveData(CompoundTag pCompound) {
         super.readAdditionalSaveData(pCompound);
         if (pCompound.contains("Shuriken", 10)) {
-            //this.shurikenItem = ItemStack.of(pCompound.getCompound("Shuriken"));
-            this.shurikenItem = ItemStack.CODEC.parse(NbtOps.INSTANCE, pCompound.getCompound("Shuriken")).result().orElse(ItemStack.EMPTY);
-
+            this.shurikenItem = ItemStack.parseOptional(this.registryAccess(), pCompound.getCompound("Shuriken"));
         }
 
         this.dealtDamage = pCompound.getBoolean("DealtDamage");
@@ -140,9 +136,7 @@ public class ThrownShurikenEntity extends AbstractArrow  {
 
     public void addAdditionalSaveData(CompoundTag pCompound) {
         super.addAdditionalSaveData(pCompound);
-        CompoundTag shurikenTag = new CompoundTag();
-        this.shurikenItem.save((HolderLookup.Provider) shurikenTag);
-        pCompound.put("Shuriken", shurikenTag);
+        pCompound.put("Shuriken", this.shurikenItem.saveOptional(this.registryAccess()));
         pCompound.putBoolean("DealtDamage", this.dealtDamage);
     }
 

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "S": {
-      "item": "minecraft:polished_deepslatee_slab"
+      "item": "minecraft:polished_deepslate_slab"
     },
     "B": {
       "item": "minecraft:polished_deepslate"
